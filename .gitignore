@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+runtime/
+demo_output/
+study*.json
+.env
+*.key

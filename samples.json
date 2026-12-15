@@ -1,0 +1,312 @@
+[
+  {
+    "id": "node-missing-branch",
+    "title": "節點 A：漏掉一條接地支路",
+    "topic": "nodal",
+    "question": "12 V 電源經 R1=2 kΩ 接至節點 A，A 分別經 R2=2 kΩ、R3=2 kΩ 接地。求 VA，並檢查下面的合成錯答。",
+    "params": {
+      "known_voltages": {
+        "0": 0,
+        "S": 12
+      },
+      "unknown_nodes": [
+        "A"
+      ],
+      "resistors": [
+        {
+          "id": "R1",
+          "n1": "S",
+          "n2": "A",
+          "resistance": {
+            "value": 2,
+            "unit": "kΩ"
+          }
+        },
+        {
+          "id": "R2",
+          "n1": "A",
+          "n2": "0",
+          "resistance": {
+            "value": 2,
+            "unit": "kΩ"
+          }
+        },
+        {
+          "id": "R3",
+          "n1": "A",
+          "n2": "0",
+          "resistance": {
+            "value": 2,
+            "unit": "kΩ"
+          }
+        }
+      ]
+    },
+    "student_answer": {
+      "quantity": "voltage_A",
+      "value": 6,
+      "unit": "V",
+      "reasoning": "我列 (VA-12)/2000 + VA/2000 = 0，所以 VA=6 V。"
+    },
+    "source_note": "依原始期末提案自製；錯答為測試用途合成資料。"
+  },
+  {
+    "id": "ohm-unit",
+    "title": "歐姆定律：kΩ 單位換算",
+    "topic": "ohm",
+    "question": "5 V 加在 2 kΩ 電阻上，求電流與消耗功率。",
+    "params": {
+      "voltage": {
+        "value": 5,
+        "unit": "V"
+      },
+      "resistance": {
+        "value": 2,
+        "unit": "kΩ"
+      }
+    },
+    "student_answer": {
+      "quantity": "current",
+      "value": 2.5,
+      "unit": "A",
+      "reasoning": "我直接用 5 除以 2 得到 2.5 A。"
+    },
+    "source_note": "自製範例；錯答為合成資料。"
+  },
+  {
+    "id": "loaded-divider",
+    "title": "分壓器：輸出端接上負載",
+    "topic": "divider",
+    "question": "12 V 分壓器 R1=10 kΩ、R2=10 kΩ，輸出端另接 RL=10 kΩ 至地，求有負載輸出。",
+    "params": {
+      "voltage": {
+        "value": 12,
+        "unit": "V"
+      },
+      "r1": {
+        "value": 10,
+        "unit": "kΩ"
+      },
+      "r2": {
+        "value": 10,
+        "unit": "kΩ"
+      },
+      "load": {
+        "value": 10,
+        "unit": "kΩ"
+      }
+    },
+    "student_answer": {
+      "quantity": "loaded_voltage",
+      "value": 6,
+      "unit": "V",
+      "reasoning": "上下兩顆一樣大，所以輸出一直是 6 V。"
+    },
+    "source_note": "自製範例；錯答為合成資料。"
+  },
+  {
+    "id": "rc-time",
+    "title": "RC 充電：一個時間常數",
+    "topic": "rc",
+    "question": "初始未充電的 100 μF 電容，經 10 kΩ 電阻接上 5 V 直流，在 t=1 s 時電壓多少？",
+    "params": {
+      "voltage": {
+        "value": 5,
+        "unit": "V"
+      },
+      "resistance": {
+        "value": 10,
+        "unit": "kΩ"
+      },
+      "capacitance": {
+        "value": 100,
+        "unit": "uF"
+      },
+      "time": {
+        "value": 1,
+        "unit": "s"
+      }
+    },
+    "student_answer": {
+      "quantity": "capacitor_voltage",
+      "value": 5,
+      "unit": "V",
+      "reasoning": "一個時間常數後應該已經充飽，所以是 5 V。"
+    },
+    "source_note": "自製範例；錯答為合成資料。"
+  },
+  {
+    "id": "pf-two-loads",
+    "title": "課堂題型：兩負載功率因數與補償",
+    "topic": "power_factor",
+    "question": "120 V rms、60 Hz 電源供應兩個並聯負載：24 kW、pf=0.8 落後，及 40 kW、pf=0.95 落後。求總功率因數與理想單相並聯補償電容量。",
+    "params": {
+      "voltage": {
+        "value": 120,
+        "unit": "V"
+      },
+      "frequency": {
+        "value": 60,
+        "unit": "Hz"
+      },
+      "loads": [
+        {
+          "power": {
+            "value": 24,
+            "unit": "kW"
+          },
+          "pf": 0.8,
+          "mode": "lagging"
+        },
+        {
+          "power": {
+            "value": 40,
+            "unit": "kW"
+          },
+          "pf": 0.95,
+          "mode": "lagging"
+        }
+      ]
+    },
+    "student_answer": {
+      "quantity": "power_factor",
+      "value": 0.875,
+      "unit": "1",
+      "reasoning": "把兩個功率因數平均：(0.8+0.95)/2=0.875。"
+    },
+    "source_note": "依使用者指定的本機課堂截圖數據重新敘述及繪圖；原始私人截圖不納入公開專案。錯答為合成資料。"
+  },
+  {
+    "id": "semester-second_order_rlc",
+    "title": "第8章｜串聯 RLC 二階階躍",
+    "topic": "second_order_rlc",
+    "chapter": 8,
+    "params": {
+      "voltage": {
+        "value": 10.0,
+        "unit": "V"
+      },
+      "resistance": {
+        "value": 2.0,
+        "unit": "Ω"
+      },
+      "inductance": {
+        "value": 1.0,
+        "unit": "H"
+      },
+      "capacitance": {
+        "value": 0.25,
+        "unit": "F"
+      },
+      "time": {
+        "value": 1.0,
+        "unit": "s"
+      }
+    },
+    "question": "零初始能量串聯 RLC 接上10 V階躍；R=2 Ω、L=1 H、C=0.25 F。先判斷阻尼，再求 t=1 s 的電容電壓。",
+    "source_note": "原創簡化練習；尚無學生實際錯誤過程，請先自行作答。"
+  },
+  {
+    "id": "semester-phasor",
+    "title": "第9章｜餘弦與 RMS 相量",
+    "topic": "phasor",
+    "chapter": 9,
+    "params": {
+      "voltage_peak": {
+        "value": 120.0,
+        "unit": "V"
+      },
+      "phase": {
+        "value": 30.0,
+        "unit": "deg"
+      },
+      "frequency": {
+        "value": 60.0,
+        "unit": "Hz"
+      }
+    },
+    "question": "v(t)=120 cos(2π60t+30°) V。請寫出以餘弦為基準的 RMS 相量，並指出峰值與有效值差異。",
+    "source_note": "原創簡化練習；尚無學生實際錯誤過程，請先自行作答。"
+  },
+  {
+    "id": "semester-ac_rlc",
+    "title": "第10章｜串聯 RLC 正弦穩態",
+    "topic": "ac_rlc",
+    "chapter": 10,
+    "params": {
+      "voltage": {
+        "value": 100.0,
+        "unit": "V"
+      },
+      "frequency": {
+        "value": 50.0,
+        "unit": "Hz"
+      },
+      "resistance": {
+        "value": 10.0,
+        "unit": "Ω"
+      },
+      "inductance": {
+        "value": 100.0,
+        "unit": "mH"
+      },
+      "capacitance": {
+        "value": 100.0,
+        "unit": "uF"
+      }
+    },
+    "question": "100 V rms、50 Hz 供應串聯 R=10 Ω、L=100 mH、C=100 μF，求總阻抗、電流及交流功率。",
+    "source_note": "原創簡化練習；尚無學生實際錯誤過程，請先自行作答。"
+  },
+  {
+    "id": "semester-balanced_three_phase",
+    "title": "第12章｜平衡三相 Y／Δ",
+    "topic": "balanced_three_phase",
+    "chapter": 12,
+    "params": {
+      "line_voltage": {
+        "value": 400.0,
+        "unit": "V"
+      },
+      "phase_resistance": {
+        "value": 8.0,
+        "unit": "Ω"
+      },
+      "phase_reactance": {
+        "value": 6.0,
+        "unit": "Ω"
+      },
+      "connection": "Y"
+    },
+    "question": "平衡Y負載，每相阻抗8+j6 Ω，線電壓400 V rms。先區分線量與相量，再求線電流和三相總功率。",
+    "source_note": "原創簡化練習；尚無學生實際錯誤過程，請先自行作答。"
+  },
+  {
+    "id": "semester-coupled_inductors",
+    "title": "第13章｜互感與串聯耦合",
+    "topic": "coupled_inductors",
+    "chapter": 13,
+    "params": {
+      "inductance_1": {
+        "value": 4.0,
+        "unit": "mH"
+      },
+      "inductance_2": {
+        "value": 9.0,
+        "unit": "mH"
+      },
+      "coupling": 0.5,
+      "frequency": {
+        "value": 50.0,
+        "unit": "Hz"
+      },
+      "current_rms": {
+        "value": 2.0,
+        "unit": "A"
+      },
+      "orientation": "aiding"
+    },
+    "question": "L1=4 mH、L2=9 mH、k=0.5，依點標示為串聯助磁。求M與等效電感；若線圈1電流為50 Hz、2 A rms，求在線圈2產生的互感電壓分量幅值。",
+    "source_note": "原創簡化練習；尚無學生實際錯誤過程，請先自行作答。"
+  }
+]
