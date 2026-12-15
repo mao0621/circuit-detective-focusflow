@@ -1,8 +1,10 @@
 # 電路錯因鑑識所
 
+[開啟完整Colab](https://colab.research.google.com/drive/1NNvWJ-06EpqzDNt_V2dzFCI216JWww0G) · [觀看165秒介紹](https://youtu.be/iQZvBrH0fus) · [16頁專案簡報](docs/Project_Presentation.pdf)
+
 Circuit Tutor 的期末專案討論版，將電路驗算、KCL 殘差、反例實驗與錯題複習串成一個學習流程。使用者觀察同學平均約 40 分，希望解題提示能協助找出需要重查的步驟。這是使用者觀察的動機，尚無學生試用或成績改善的評估結果。
 
-目前整理成可執行的本機／Colab 原型，待討論後再準備 GitHub 最終版本。範例錯答均為合成資料，模型與圖片辨識的實際表現需依各次呼叫記錄。
+目前已公開本機／Colab原型、完整原始碼與佐證，後續依討論持續修訂。範例錯答均為合成資料，模型與圖片辨識的實際表現需依各次呼叫記錄。
 
 ## 驗算模型與教材範圍
 
