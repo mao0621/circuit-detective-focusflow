@@ -453,6 +453,22 @@ def build_app(data_root=None, backup_path=None):
             report_state=gr.Radio(['未處理','已確認','已修正','無法重現'],value='已確認',label='人工處理狀態')
             resolution=gr.Textbox(lines=3,label='處理依據、修正內容或無法重現的條件')
             resolution_btn=gr.Button('保存處理狀態')
+        with gr.Tab("06 迴路挑戰賽"):
+            import arena
+            gr.Markdown("先在 03 儲存或匯入錯題，再讀取題庫。重新讀取會結束本局。個人版含題目資料，請勿公開。")
+            refresh_game = gr.Button("讀取我的錯題並產生離線版")
+            game_file = gr.File(label="私人離線闖關檔，下載後以瀏覽器開啟")
+            game_view = gr.HTML(arena.frame())
+
+            def load_game(session):
+                source = store(session)
+                records = source.load()['wrong_answers']
+                path = source.path.parent / 'CircuitQuest.html'
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.write_text(arena.render(records), encoding='utf8')
+                return arena.frame(records), str(path)
+
+            refresh_game.click(load_game, sid, [game_view, game_file])
         sample.change(choose, sample, [case_json, quantity, value, unit, reasoning, confirmed, image, recognition, current, hint, report, raw])
         def focus_load_case(case):
             if not case:

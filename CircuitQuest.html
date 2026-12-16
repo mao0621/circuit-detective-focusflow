@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>迴路挑戰賽 · FocusFlow</title>
+<style>
+*{box-sizing:border-box}body{--a:#75f2cb;--bg:#091b24;--card:#102c37;--line:#31515a;margin:0;background:radial-gradient(ellipse at 85% 0,#ffffff0d,transparent 60%),var(--bg);color:#f4faf9;font:16px/1.65 system-ui,'Microsoft JhengHei',sans-serif;min-height:100vh}body.purple{--a:#e4b4ff;--bg:#201633;--card:#352549;--line:#654b81}body.sun{--a:#ffbd89;--bg:#291b21;--card:#412b30;--line:#785450}
+main{max-width:1040px;margin:auto;padding:clamp(14px,3vw,36px)}header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding-bottom:18px;border-bottom:1px solid var(--line)}b,small,.accent{color:var(--a)}small{letter-spacing:2px;font-weight:750}h1,h2,p{margin:8px 0 15px}h1{font-size:clamp(30px,5vw,49px);line-height:1.25}h2{font-size:clamp(19px,3vw,25px);line-height:1.6}p,summary,footer,label{color:#c3d6df}section,aside{background:var(--card);padding:clamp(15px,3vw,28px);border:1px solid var(--line);border-radius:22px;min-width:0}
+button,select,.btn{background:var(--bg);font:inherit;color:#fff;padding:10px 15px;border:1px solid var(--line);border-radius:12px;cursor:pointer;max-width:100%}button:hover:not(:disabled),select:hover,.btn:hover{border-color:var(--a);transform:translateY(-1px)}button:disabled{cursor:default;opacity:.55}.main,.yes:disabled{background:var(--a);color:#10222a;font-weight:800;opacity:1}.no:disabled{background:#923f4c;color:white;opacity:1}
+.layout,.choices{display:grid;gap:15px;grid-template-columns:minmax(0,1fr) 270px;margin:22px 0}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices button{text-align:left;min-height:66px;font-weight:600;font-size:18px}.choices span{margin-right:14px;font:700 15px monospace;opacity:.72}.gold{color:#ffda85;font-weight:800}.line{border-bottom:1px solid var(--line);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px}.chip{border:1px solid var(--line);padding:4px 10px;border-radius:10px;font-size:14px}.wave{width:100%;height:80px;color:var(--a)}footer{font-size:13px;margin-top:18px}summary{cursor:pointer}pre{white-space:pre-wrap;max-height:180px;overflow:auto}#view{overflow-wrap:anywhere}.step{flex:1;height:7px;background:var(--line);border-radius:8px}.fall{position:fixed;top:-30px;pointer-events:none;animation:fall 2.5s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(580deg)}}@media(max-width:720px){.layout,.choices{grid-template-columns:1fr}.choices{gap:7px}.choices button{min-height:44px}header{gap:6px}button,select{padding:9px}}@media(prefers-reduced-motion:reduce){.fall{display:none}}
+</style>
+<main><header><strong><b id="badge">ϟ</b>　FocusFlow　/　迴路挑戰賽</strong><div class="row"><span class="gold" id="credit"></span><button id="music">♫ 播放</button><button id="shop">點數商店</button></div></header>
+<div id="view" aria-live="polite"></div>
+<footer><button id="save">匯出遊戲進度</button><label class="btn">載入進度<input id="load" type="file" accept=".json" hidden></label><span id="notice">點數與紀錄存在此瀏覽器，跨裝置請另存進度。</span></footer></main>
+<script>
+'use strict';
+const bank={"personal": [], "demo": [{"id": "58a2d78957fdfc9547c3", "ch": 3, "level": 2, "kind": "節點電流", "prompt": "12 V 電源經 R1=2 kΩ 接至節點 A，A 分別經 R2=2 kΩ、R3=2 kΩ 接地。求 VA ｜本關求「節點 A 電壓」", "params": {"known_voltages": {"0": 0, "S": 12}, "unknown_nodes": ["A"], "resistors": [{"id": "R1", "n1": "S", "n2": "A", "resistance": {"value": 2, "unit": "kΩ"}}, {"id": "R2", "n1": "A", "n2": "0", "resistance": {"value": 2, "unit": "kΩ"}}, {"id": "R3", "n1": "A", "n2": "0", "resistance": {"value": 2, "unit": "kΩ"}}]}, "options": ["4 V", "6 V", "2 V", "8 V"], "hint": "每條相連的支路各寫一項，檢查流出電流總和。", "miss": 0}, {"id": "c43de4d65fb2ec4c8aae", "ch": 2, "level": 1, "kind": "單位換算", "prompt": "5 V 加在 2 kΩ 電阻上，求電流與消耗功率。 ｜本關求「電流」", "params": {"voltage": {"value": 5, "unit": "V"}, "resistance": {"value": 2, "unit": "kΩ"}}, "options": ["0.0025 A", "0.00375 A", "0.00125 A", "0.005 A"], "hint": "先把 kΩ 換成 Ω，再用 I = V / R。", "miss": 0}, {"id": "7ef73bdbd6970359ac94", "ch": 2, "level": 2, "kind": "負載效應", "prompt": "12 V 分壓器 R1=10 kΩ、R2=10 kΩ，輸出端另接 RL=10 kΩ 至地，求有負載輸出。 ｜本關求「帶負載輸出」", "params": {"voltage": {"value": 12, "unit": "V"}, "r1": {"value": 10, "unit": "kΩ"}, "r2": {"value": 10, "unit": "kΩ"}, "load": {"value": 10, "unit": "kΩ"}}, "options": ["4 V", "6 V", "2 V", "8 V"], "hint": "先合併輸出端並聯的電阻，再做分壓。", "miss": 0}, {"id": "0e23e634b5816d433969", "ch": 7, "level": 2, "kind": "時間常數", "prompt": "初始未充電的 100 μF 電容，經 10 kΩ 電阻接上 5 V 直流，在 t=1 s 時電壓多少？ ｜本關求「電容電壓」", "params": {"voltage": {"value": 5, "unit": "V"}, "resistance": {"value": 10, "unit": "kΩ"}, "capacitance": {"value": 100, "unit": "uF"}, "time": {"value": 1, "unit": "s"}}, "options": ["3.1606 V", "4.7409 V", "1.5803 V", "6.3212 V"], "hint": "先求 RC，再把觀測時間除以 RC。", "miss": 0}, {"id": "1761fb4a7439fd138d28", "ch": 11, "level": 3, "kind": "複功率", "prompt": "120 V rms、60 Hz 電源供應兩個並聯負載：24 kW、pf=0.8 落後，及 40 kW、pf=0.95 落後。求總功率因數與理想單相並聯補償電容量。 ｜本關求「功率因數」", "params": {"voltage": {"value": 120, "unit": "V"}, "frequency": {"value": 60, "unit": "Hz"}, "loads": [{"power": {"value": 24, "unit": "kW"}, "pf": 0.8, "mode": "lagging"}, {"power": {"value": 40, "unit": "kW"}, "pf": 0.95, "mode": "lagging"}]}, "options": ["0.89917", "0.5", "0.7071", "0.8"], "hint": "先分別加總 P 與帶正負號的 Q，再求視在功率。", "miss": 0}, {"id": "c3d952898daa2fb52a5d", "ch": 8, "level": 3, "kind": "阻尼判斷", "prompt": "零初始能量串聯 RLC 接上10 V階躍；R=2 Ω、L=1 H、C=0.25 F。先判斷阻尼，再求 t=1 s 的電容電壓。 ｜本關求「電容電壓」", "params": {"voltage": {"value": 10.0, "unit": "V"}, "resistance": {"value": 2.0, "unit": "Ω"}, "inductance": {"value": 1.0, "unit": "H"}, "capacitance": {"value": 0.25, "unit": "F"}, "time": {"value": 1.0, "unit": "s"}}, "options": ["8.4943 V", "12.741 V", "4.2471 V", "16.989 V"], "hint": "串聯電路先比較 R/(2L) 和 1/√(LC)，再選響應式。", "miss": 0}, {"id": "8a77b011adb601ebda0e", "ch": 9, "level": 1, "kind": "峰值與有效值", "prompt": "v(t)=120 cos(2π60t+30°) V。請寫出以餘弦為基準的 RMS 相量，並指出峰值與有效值差異。 ｜本關求「電壓有效值」", "params": {"voltage_peak": {"value": 120.0, "unit": "V"}, "phase": {"value": 30.0, "unit": "deg"}, "frequency": {"value": 60.0, "unit": "Hz"}}, "options": ["84.853 V", "127.28 V", "42.426 V", "169.71 V"], "hint": "正弦波的峰值和有效值相差 √2 倍。", "miss": 0}, {"id": "a03201d2bbb6dad9704e", "ch": 10, "level": 2, "kind": "電抗符號", "prompt": "100 V rms、50 Hz 供應串聯 R=10 Ω、L=100 mH、C=100 μF，求總阻抗、電流及交流功率。 ｜本關求「阻抗虛部」", "params": {"voltage": {"value": 100.0, "unit": "V"}, "frequency": {"value": 50.0, "unit": "Hz"}, "resistance": {"value": 10.0, "unit": "Ω"}, "inductance": {"value": 100.0, "unit": "mH"}, "capacitance": {"value": 100.0, "unit": "uF"}}, "options": ["-0.41506 Ω", "-0.20753 Ω", "-0.62259 Ω", "-0.83012 Ω"], "hint": "以 ω = 2πf 算出感抗與容抗，再檢查兩者符號。", "miss": 0}, {"id": "a4b0ce869d1f980b74a8", "ch": 12, "level": 2, "kind": "線量與相量", "prompt": "平衡Y負載，每相阻抗8+j6 Ω，線電壓400 V rms。先區分線量與相量，再求線電流和三相總功率。 ｜本關求「線電流有效值」", "params": {"line_voltage": {"value": 400.0, "unit": "V"}, "phase_resistance": {"value": 8.0, "unit": "Ω"}, "phase_reactance": {"value": 6.0, "unit": "Ω"}, "connection": "Y"}, "options": ["23.094 A", "34.641 A", "11.547 A", "46.188 A"], "hint": "先辨別 Y 或 Δ，再決定哪個電壓施加於每相阻抗。", "miss": 0}, {"id": "6cb237af9fce9adcbecb", "ch": 13, "level": 3, "kind": "互感方向", "prompt": "L1=4 mH、L2=9 mH、k=0.5，依點標示為串聯助磁。求M與等效電感；若線圈1電流為50 Hz、2 A rms，求在線圈2產生的互感電壓分量幅值。 ｜本關求「等效串聯電感」", "params": {"inductance_1": {"value": 4.0, "unit": "mH"}, "inductance_2": {"value": 9.0, "unit": "mH"}, "coupling": 0.5, "frequency": {"value": 50.0, "unit": "Hz"}, "current_rms": {"value": 2.0, "unit": "A"}, "orientation": "aiding"}, "options": ["0.019 H", "0.0285 H", "0.0095 H", "0.038 H"], "hint": "先求 M，再從點標示判斷互感項應相加或相減。", "miss": 0}, {"id": "concept0", "ch": 1, "level": 1, "kind": "物理量", "prompt": "2 秒內有 6 C 電荷通過截面，平均電流是多少？", "options": ["3 A", "12 A", "0.33 A", "6 A"], "hint": "以通過電荷量除以時間。", "miss": 0}, {"id": "concept1", "ch": 4, "level": 2, "kind": "等效電路", "prompt": "戴維寧電壓 12 V、等效電阻 3 Ω，對應的諾頓電流大小為何？", "options": ["4 A", "36 A", "9 A", "0.25 A"], "hint": "思考輸出端短路時，電流流過哪個電阻。", "miss": 0}, {"id": "concept2", "ch": 5, "level": 1, "kind": "負回授", "prompt": "理想運放在線性負回授下，兩輸入端電位差約為多少？", "options": ["0 V", "電源電壓", "輸出電壓", "無限大"], "hint": "有限輸出除以非常大的開迴路增益。", "miss": 0}, {"id": "concept3", "ch": 6, "level": 1, "kind": "連續性", "prompt": "電容電流有限，切換前電容電壓是 3 V，切換瞬間之後為何？", "options": ["3 V", "0 V", "6 V", "−3 V"], "hint": "檢查瞬間改變電壓需要多大的電流。", "miss": 0}, {"id": "concept4", "ch": 12, "level": 1, "kind": "符號辨識", "prompt": "三相供電中，求負載吸收的平均功率占電源輸出平均功率的比例。兩者皆取正值，應選哪個式子？", "options": ["P負載 / P電源", "P電源 / P負載", "Q負載 / P電源", "P負載 / S電源"], "hint": "想像線路有損耗，比值應小於 1。先標清分子與分母。", "miss": 0}, {"id": "concept5", "ch": 12, "level": 2, "kind": "相量方向", "prompt": "四線式 Y 接，三相電流流入負載，中性線電流由負載流回電源。如何計算中性線電流？", "options": ["三相電流相量和", "三相電流大小相加", "必為零", "只取最大相電流"], "hint": "先標示節點電流方向，再用複數形式列 KCL。", "miss": 0}, {"id": "concept6", "ch": 12, "level": 3, "kind": "線量與相量", "prompt": "平衡 Δ 負載的每相電流為 5 A rms。線電流大小為何？", "options": ["5√3 A", "5 A", "5/√3 A", "15 A"], "hint": "線電流是兩支路電流的相量差，兩支路相差 120°。", "miss": 0}], "skipped": 0};
+const $=id=>document.getElementById(id), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const goods=[['色彩','深海薄荷',0,''],['色彩','星雲紫',40,'purple'],['色彩','琥珀暮光',60,'sun'],['徽章','閃電',0,'ϟ'],['徽章','軌道星球',25,'🪐'],['徽章','極光水晶',45,'💎'],['音樂','微光',0,[60,67,72,64,57,64,69,71]],['音樂','雨夜琴房',50,[62,65,69,72,70,65,60,64,67,62,57,60]],['音樂','晨間書桌',70,[55,62,71,74,64,71,76,74,60,67,72,76]]];
+const key='focus-quest-v1',levels=['全部難度','基礎','進階','挑戰'];
+let state={version:1,points:0,owned:[0,3,6],pick:[0,3,6],log:{},wins:0};
+function valid(s){
+ const num=n=>Number.isSafeInteger(n)&&n>=0&&n<1e9;
+ return s?.version===1&&num(s.points)&&num(s.wins)&&Array.isArray(s.owned)&&[0,3,6].every(i=>s.owned.includes(i))&&s.owned.every(i=>Number.isInteger(i)&&!!goods[i])&&Array.isArray(s.pick)&&s.pick.length===3&&s.pick.every((i,j)=>s.owned.includes(i)&&Math.floor(i/3)===j)&&s.log&&typeof s.log==='object'&&!Array.isArray(s.log)&&Object.entries(s.log).every(([id,x])=>/^(concept\d+|[a-f0-9]{20})$/.test(id)&&num(x?.bad)&&num(x?.tries)&&x.bad<=x.tries);
+}
+try{let s=JSON.parse(localStorage.getItem(key));if(valid(s))state=s}catch{}
+function sync(){
+ document.body.className=goods[state.pick[0]][3];$('badge').textContent=goods[state.pick[1]][3];$('credit').textContent='◆ '+state.points+' 點';
+ try{localStorage.setItem(key,JSON.stringify(state))}catch{$('notice').textContent='瀏覽器未開放儲存，關閉前請匯出遊戲進度。'}
+}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state)],{type:'application/json'}));a.download='FocusFlow-game.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('load').onchange=async e=>{try{let f=e.target.files[0];if(f.size>2000000)throw Error();let s=JSON.parse(await f.text());if(!valid(s))throw Error();if(confirm('以備份取代目前遊戲進度並結束本局？')){state=s;sync();home()}}catch{$('notice').textContent='無法載入，請選遊戲匯出的 JSON。'}e.target.value=''};
+let audio,loop,beat=0;
+function sound(){
+ let notes=goods[state.pick[2]][3],n=notes[beat++%notes.length],t=audio.currentTime;
+ for(let k of [0,-12]){
+ let osc=audio.createOscillator(),g=audio.createGain();osc.frequency.value=440*2**((n+k-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(k?.014:.035,t+.09);g.gain.exponentialRampToValueAtTime(.0001,t+2.3);osc.connect(g).connect(audio.destination);osc.start(t);osc.stop(t+2.4)}
+}
+$('music').onclick=async()=>{if(loop){clearInterval(loop);loop=null;audio.close();$('music').textContent='♫ 播放';return}
+ try{audio=new AudioContext();await audio.resume();sound();loop=setInterval(sound,780);$('music').textContent='Ⅱ 停止'}catch{$('notice').textContent='此瀏覽器未開放音訊。'}};
+const area=$('view'),count=q=>q.miss+(state.log[q.id]?.bad||0),freq=q=>count(q)>=3?'高頻':count(q)?'曾錯':'未錯';
+let pool=bank.personal.length?bank.personal:bank.demo,round=[],at=0,results=[],aid=true,inside=false;
+const opts=arr=>arr.map(x=>'<option>'+esc(x)+'</option>').join('');
+function home(){
+ inside=false;$('shop').disabled=false;
+ area.innerHTML=`<div class="layout"><section><small>FOCUSFLOW　/　CIRCUIT QUEST</small><h1>把錯題變成下一關</h1><p>先在紙上列式，再選答案。每局一次求助，首次答對得 10～30 點，全對再拿 30 點。</p>
+ <div class="row"><button id="demo">示範題庫 · ${bank.demo.length}</button><button id="mine" ${bank.personal.length?'':'disabled'}>我的錯題 · ${bank.personal.length}</button></div>
+ <p>${pool===bank.demo?'示範模式 ｜ 原創練習與合成題，包含 HW5 三相觀念。':'個人模式 ｜ 同題合併，儲存次數及重做錯誤列入統計。'}${bank.skipped?' 略過無法驗算的題目 '+bank.skipped+' 筆。':''}</p>
+ <div class="row"><select aria-label="章節" id="chapter">${opts(['所有章節','本學期 8–13',...[...new Set(pool.map(q=>q.ch))].sort((a,b)=>a-b).map(c=>'第 '+c+' 章')])}</select><select aria-label="類型" id="kind">${opts(['所有類型',...new Set(pool.map(q=>q.kind))])}</select>
+ <select aria-label="難度" id="level">${opts(levels)}</select><select aria-label="錯誤頻率" id="freq">${opts(['全部頻率','高頻','曾錯','未錯'])}</select></div>
+ <p id="summary"></p><button class="main" id="start">開始挑戰　→</button>
+ <details><summary>查看分級與錯題紀錄</summary><p>高頻 ≥ 3 次，曾錯 1～2 次。難度依解題步驟預設，遊戲只計每題首答。先抽常錯題，再由易到難排列。</p><div id="list"></div></details></section>
+ <aside><small>REVIEW　/　複習雷達</small><svg viewBox="0 0 240 70" class="wave"><path stroke="currentColor" opacity=".2" d="M0 35H240"/><path stroke="currentColor" stroke-width="3" fill="none" d="M0 35H35L46 20L60 50L72 20L86 50L98 35H123Q144 -26 165 35T207 35H240"/><circle fill="currentColor" cx="123" cy="35" r="5"/></svg><h2>全對 ${state.wins} 局</h2><div id="weak"></div><p>把高頻類型帶回 FocusFlow，用 5 分鐘重列一次方程式。</p><small>個人題庫</small><p>在主程式第 06 頁讀取錯題本。下載的個人版含題目與參數，請私人保管。</p></aside></div>`;
+ $(pool===bank.demo?'demo':'mine').className='main';
+ $('demo').onclick=()=>{pool=bank.demo;home()};$('mine').onclick=()=>{pool=bank.personal;home()};
+ function filter(){
+ let a=pool.filter(q=>(!$('chapter').selectedIndex||($('chapter').selectedIndex===1?q.ch>=8:q.ch===Number($('chapter').value.split(' ')[1])))&&(!$('kind').selectedIndex||q.kind===$('kind').value)&&(!$('level').selectedIndex||q.level===$('level').selectedIndex)&&(!$('freq').selectedIndex||freq(q)===$('freq').value)).sort((a,b)=>count(b)-count(a));
+ $('summary').textContent=a.length?'符合 '+a.length+' 題　·　本局 '+Math.min(5,a.length)+' 關':'沒有符合的題目，請放寬篩選。';$('start').disabled=!a.length;
+ $('list').innerHTML=a.map(q=>`<div class="line">第 ${q.ch} 章 · ${esc(q.kind)} · ${levels[q.level]} · 錯 ${count(q)} 次 · 遊戲 ${state.log[q.id]?.tries||0} 次</div>`).join('');
+ $('weak').innerHTML=a.filter(count).slice(0,3).map(q=>`<div class="line">${esc(q.kind)} <b>${count(q)} 次</b></div>`).join('')||'<p>目前篩選沒有錯誤紀錄。</p>';
+ $('start').onclick=()=>start(shuffle(a).sort((x,y)=>count(y)-count(x)).slice(0,5).sort((x,y)=>x.level-y.level))
+ }
+ area.querySelectorAll('select').forEach(el=>el.onchange=filter);filter()
+}
+function shuffle(arr){let a=[...arr];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(a){round=a;at=0;results=[];aid=true;inside=true;$('shop').disabled=true;question()}
+function question(){
+ let q=round[at],order=shuffle([0,1,2,3]),locked=false;
+ area.innerHTML=`<div class="layout"><section><div class="row"><small>第 ${at+1} / ${round.length} 關</small><span class="chip">第 ${q.ch} 章 · ${levels[q.level]}</span><span class="chip">${esc(q.kind)} · 錯 ${count(q)} 次</span></div>
+ <h2>${esc(q.prompt)}</h2>${q.params?'<details><summary>核對原始參數（以此為準）</summary><pre>'+esc(JSON.stringify(q.params,null,2))+'</pre></details>':''}
+ <div class="choices">${order.map((i,j)=>'<button><span>'+('ABCD'[j])+'</span>'+esc(q.options[i])+'</button>').join('')}</div>
+ <p id="reply">先寫下你的列式。選最接近的值，首答才計分。</p><div class="row"><button id="help" ${aid?'':'disabled'}>求助 · ${aid?'看提示':'已用完'}</button><button hidden class="main" id="next">${at+1===round.length?'查看結果':'下一關 →'}</button><button id="quit">回大廳</button></div></section>
+ <aside><small>本局積分</small><h1 id="earned" class="gold">${points()} 點</h1>${round.map((r,j)=>'<div class="line"><span>'+(j===at?'▶ ':results[j]?'✓ ':j<at?'× ':'')+'第 '+(j+1)+' 關</span><b>+'+10*r.level+'</b></div>').join('')}<p>全對額外加 30 點</p></aside></div>`;
+ $('quit').onclick=home;$('help').onclick=()=>{aid=false;$('help').disabled=true;$('reply').textContent=q.hint};
+ area.querySelectorAll('.choices button').forEach((b,j)=>b.onclick=()=>{
+ if(locked)return;locked=true;let ok=order[j]===0,entry=state.log[q.id]??={tries:0,bad:0};entry.tries++;if(!ok)entry.bad++;
+ results.push(ok);if(ok)state.points+=10*q.level;
+ b.className=ok?'yes':'no';area.querySelectorAll('.choices button,#help').forEach(t=>t.disabled=true);
+ $('reply').textContent=(ok?'答對了！ +'+10*q.level+' 點。':'這一步再想想。訂正後可在結算重練。')+q.hint;
+ $('earned').textContent=points()+' 點';$('next').hidden=false;sync()
+ });
+ $('next').onclick=()=>{if(!locked)return;locked=false;if(++at<round.length)question();else finish()}
+}
+function points(){return results.reduce((s,ok,i)=>s+(ok?10*round[i].level:0),0)}
+function finish(){
+ if(!inside)return;inside=false;$('shop').disabled=false;
+ let missed=round.filter((_,j)=>!results[j]),win=!missed.length;
+ if(win){state.wins++;state.points+=30;sync();for(let i=0;i<70;i++){let dot=document.createElement('i');dot.className='fall';dot.textContent=i%2?'✦':'▪';dot.style.cssText='left:'+Math.random()*97+'%;animation-delay:'+Math.random()+'s;color:'+['#ffcf73','#72ffcb','#c2aaff'][i%3];document.body.append(dot);setTimeout(()=>dot.remove(),3700)}}
+ area.innerHTML=`<section style="margin-top:22px"><small>FOCUSFLOW　/　挑戰結算</small><h1>${win?'✦ 全對通關！':'訂正再出發'}</h1><h2 class="gold">${round.length-missed.length} / ${round.length} 題　+ ${points()+(win?30:0)} 點</h2>
+ <p>${win?'已包含全對獎勵 30 點。試著不看提示，口述一次解題方法。':'先看提示，試著改寫第一個出錯的式子。'}</p>
+ ${missed.map(q=>'<p><b>第 '+q.ch+' 章 · '+esc(q.kind)+'</b>　'+esc(q.hint)+'</p>').join('')}
+ <button class="main" id="retry">${win?'再挑戰一次':'只重練錯題'}</button> <button id="back">回大廳</button></section>`;
+ $('retry').onclick=()=>start(win?round:missed);$('back').onclick=home
+}
+function shop(){
+ if(inside)return;
+ area.innerHTML='<h2>點數商店</h2><p>解鎖後可免費切換。音樂由瀏覽器即時合成，按上方播放鍵開始。</p><section>'+goods.map(([cat,name,price],i)=>`<div class="line">${cat}　${name} ${cat==='徽章'?goods[i][3]:''}<button ${state.pick.includes(i)||(!state.owned.includes(i)&&state.points<price)?'disabled':''}>${state.pick.includes(i)?'使用中':state.owned.includes(i)?'套用':'解鎖 '+price+' 點'}</button></div>`).join('')+'</section><p><button id="back">回大廳</button></p>';
+ area.querySelectorAll('section button').forEach((btn,i)=>btn.onclick=()=>{
+ if(!state.owned.includes(i)){let cost=goods[i][2];if(state.points<cost)return;state.points-=cost;state.owned.push(i)}
+ state.pick[Math.floor(i/3)]=i;beat=0;sync();shop()
+ });$('back').onclick=home
+}
+$('shop').onclick=shop;sync();home()
+</script></html>
