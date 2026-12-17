@@ -77,5 +77,13 @@ def render(records=()):
 def frame(records=()):
     return '<iframe title="電路闖關" style="width:100%;height:820px;border:none;border-radius:18px" srcdoc="'+html.escape(render(records),quote=True)+'"></iframe>'
 
+def city(records=()):
+    data=render(records).split("const bank=",1)[1].split(";\nconst $",1)[0]
+    return (ROOT/'city.html').read_text('utf8').replace('/*BANK*/null',data)
+
+def city_frame(records=()):
+    return '<iframe title="迴路城" style="width:100%;height:1080px;border:none" srcdoc="'+html.escape(city(records),quote=True)+'"></iframe>'
+
 if __name__ == '__main__':
+    (ROOT/'CircuitCity.html').write_text(city(),encoding='utf8')
     Path('CircuitQuest.html').write_text(render(),encoding='utf8')

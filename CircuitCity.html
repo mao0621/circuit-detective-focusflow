@@ -1,0 +1,263 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>迴路城 • FocusFlow</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1b2b;color:#fff7df;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:1250px;margin:auto;padding:12px 22px 34px}header,.row,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:14px}strong{font-size:22px}em,b,.gold{color:#ffd583;font-style:normal}small{color:#bcd4dd}button,select,input,.button{font:inherit;color:inherit;background:#203750;border:1px solid #46617c;border-radius:10px;padding:9px 15px;cursor:pointer;max-width:100%;min-width:0}button:disabled{opacity:.52;cursor:auto}button:hover:not(:disabled),.button:hover{border-color:#ffd583;transform:translateY(-1px)}button:focus-visible{outline:3px solid white}.primary,.on{background:#ffc768;color:#362412;font-weight:800;border-color:#ffdb8c}#stage{position:relative;border:1px solid #496079;border-radius:20px;overflow:hidden;background:#487293}canvas{display:block;width:100%;touch-action:manipulation}#place{position:absolute;top:14px;left:16px;background:#11263cd9;border:1px solid #ffffff42;border-radius:10px;padding:8px 15px;font-size:15px}h1,h2,h3,p{margin:5px 0 12px}h1{font-size:clamp(25px,3vw,38px);line-height:1.25}h2{font-size:21px}p{color:#c9dde6}#panel{margin-top:14px}section,aside{border-radius:16px;background:#182d43;padding:20px;border:1px solid #2d455e;min-width:0}.cols{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}.cardgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#bed2e4}input,select{color:#fff}#num{width:80px}.bar{height:6px;overflow:hidden;border-radius:8px;background:#0b1726;margin:10px 0}.bar i{background:#63e3bf;display:block;height:100%}#timer{color:#ffcf70;font-size:24px;font-variant-numeric:tabular-nums}#quiz:not(:empty){margin-bottom:12px}#quiz section{padding:12px 18px}#quiz h2{font-size:clamp(17px,2vw,22px);line-height:1.45;margin:6px 0;overflow-wrap:anywhere}.qrow{display:flex;align-items:center;gap:18px}.qrow>div{flex:1;min-width:0}svg{width:285px;height:auto;border-radius:12px;background:#fffae9;color:#1b3348;max-width:100%}.answers{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:12px 0}.answers button{border:2px solid var(--c);text-align:left;overflow-wrap:anywhere}.answers span{font-weight:900;color:var(--c);padding-right:9px}.answers .chosen{background:#35526b;box-shadow:0 0 0 2px #fff}.play{display:flex;flex-direction:column}.play #stage{order:2}.play #quiz{order:1}.play #panel{order:3}.play #stage canvas{width:100%;max-height:49vh;object-fit:contain;background:#162a42}.play #place{font-size:13px;top:5px;left:6px}.line{display:flex;justify-content:space-between;align-items:center;padding:9px 0;gap:12px;border-bottom:1px solid #ffffff1c;overflow-wrap:anywhere}#message{color:#ffdb8b;margin:6px 0}summary{cursor:pointer;color:#88ded4}#shopart{pointer-events:none}details{margin:12px 0}a{color:#83eed8}.tag{border-radius:8px;background:#ffffff12;padding:5px 10px}#clock{margin-left:auto}#news{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#ffe1a2;color:#2c2017;padding:9px 16px;border-radius:10px;z-index:10}#news:empty{display:none}#panel p{overflow-wrap:anywhere}.bad{color:#ffac93}.good{color:#92ffdb}#result{font-size:20px;font-weight:700}#stage button{position:absolute;bottom:12px;right:12px}footer{margin-top:18px;color:#93adbf;font-size:13px}nav button{padding:7px 12px}.play #panel{margin-top:9px}.play .answers{margin-top:0}#heroCopy{position:absolute;top:6%;width:100%;text-align:center;pointer-events:none;color:#fff3c5;text-shadow:0 3px 0 #5d3126,0 1px 7px #3d1e1c}#heroCopy h1{font-size:clamp(26px,4vw,53px);letter-spacing:.1em}#heroCopy span{font-size:14px;font-weight:bold;letter-spacing:5px}#heroCopy:empty{display:none}
+@media(max-width:800px){main{padding:9px}.cols,.cardgrid{grid-template-columns:1fr}.answers{grid-template-columns:1fr 1fr}.qrow{flex-wrap:wrap;gap:5px}.qrow>div{flex-basis:100%}svg{width:215px;margin:auto}section,aside{padding:12px}header{gap:5px}button,select,input{padding:7px 9px}#place{display:none}nav{gap:5px}nav button{font-size:14px}#heroCopy span{display:none}#quiz section{padding:8px}.play #stage canvas{max-height:none}}
+</style>
+<main><header><strong>⚜　迴路城 <small>FocusFlow</small></strong><nav id="nav"><button id="home">城鎮大廳</button><button id="room">多人廣場</button><button id="books">共享題庫</button><button id="shop">市集</button></nav><div class="row"><b id="gold"></b><button id="fx">音效 開</button><button id="music">♫ 讀書音樂</button></div></header>
+<div id="board"><div id="quiz"></div><div id="stage"><canvas width="1200" height="560" id="scene" aria-label="城鎮與四座答題平台"></canvas><div id="place"></div><div id="heroCopy"></div></div><div id="panel"></div></div>
+<footer>迴路城 v0.6　電路錯因鑑識所 × FocusFlow　｜　示範題與遊戲點數僅供練習，請用原題驗算確認。</footer></main><div role="status" id="news"></div>
+<script>
+'use strict';
+const bank={"personal": [], "demo": [{"id": "58a2d78957fdfc9547c3", "ch": 3, "level": 2, "kind": "節點電流", "prompt": "12 V 電源經 R1=2 kΩ 接至節點 A，A 分別經 R2=2 kΩ、R3=2 kΩ 接地。求 VA ｜本關求「節點 A 電壓」", "params": {"known_voltages": {"0": 0, "S": 12}, "unknown_nodes": ["A"], "resistors": [{"id": "R1", "n1": "S", "n2": "A", "resistance": {"value": 2, "unit": "kΩ"}}, {"id": "R2", "n1": "A", "n2": "0", "resistance": {"value": 2, "unit": "kΩ"}}, {"id": "R3", "n1": "A", "n2": "0", "resistance": {"value": 2, "unit": "kΩ"}}]}, "options": ["4 V", "6 V", "2 V", "8 V"], "hint": "每條相連的支路各寫一項，檢查流出電流總和。", "miss": 0}, {"id": "c43de4d65fb2ec4c8aae", "ch": 2, "level": 1, "kind": "單位換算", "prompt": "5 V 加在 2 kΩ 電阻上，求電流與消耗功率。 ｜本關求「電流」", "params": {"voltage": {"value": 5, "unit": "V"}, "resistance": {"value": 2, "unit": "kΩ"}}, "options": ["0.0025 A", "0.00375 A", "0.00125 A", "0.005 A"], "hint": "先把 kΩ 換成 Ω，再用 I = V / R。", "miss": 0}, {"id": "7ef73bdbd6970359ac94", "ch": 2, "level": 2, "kind": "負載效應", "prompt": "12 V 分壓器 R1=10 kΩ、R2=10 kΩ，輸出端另接 RL=10 kΩ 至地，求有負載輸出。 ｜本關求「帶負載輸出」", "params": {"voltage": {"value": 12, "unit": "V"}, "r1": {"value": 10, "unit": "kΩ"}, "r2": {"value": 10, "unit": "kΩ"}, "load": {"value": 10, "unit": "kΩ"}}, "options": ["4 V", "6 V", "2 V", "8 V"], "hint": "先合併輸出端並聯的電阻，再做分壓。", "miss": 0}, {"id": "0e23e634b5816d433969", "ch": 7, "level": 2, "kind": "時間常數", "prompt": "初始未充電的 100 μF 電容，經 10 kΩ 電阻接上 5 V 直流，在 t=1 s 時電壓多少？ ｜本關求「電容電壓」", "params": {"voltage": {"value": 5, "unit": "V"}, "resistance": {"value": 10, "unit": "kΩ"}, "capacitance": {"value": 100, "unit": "uF"}, "time": {"value": 1, "unit": "s"}}, "options": ["3.1606 V", "4.7409 V", "1.5803 V", "6.3212 V"], "hint": "先求 RC，再把觀測時間除以 RC。", "miss": 0}, {"id": "1761fb4a7439fd138d28", "ch": 11, "level": 3, "kind": "複功率", "prompt": "120 V rms、60 Hz 電源供應兩個並聯負載：24 kW、pf=0.8 落後，及 40 kW、pf=0.95 落後。求總功率因數與理想單相並聯補償電容量。 ｜本關求「功率因數」", "params": {"voltage": {"value": 120, "unit": "V"}, "frequency": {"value": 60, "unit": "Hz"}, "loads": [{"power": {"value": 24, "unit": "kW"}, "pf": 0.8, "mode": "lagging"}, {"power": {"value": 40, "unit": "kW"}, "pf": 0.95, "mode": "lagging"}]}, "options": ["0.89917", "0.5", "0.7071", "0.8"], "hint": "先分別加總 P 與帶正負號的 Q，再求視在功率。", "miss": 0}, {"id": "c3d952898daa2fb52a5d", "ch": 8, "level": 3, "kind": "阻尼判斷", "prompt": "零初始能量串聯 RLC 接上10 V階躍；R=2 Ω、L=1 H、C=0.25 F。先判斷阻尼，再求 t=1 s 的電容電壓。 ｜本關求「電容電壓」", "params": {"voltage": {"value": 10.0, "unit": "V"}, "resistance": {"value": 2.0, "unit": "Ω"}, "inductance": {"value": 1.0, "unit": "H"}, "capacitance": {"value": 0.25, "unit": "F"}, "time": {"value": 1.0, "unit": "s"}}, "options": ["8.4943 V", "12.741 V", "4.2471 V", "16.989 V"], "hint": "串聯電路先比較 R/(2L) 和 1/√(LC)，再選響應式。", "miss": 0}, {"id": "8a77b011adb601ebda0e", "ch": 9, "level": 1, "kind": "峰值與有效值", "prompt": "v(t)=120 cos(2π60t+30°) V。請寫出以餘弦為基準的 RMS 相量，並指出峰值與有效值差異。 ｜本關求「電壓有效值」", "params": {"voltage_peak": {"value": 120.0, "unit": "V"}, "phase": {"value": 30.0, "unit": "deg"}, "frequency": {"value": 60.0, "unit": "Hz"}}, "options": ["84.853 V", "127.28 V", "42.426 V", "169.71 V"], "hint": "正弦波的峰值和有效值相差 √2 倍。", "miss": 0}, {"id": "a03201d2bbb6dad9704e", "ch": 10, "level": 2, "kind": "電抗符號", "prompt": "100 V rms、50 Hz 供應串聯 R=10 Ω、L=100 mH、C=100 μF，求總阻抗、電流及交流功率。 ｜本關求「阻抗虛部」", "params": {"voltage": {"value": 100.0, "unit": "V"}, "frequency": {"value": 50.0, "unit": "Hz"}, "resistance": {"value": 10.0, "unit": "Ω"}, "inductance": {"value": 100.0, "unit": "mH"}, "capacitance": {"value": 100.0, "unit": "uF"}}, "options": ["-0.41506 Ω", "-0.20753 Ω", "-0.62259 Ω", "-0.83012 Ω"], "hint": "以 ω = 2πf 算出感抗與容抗，再檢查兩者符號。", "miss": 0}, {"id": "a4b0ce869d1f980b74a8", "ch": 12, "level": 2, "kind": "線量與相量", "prompt": "平衡Y負載，每相阻抗8+j6 Ω，線電壓400 V rms。先區分線量與相量，再求線電流和三相總功率。 ｜本關求「線電流有效值」", "params": {"line_voltage": {"value": 400.0, "unit": "V"}, "phase_resistance": {"value": 8.0, "unit": "Ω"}, "phase_reactance": {"value": 6.0, "unit": "Ω"}, "connection": "Y"}, "options": ["23.094 A", "34.641 A", "11.547 A", "46.188 A"], "hint": "先辨別 Y 或 Δ，再決定哪個電壓施加於每相阻抗。", "miss": 0}, {"id": "6cb237af9fce9adcbecb", "ch": 13, "level": 3, "kind": "互感方向", "prompt": "L1=4 mH、L2=9 mH、k=0.5，依點標示為串聯助磁。求M與等效電感；若線圈1電流為50 Hz、2 A rms，求在線圈2產生的互感電壓分量幅值。 ｜本關求「等效串聯電感」", "params": {"inductance_1": {"value": 4.0, "unit": "mH"}, "inductance_2": {"value": 9.0, "unit": "mH"}, "coupling": 0.5, "frequency": {"value": 50.0, "unit": "Hz"}, "current_rms": {"value": 2.0, "unit": "A"}, "orientation": "aiding"}, "options": ["0.019 H", "0.0285 H", "0.0095 H", "0.038 H"], "hint": "先求 M，再從點標示判斷互感項應相加或相減。", "miss": 0}, {"id": "concept0", "ch": 1, "level": 1, "kind": "物理量", "prompt": "2 秒內有 6 C 電荷通過截面，平均電流是多少？", "options": ["3 A", "12 A", "0.33 A", "6 A"], "hint": "以通過電荷量除以時間。", "miss": 0}, {"id": "concept1", "ch": 4, "level": 2, "kind": "等效電路", "prompt": "戴維寧電壓 12 V、等效電阻 3 Ω，對應的諾頓電流大小為何？", "options": ["4 A", "36 A", "9 A", "0.25 A"], "hint": "思考輸出端短路時，電流流過哪個電阻。", "miss": 0}, {"id": "concept2", "ch": 5, "level": 1, "kind": "負回授", "prompt": "理想運放在線性負回授下，兩輸入端電位差約為多少？", "options": ["0 V", "電源電壓", "輸出電壓", "無限大"], "hint": "有限輸出除以非常大的開迴路增益。", "miss": 0}, {"id": "concept3", "ch": 6, "level": 1, "kind": "連續性", "prompt": "電容電流有限，切換前電容電壓是 3 V，切換瞬間之後為何？", "options": ["3 V", "0 V", "6 V", "−3 V"], "hint": "檢查瞬間改變電壓需要多大的電流。", "miss": 0}, {"id": "concept4", "ch": 12, "level": 1, "kind": "符號辨識", "prompt": "三相供電中，求負載吸收的平均功率占電源輸出平均功率的比例。兩者皆取正值，應選哪個式子？", "options": ["P負載 / P電源", "P電源 / P負載", "Q負載 / P電源", "P負載 / S電源"], "hint": "想像線路有損耗，比值應小於 1。先標清分子與分母。", "miss": 0}, {"id": "concept5", "ch": 12, "level": 2, "kind": "相量方向", "prompt": "四線式 Y 接，三相電流流入負載，中性線電流由負載流回電源。如何計算中性線電流？", "options": ["三相電流相量和", "三相電流大小相加", "必為零", "只取最大相電流"], "hint": "先標示節點電流方向，再用複數形式列 KCL。", "miss": 0}, {"id": "concept6", "ch": 12, "level": 3, "kind": "線量與相量", "prompt": "平衡 Δ 負載的每相電流為 5 A rms。線電流大小為何？", "options": ["5√3 A", "5 A", "5/√3 A", "15 A"], "hint": "線電流是兩支路電流的相量差，兩支路相差 120°。", "miss": 0}], "skipped": 0};
+const $=id=>document.getElementById(id),esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),C=$('scene'),ctx=C.getContext('2d'),abc='ABCD',colors=['#28bfa8','#579cf3','#ed7969','#c58af8'],gold='#ffda76';
+let view='home',session=null,current=null,selection=-1,fallen=-1,fallStart=0,confetti=0,hero=[0,0],regions=[],phase='',deck=0,turn=0,limit=60,timeEnd=0,warning=0,serial=0,loading=false;
+let state={coins:0,owned:[0,3,6],wear:[0,3,6],errors:{},banks:[],fx:true};
+try{let o=JSON.parse(localStorage.getItem('circuit-city1'));if(o?.wear&&o?.banks)state=o;else{let old=JSON.parse(localStorage.getItem('focus-quest-v1'));if(Number.isSafeInteger(old?.points))state.coins=Math.max(0,old.points)}}catch{}
+let notice;function toast(t){$('news').textContent=t;clearTimeout(notice);notice=setTimeout(()=>$('news').textContent='',4500)}
+function save(){try{localStorage.setItem('circuit-city1',JSON.stringify(state))}catch{toast('無法儲存，請檢查瀏覽器空間')} $('gold').textContent='◆ '+state.coins+' 點';$('fx').textContent='音效 '+(state.fx?'開':'關')}
+let audio,loop,beat=0;
+function unlock(){try{audio??=new AudioContext();if(audio.state==='suspended')audio.resume()}catch{toast('無法啟動音訊')}}
+function note(m,d=.25,v=.065,delay=0,end=null){
+ if(!audio)return;let t=audio.currentTime+delay,o=audio.createOscillator(),g=audio.createGain();o.frequency.value=440*2**((m-69)/12);if(end)o.frequency.exponentialRampToValueAtTime(end,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+d+.01)
+}
+function fx(...a){if(state.fx){unlock();a.forEach((m,i)=>note(m,.34,.075,i*.105))}}
+$('fx').onclick=()=>{state.fx=!state.fx;save();fx(72)};
+const tunes=[[60,67,72,64,57,64,69,71],[62,65,69,72,70,65,60,64,67,62,57,60],[55,62,71,74,64,71,76,74,60,67,72,76]];
+function play(){let a=tunes[state.wear[1]-3],m=a[beat++%a.length];note(m,2.3,.035);note(m-12,2.3,.014)}
+$('music').onclick=()=>{unlock();if(loop){clearInterval(loop);loop=null;audio?.close();audio=null;$('music').textContent='♫ 讀書音樂'}else if(audio){play();loop=setInterval(play,780);$('music').textContent='Ⅱ 停止音樂'}};
+function poly(ps,f,s=null,w=2){ctx.beginPath();ps.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=f;ctx.fill();if(s){ctx.strokeStyle=s;ctx.lineWidth=w;ctx.stroke()}}
+function box(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function oval(x,y,w,h,c){ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,7);ctx.fillStyle=c;ctx.fill()}
+function text(t,x,y,n,c='#fff8dc'){ctx.fillStyle=c;ctx.font='bold '+n+'px "Microsoft JhengHei",system-ui';ctx.textAlign='center';ctx.fillText(t,x,y)}
+function shade(c,f){return '#'+c.slice(1).match(/../g).map(v=>Math.min(255,Math.floor(parseInt(v,16)*f)).toString(16).padStart(2,'0')).join('')}
+function tower(x,y,w,h,c,fort=false){
+ const top=y-h;box(x,top,w,h,'#f0cf99');box(x+w*.65,top,w*.35,h,'#bc8967');box(x-4,top,w+8,7,'#73463b');
+ for(let yy=top+15;yy<y-13;yy+=29){box(x+w*.2,yy,w*.15,14,'#563e44');box(x+w*.23,yy+4,w*.08,9,'#ffce65');box(x+w*.74,yy-2,w*.1,12,'#694350')}
+ if(!fort){box(x+w*.48,top,5,h,'#875740');box(x,top+h*.5,w,5,'#84503e')}
+ let peak=top-w*(fort?1.35:.58);
+ poly([[x-10,top],[x+w*.45,peak],[x+w+10,top]],c);poly([[x+w*.45,peak],[x+w*.62,top],[x+w+10,top]],shade(c,.68));
+ if(fort){box(x+w*.45,peak-33,3,35,'#5b4145');poly([[x+w*.45,peak-33],[x+w*.45+32,peak-24],[x+w*.45,peak-14]],'#e04f3f')}
+}
+function tree(x,y,k){box(x-4*k,y-34*k,8*k,34*k,'#704438');for(let i=0;i<3;i++){let t=y-(13+i*21)*k,w=(33-i*5)*k;poly([[x-w,t],[x,t-49*k],[x+w,t]],['#235b54','#328067','#55a879'][i]);poly([[x,t],[x,t-49*k],[x+w,t]],'#173d463d')}}
+function knight(x,y,k,c,hat=0){
+ ctx.save();ctx.translate(x,y);ctx.scale(k,k);
+ oval(0,0,22,6,'#08192666');box(-14,-13,11,12,'#55382e');box(4,-13,11,12,'#55382e');
+ poly([[-14,-40],[14,-40],[20,-10],[-19,-10]],c,'#383342',2);box(-15,-22,30,5,'#714331');box(-3,-22,7,6,gold);
+ oval(0,-49,23,23,'#343142');oval(0,-50,21,21,c);oval(0,-46,17,13,'#392c35');for(let j of [-7,7])oval(j,-46,2.7,4.6,'#ffedbb');
+ if(hat===1){poly([[-21,-63],[-25,-79],[-9,-71],[0,-86],[9,-71],[23,-79],[19,-63]],gold,'#9e5a24');oval(0,-70,4,5,'#d54444')}
+ else{poly([[-25,-62],[0,-90],[24,-62]],c,'#3d3948');box(-26,-65,52,6,gold)}
+ ctx.restore()
+}
+const skies=[['#64c2eb','#ffecbd','#599cb4','#177b99'],['#a26790','#ffbe71','#a4565d','#794271'],['#101b4b','#6161a5','#363661','#193456']];
+function backdrop(t){
+ let [a,b,c,d]=skies[state.wear[0]],g=ctx.createLinearGradient(0,0,0,310);g.addColorStop(0,a);g.addColorStop(1,b);box(0,0,1200,560,g);oval(916,86,47,47,'#fff3bf');
+ for(let i=0;i<7;i++){let x=(i*238+t*5)%1550-145,y=44+i%3*39;oval(x,y,60,12,'#ffffff69');oval(x+16,y-9,25,17,'#ffffff69')}
+ for(let i=0;i<12;i++){let x=i*129-110,y=87+(i*41)%83;poly([[x-180,286],[x,y],[x+179,286]],c);poly([[x,y],[x+46,y+51],[x-7,y+30],[x-40,y+45]],'#fff2d9a3')}
+ box(0,259,1200,301,d);
+ for(let i=0;i<100;i++)box((i*79+20*Math.sin(t+i))%1200,268+(i*67)%284,18+i%40,2,'#ffefb732');
+ for(let j=0;j<2;j++){ctx.save();if(j){ctx.translate(1200,0);ctx.scale(-1,1)}
+ for(let i=0;i<7;i++)tower(i*70,261,72,55+i*17%40,['#9f4140','#be6150','#50638c'][i%3]);
+ tower(300,255,65,105,'#375582',true);tower(40,285,95,146,'#42568b',true);
+ poly([[0,250],[420,250],[0,442]],'#586569');poly([[0,242],[435,242],[0,399]],'#6a9c63');for(let i=0;i<5;i++)tree(i*53,340-i*17,1.4-i*.16);ctx.restore()}
+ if(state.wear[0]===2){box(0,0,1200,560,'#11143d49');for(let i=0;i<50;i++)oval((i*119)%1200,10+i*31%135,1.7,1.7,'white')}
+}
+function stall(x,y,k,c,name,idx,t){
+ ctx.save();ctx.translate(x,y);ctx.scale(k,k);
+ oval(0,7,168,20,'#321c314a');for(let j of [-125,115])box(j,-204,12,204,'#72422d');
+ box(-123,-185,244,150,'#573430');box(-115,-139,230,5,'#a97447');
+ for(let j=-4;j<=4;j++){box(j*23-7,-159,14,20,j%2?'#af7654':'#dc9c52');box(j*23-4,-165,8,7,gold)}
+ knight(0,-52,1.15,c,idx%2);
+ box(-143,-65,286,68,'#80472e');for(let j=-137;j<140;j+=24)box(j,-58,21,56,'#ac6940');box(-149,-70,298,11,'#ecc082');
+ for(let j=0;j<10;j++){let l=-155+j*31,u=-121+j*24.2,f=j%2?'#ffe4ac':c;poly([[u,-235],[u+24.2,-235],[l+31,-176],[l,-176]],f);oval(l+15.5,-176,15.5,13,shade(f,.92))}
+ box(-110,-53,220,44,'#553028');text(name,0,-22,23);text(['☀','♫','✦'][idx],86,-88,38+Math.sin(t)*2,gold);ctx.restore()
+}
+// Camera at (0, 9, 12) looking down at the platforms. Perspective divide after rotation.
+function project(x,y,z){let depth=15-.8*z-.6*y;return [600+875*x/depth,308+875*(.6*z-.8*y)/depth]}
+let pad=[[-2.65,-2.1],[2.65,-2.1],[-2.65,2.1],[2.65,2.1]];
+function tile(x,z,y,i,active){
+ let pts=[[-2.47,-1.92],[2.47,-1.92],[2.47,1.92],[-2.47,1.92]],face=(h,k)=>pts.map(([a,b])=>project(x+a*k,h,z+b*k)),p=face(y,1),bottom=face(y-.67,.96),col=colors[i];
+ for(let j of [0,1,3,2])poly([p[j],p[(j+1)%4],bottom[(j+1)%4],bottom[j]],shade(col,j===2?.55:.39),'#173345',2)
+ poly(p,shade(col,.83),active?'#fff9bd':'#23334a',active?6:3);poly(face(y,.9),col,'#ffffff88',2);
+ for(let j of [-1,1])for(let k of [-1,1]){let [a,b]=project(x+2*j,y,z+1.41*k);oval(a,b,4,3,'#fff1b5')}
+ let [a,b]=project(x,y,z);text(abc[i],a,b+17,z>0?57:46,'#17253d');regions[i]=p
+}
+function render(t){
+ backdrop(t);regions=[];
+ if(view==='shop'){
+  box(0,370,1200,200,'#b88964');for(let i=0;i<6;i++)for(let j=0;j<14;j++)box(j*98-i%2*49,375+i*34,94,31,i%2?'#d4a075':'#c19170');
+  ['風景畫商','吟遊樂師','工藝小舖'].forEach((n,i)=>stall(222+378*i,458,1.13,['#c44742','#307f78','#765397'][i],n,i,t))
+ }else{
+ let elapsed=(performance.now()-fallStart)/1000,drop=i=>fallen===i?Math.min(15,12*elapsed*elapsed):0;
+ for(let i=0;i<4;i++)tile(...pad[i],-drop(i),i,selection===i);
+ let target=selection<0?[0,0]:pad[selection];hero[0]+=(target[0]-hero[0])*.18;hero[1]+=(target[1]-hero[1])*.18;
+ let [x,y]=project(hero[0]+(selection<0?0:1.12),-drop(selection<0?8:selection),hero[1]+.47);
+ knight(x,y+Math.sin(t*4)*2,selection>1?1.11:.94,'#e36b44',1);
+ if(current?.players&&phase==='show')current.players.filter(p=>p.name!==current.me.name&&p.pick!=null).forEach((p,i)=>{let [a,b]=pad[p.pick],[x,y]=project(a-1.6+i%3*.45,!p.alive?-Math.min(15,12*elapsed*elapsed):0,b+.65);knight(x,y,.69,'#7958ae')});
+ if(view!=='game'){for(let j of [-1,1]){let x=600+j*472;box(x-76,428,152,132,'#836150');box(x-81,422,162,20,'#f7ce96');if(state.wear[2]===7){box(x-4,306,8,124,'#704136');poly([[x,307],[x+64,315],[x+64,395],[x+31,378],[x,390]],'#c24953');text('⚜',x+32,356,31,gold)}else if(state.wear[2]===8){oval(x,363,60,60,'#ffe28b47');poly([[x,292],[x+33,353],[x,416],[x-33,353]],'#8ceafb','#ffeca7',4);poly([[x,292],[x+33,353],[x,416]],'#5587dc')}else tree(x,426,1.15)}}
+ }
+ if(confetti>performance.now())for(let i=0;i<78;i++)text('✦',(i*133+Math.sin(t+i)*28)%1200,(i*79+t*172)%640-30,13+i%18,i%2?gold:'#fff');
+}
+let last=0;function animate(ms){if(ms-last>32){render(ms/1000);last=ms}requestAnimationFrame(animate)}requestAnimationFrame(animate);
+const P=$('panel'),Q=$('quiz'),figs=['','ohm','node','rlc','divider','rc','ac','star','delta'];
+function diagram(id){
+ if(!id)return '';
+ let label=(x,y,s)=>'<text x="'+x+'" y="'+y+'" fill="#132e42" text-anchor="middle" font-size="14" stroke="none">'+s+'</text>';
+ let r='M20 51 V24 H80 l5 -7 9 14 9 -14 9 14 9 -14 5 7 H206',source='M20 81 V110 H206 M20 51 a15 15 0 1 1 0 30 a15 15 0 1 1 0 -30',side='v18 l-6 5 12 9 -12 9 12 9 -6 6 V110',path=r+' '+source,labels=label(103,14,'R')+label(20,70,id==='ac'?'∿':'±');
+ if(id==='star'||id==='delta'){path=id==='star'?'M124 15 V66 L50 110 M124 66 L198 110':'M124 15 L50 110 H198 Z';labels=label(124,13,'A')+label(36,115,'B')+label(212,115,'C')+label(124,91,id==='star'?'Y':'Δ')+label(166,58,'Z')+label(85,58,'Z')+label(140,id==='star'?42:126,'Z')}
+ else if(id==='node'||id==='divider'){path+=' M151 24 '+side+' M206 24 '+side;labels+=label(165,19,id==='node'?'A':'OUT')+label(129,70,'R₂')+label(229,70,id==='node'?'R₃':'RL')}
+ else if(id==='ohm')path+=' V24';
+ else{path+=' M206 24 V61 M188 61 H224 M188 70 H224 M206 70 V110';labels+=label(238,70,'C');if(id!=='rc'){path=path.replace('H206','H139 q5 -16 10 0 q5 -16 10 0 q5 -16 10 0 q5 -16 10 0 H206');labels+=label(159,13,'L')}}
+ return '<svg viewBox="0 0 258 134" role="img" aria-label="電路拓撲示意"><path d="'+path+'" fill="none" stroke="#184552" stroke-width="2.4"/>'+labels+'</svg>'
+}
+const demo={subject:'電路學',name:'電路學 1–13 章',questions:bank.demo.map((q,i)=>({...q,answer:0,fig:({0:'node',1:'ohm',2:'divider',3:'rc',5:'rlc',7:'ac',8:'star',16:'delta'})[i]||''}))};
+const personal={subject:'電路學',name:'我的錯題',questions:bank.personal.map(q=>({...q,answer:0,fig:''}))};
+const decks=()=>[demo,...(personal.questions.length?[personal]:[]),...state.banks];
+const opts=a=>a.map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join('');
+function setPage(v,title,sub=''){
+ serial++;view=v;selection=fallen=-1;phase='';current=null;session=null;loading=false;Q.innerHTML='';P.innerHTML='';$('board').className=v==='game'?'play':'';$('place').textContent=title;
+ $('heroCopy').innerHTML=sub?'<span>FOCUSFLOW　/　CIRCUIT CITY</span><h1>'+sub+'</h1>':'';
+ for(let e of $('nav').children)e.className=e.id===v?'on':'';
+}
+function nav(v){if((view==='game'||view==='wait')&&!confirm('要離開這場遊戲嗎？未結算點數將不保留。'))return;({home,room,books,shop})[v]()}
+for(let e of $('nav').children)e.onclick=()=>nav(e.id);
+const miss=q=>(q.miss||0)+(state.errors['q'+q.id]||0);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setup(multi){
+ let arr=decks();if(!arr[deck])deck=0;
+ P.innerHTML='<div class="cols"><section><h2>'+(multi?'建立同學房間':'選擇挑戰')+'</h2><div class="row"><label>題庫<select id="deck">'+opts(arr.map(b=>b.subject+' / '+b.name+' ('+b.questions.length+')'))+'</select></label><label>玩法<select id="mode"><option value="points">練習制 · 錯扣 10 點</option><option value="fall">生存制 · 落台淘汰</option></select></label><label>題數（1–40）<input id="num" type="number" min="1" max="40" value="5"></label></div><div class="row" style="margin-top:12px"><select aria-label="章節" id="ch"></select><select id="kind" aria-label="類型"></select><select id="level" aria-label="難度">'+opts(['所有難度','基礎','進階','挑戰'])+'</select><select id="freq" aria-label="錯誤頻率">'+opts(['不限頻率','曾錯','高頻 ≥ 3','未錯'])+'</select></div><p id="size"></p><button class="primary" id="start">'+(multi?'開房並分享本局題目':'進入競技場')+'</button> <button id="sample">示範一題</button></section><aside>'+(multi?'<h2>加入房間</h2><label>你的暱稱（開房也要填）<input maxlength="16" id="nick" placeholder="例如　小電"></label><div class="row"><input style="width:140px" id="pin" maxlength="6" inputmode="numeric" placeholder="六位數房號"><button id="join">加入</button></div><p>兩人起玩，答對 ×1.5。房主開局前，所有人要連到同一台主機。</p>':'<h2>踏上你的答案</h2><p>點平台或按 A、B、C、D 移動，確認後按 Enter 鎖定。圖題 60 秒，文字題 90 秒。每題可求助一次。</p><p>答對得 10、20 或 30 點，整局全對另加 30 點。常錯題優先出現。</p><button id="group">召集同學</button>')+'</aside></div><div id="message"></div>';
+ $('deck').value=deck;
+ let list=[],chs,kinds;
+ function change(){deck=+$('deck').value;let qs=arr[deck].questions;chs=[...new Set(qs.map(q=>''+q.ch))].sort((a,b)=>a-b);kinds=[...new Set(qs.map(q=>q.kind))];$('ch').innerHTML=opts(['全部單元',...chs.map(v=>'單元 '+v)]);$('kind').innerHTML=opts(['全部類型',...kinds]);filter()}
+ function filter(){list=arr[deck].questions.filter(q=>(!+$('ch').value||String(q.ch)===chs[+$('ch').value-1])&&(!+$('kind').value||q.kind===kinds[+$('kind').value-1])&&(!+$('level').value||q.level===+$('level').value)&&[true,miss(q)>0,miss(q)>=3,!miss(q)][+$('freq').value]);
+ let n=Number($('num').value);$('start').disabled=!list.length||!Number.isInteger(n)||n<1||n>40;$('size').textContent='符合 '+list.length+' 題　'+($('start').disabled?'請調整篩選或題數':'本局 '+Math.min(list.length,n)+' 題，依難度排列')+(bank.skipped?'　略過 '+bank.skipped+' 筆無法驗算的個人題':'')}
+ change();$('deck').onchange=change;for(let id of ['ch','kind','level','freq','num'])$(id).oninput=filter;
+ $('sample').onclick=()=>solo([demo.questions[0]],$('mode').value);
+ $('start').onclick=()=>{
+ let qs=shuffle(list).sort((a,b)=>miss(b)-miss(a)).slice(0,+$('num').value).sort((a,b)=>a.level-b.level);
+ if(!multi)return solo(qs,$('mode').value);
+ if(arr[deck]===personal&&!confirm('同房玩家將看見這些題面及選項，確認沒有個人資料嗎？'))return;
+ connect('create',{mode:$('mode').value,bank:clean({...arr[deck],questions:qs.map(randomize)})})};
+ if(multi){$('join').onclick=()=>connect('join',{code:$('pin').value.trim()});$('message').textContent=hosted?'請勿在題面或暱稱填寫私人資料。':lanHelp}else $('group').onclick=room
+}
+function home(){setPage('home','城鎮大廳','迴路城');setup(false)}
+function room(){setPage('room','組隊練習','多人廣場');setup(true)}
+const hosted=/^https?:$/.test(location.protocol)&&location.port==='8790',lanHelp='連線請在電腦執行「啟動教室連線.cmd」，所有人開啟主機顯示的區網網址。單機版可用 JSON 交換題庫。';
+function randomize(q){let order=shuffle([0,1,2,3]);return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)}}
+function clean(b){
+ function str(s,max=100){if(typeof s!=='string'||!s.trim()||s.length>max)throw Error('欄位空白、格式不符或太長');return s.trim()}
+ if(!Array.isArray(b.questions)||!b.questions.length||b.questions.length>40)throw Error('題庫需有 1 至 40 題');
+ return {subject:str(b.subject,40),name:str(b.name,60),questions:b.questions.map((q,i)=>{
+ let a=q.answer,o=q.options;if(!Array.isArray(o)||o.length!==4||new Set(o.map(s=>str(s,150))).size!==4||![0,1,2,3].includes(a)||!figs.includes(q.fig||'')||![1,2,3].includes(q.level??1))throw Error('第 '+(i+1)+' 題選項、圖示或答案格式有誤');
+ return {id:str(q.id||'u'+Date.now()+i),prompt:str(q.prompt,900),options:o,answer:a,kind:str(q.kind||'綜合'),level:q.level??1,ch:str(String(q.ch??1),20),hint:str(q.hint||'回頭找出題目的已知條件。',450),fig:q.fig||''}
+ })}
+}
+async function api(action,payload={}){
+ if(!hosted)throw Error(lanHelp);
+ let res=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,action}),signal:AbortSignal.timeout(5000)});
+ let data=await res.json();if(data.error)throw Error(data.error);return data
+}
+function books(){
+ setPage('books','圖書館','共享題庫');
+ P.innerHTML='<div class="cols"><section><h2>我的書架</h2><p>下載範例改寫科目與題目，或載入同學提供的 JSON。每份最多 40 題，四個選項，答案索引從 0 到 3。</p><label class="button">＋ 匯入題庫 JSON<input type="file" id="import" accept=".json" hidden></label><div id="shelf"></div></section><aside><h2>同學上傳的題庫</h2><p>僅同一台教室主機可見，關閉主機後清空。分享前請刪除個資並核對答案。</p><button id="refresh">重新整理</button><div id="shared"></div></aside></div>';
+ const add=b=>{if(state.banks.length>=30)throw Error('本機書架已滿');state.banks.push(clean(b));save();books();toast('已加入書架')};
+ $('import').onchange=async e=>{try{let f=e.target.files[0];if(!f||f.size>400000)throw Error('檔案上限 400 KB');add(JSON.parse(await f.text()))}catch(err){toast(err.message)}};
+ decks().forEach((b,i)=>{if(b===personal)return;let row=document.createElement('div');row.className='line row';row.innerHTML='<b>'+esc(b.subject+' / '+b.name)+'</b><button>練習</button><button>下載</button><button>分享至教室</button>'+(state.banks.includes(b)?'<button>移除</button>':'');let [go,dl,pub,rm]=row.querySelectorAll('button');go.onclick=()=>{deck=i;home()};dl.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(clean(b),null,2)],{type:'application/json'}));a.download='city-questions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ pub.onclick=async()=>{try{if(!hosted)throw Error(lanHelp);if(confirm('分享此題庫及解答至教室內所有玩家？')){await api('publish',{bank:clean(b)});books()}}catch(e){toast(e.message)}};
+ if(rm)rm.onclick=()=>{if(confirm('移除此本機題庫？')){state.banks.splice(state.banks.indexOf(b),1);deck=0;save();books()}};
+ $('shelf').append(row)});
+ $('refresh').onclick=async()=>{let dest=$('shared');try{let {banks}=await api('list');dest.textContent=Object.keys(banks).length?'':'目前沒有分享題庫。';for(let [key,[sub,name,n]] of Object.entries(banks)){let btn=document.createElement('button');btn.textContent='加入 '+sub+' / '+name+' · '+n+' 題';btn.onclick=async()=>{try{add(await api('get',{key}))}catch(e){toast(e.message)}};dest.append(btn)}}catch(e){dest.textContent=e.message}};$('refresh').click()
+}
+const goods=['晴空港灣','琥珀晚霞','星夜城堡','微光','雨夜琴房','晨間書桌','蒼松','騎士旗幟','星晶石'],prices=[0,40,80,0,50,70,0,25,60];
+function shop(){setPage('shop','中世紀市集','王城集市');P.innerHTML='<div class="cardgrid">'+['遊戲背景','讀書音樂','大廳裝飾'].map((v,j)=>'<section><h2>'+v+'</h2>'+goods.slice(j*3,j*3+3).map((n,k)=>{let i=j*3+k,has=state.owned.includes(i),on=state.wear[j]===i;return '<div class="line">'+n+'<button data-item="'+i+'" '+(on||!has&&state.coins<prices[i]?'disabled':'')+'>'+(on?'使用中':has?'套用':'◆ '+prices[i])+'</button></div>'}).join('')+'</section>').join('')+'</div><p>解鎖後可免費切換。音樂請按上方播放，裝飾可回大廳查看。</p>';
+ for(let b of P.querySelectorAll('button'))b.onclick=()=>{let i=+b.dataset.item;if(!state.owned.includes(i)){if(state.coins<prices[i])return;state.coins-=prices[i];state.owned.push(i)}state.wear[Math.floor(i/3)]=i;beat=0;save();fx(67,71,74);shop();toast('已套用 '+goods[i])}
+}
+let soloList=[],missed=[],mode='points',score=0,right=0,lastKey='',rewarded=false,locked=false,streak=0;
+function init(){setPage('game','競技場');unlock();turn=score=right=streak=0;missed=[];lastKey='';rewarded=false;window.scrollTo(0,0)}
+function solo(qs,m){init();mode=m;soloList=qs.map(randomize);startQuestion(soloList[0],soloList.length)}
+function startQuestion(q,total,remain){
+ current={...current,q};phase='play';selection=fallen=-1;locked=false;limit=q.fig?60:90;timeEnd=performance.now()+(remain??limit)*1000;warning=0;
+ $('place').textContent=(session?'房間 '+session.code+'　×1.5':'單人')+'　'+(mode==='fall'?'生存':'練習')+'　'+score+' 點';
+ Q.innerHTML='<section><div class="row"><b>第 '+(turn+1)+' / '+total+' 關</b><span>'+esc(q.kind)+'　'+['','基礎','進階','挑戰'][q.level]+'</span><span id="clock">剩餘 <b id="timer"></b> 秒</span></div><div class="bar"><i id="timebar"></i></div><div class="qrow"><div><h2>'+esc(q.prompt)+'</h2>'+(q.params?'<details><summary>題目參數</summary>'+esc(JSON.stringify(q.params))+'</details>':'')+'<span id="tip"></span></div>'+diagram(q.fig)+'</div></section>';
+ P.innerHTML='<div class="answers">'+q.options.map((s,i)=>'<button style="--c:'+colors[i]+'"><span>'+abc[i]+'</span>'+esc(s)+'</button>').join('')+'</div><div class="row"><button class="primary" id="lock" disabled>確認答案 ↵</button><button id="hint">求助一次</button><span id="result">點選平台或按 A / B / C / D</span></div><div id="players"></div>';
+ P.querySelectorAll('.answers button').forEach((b,i)=>b.onclick=()=>pick(i));
+ $('lock').onclick=submit;$('hint').onclick=()=>{$('tip').textContent=q.hint;$('hint').disabled=true;fx(67,72)};
+ clock();fx(60,67)
+}
+function pick(i){if(phase!=='play'||locked||performance.now()>=timeEnd||current.me?.alive===false)return;selection=i;fx(60+i*2);P.querySelectorAll('.answers button').forEach((b,j)=>b.classList.toggle('chosen',i===j));$('lock').disabled=false;$('result').textContent='已走到 '+abc[i]+'，請確認'}
+C.onclick=e=>{let r=C.getBoundingClientRect(),k=Math.min(r.width/1200,r.height/560),x=(e.clientX-r.left-r.width/2)/k+600,y=(e.clientY-r.top-r.height/2)/k+280;
+ if(view==='shop'){let i=Math.floor(x/400);P.querySelectorAll('section')[i]?.scrollIntoView({block:'center'});return}
+ if(view!=='game')return;
+ regions.forEach((p,i)=>{let inside=false;for(let j=0,l=p.length-1;j<p.length;l=j++){let [a,b]=p[j],[c,d]=p[l];if((b>y)!==(d>y)&&x<(c-a)*(y-b)/(d-b)+a)inside=!inside}if(inside)pick(i)})
+};
+document.addEventListener('keydown',e=>{if(view!=='game'||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;let i=abc.indexOf(e.key.toUpperCase());if(i>=0)pick(i);if(e.key==='Enter'&&phase==='play'&&selection>=0){e.preventDefault();submit()}});
+function clock(){
+ if(view!=='game'||!$('timer'))return;
+ let n=Math.max(0,Math.ceil((timeEnd-performance.now())/1000));
+ $('timer').textContent=n;$('timebar').style.width=Math.min(100,n*100/limit)+'%';
+ if(phase==='play'&&n>0&&n<=5&&n!==warning&&!locked){warning=n;fx(80)}
+ if(n===0&&phase==='play'&&!session&&!locked){selection=-1;submit()}
+}
+setInterval(clock,125);
+function submit(){
+ if(locked||phase!=='play')return;
+ if(performance.now()>=timeEnd)selection=-1;
+ if(selection<0&&performance.now()<timeEnd)return;
+ locked=true;$('lock').disabled=true;
+ if(session){$('result').textContent='答案已鎖定，等候同學';if(selection>=0)send('answer',{pick:selection,i:turn});return}
+ let q=current.q,ok=selection===q.answer;score=Math.max(0,score+(ok?10*q.level:-10));if(ok)right++;
+ if(right===soloList.length)score+=30;
+ reveal(q,ok);
+ $('lock').textContent=turn+1>=soloList.length||fallen>=0?'查看結算':'下一題';$('lock').disabled=false;
+ $('lock').onclick=()=>{if(++turn>=soloList.length||fallen>=0)finish(soloList.length);else startQuestion(soloList[turn],soloList.length)}
+}
+function reveal(q,ok){
+ phase='show';locked=true;let lost=!ok&&mode==='fall';$('hint').disabled=true;
+ if(ok){streak++;fx(67,71,74)}else{
+ streak=0;missed.push(q);let key='q'+q.id;state.errors[key]=(state.errors[key]||0)+1;save();
+ if(lost){if(selection<0)selection=[0,1,2,3].find(i=>i!==q.answer);fallen=selection;fallStart=performance.now()}
+ if(state.fx)note(66,.85,.1,0,70)
+ }
+ $('result').className=ok?'good':'bad';$('result').textContent=(ok?'答對！連對 '+streak+' 題':lost?'落台淘汰':'答錯或逾時，扣 10 點，最低 0 點')+'　目前 '+score+' 點';
+ $('tip').textContent=q.hint;P.querySelectorAll('.answers button').forEach((b,i)=>{b.disabled=true;if(i===q.answer){b.style.opacity=1;b.style.background='#176454';b.append(' ✓')}});
+ $('place').textContent=lost?'平台崩落':ok?'答對了！':'訂正後再試';
+ if(session)$('lock').textContent='等待下一輪'
+}
+function finish(total,players=[]){
+ if(rewarded)return;rewarded=true;state.coins+=score;save();let perfect=right===total,miss=missed.slice(),m=mode;
+ if(perfect){confetti=performance.now()+4500;fx(60,64,67,72,76)}
+ setPage('end','本局結算',perfect?'✦ 全對通關 ✦':'挑戰結束');
+ P.innerHTML='<section><h2>答對 '+right+' / '+total+' 題　<b>＋'+score+' 點</b></h2><p>'+(perfect?'已含全對獎勵 30 點。':'重新列式，確認數字、方向與單位。')+'</p>'+(players.length?ranking(players):'')+miss.map(q=>'<details><summary>'+esc(q.prompt)+'</summary>'+esc(q.hint)+'</details>').join('')+'<div class="row">'+(miss.length?'<button id="retry">單人重練錯題</button>':'')+'<button id="market" class="primary">前往市集</button><button id="back">回大廳</button></div></section>';
+ if($('retry'))$('retry').onclick=()=>solo(miss,m);$('market').onclick=shop;$('back').onclick=home
+}
+function ranking(players){return '<p>'+players.slice().sort((a,b)=>b.score-a.score).map(x=>esc(x.name)+' '+x.score+' 點'+(!x.alive?'（淘汰）':x.ready?' ✓':'')).join('　')+'</p>'}
+async function connect(action,extra){
+ if(loading)return;let id=serial;loading=true;unlock();
+ try{let data=await api(action,{...extra,name:$('nick').value.trim()});if(id!==serial)return;
+ init();view='wait';session={token:data.token,code:data.code};mode=data.mode;apply(data)
+ }catch(e){toast(e.message)}finally{loading=false}
+}
+let requestNo=0,applied=0;
+async function send(action='poll',payload={}){
+ let id=serial,req=++requestNo;
+ try{let data=await api(action,{...session,...payload});if(id===serial&&req>applied){applied=req;apply(data)}}
+ catch(e){if(id===serial){toast(e.message);if(action==='answer'&&phase==='play'){locked=false;$('lock').disabled=false}}}
+}
+setInterval(()=>{if(session&&!loading){loading=true;send().finally(()=>loading=false)}},800);
+function apply(data){
+ let k=data.phase+data.i,fresh=k!==lastKey;lastKey=k;let prev=current?.me;current=data;score=data.me.score;right=data.me.right;
+ if(data.phase==='wait'){
+ $('place').textContent='等候開局';P.innerHTML='<section><h2>房號 '+data.code+'　'+esc(data.subject)+'　'+data.total+' 題</h2>'+ranking(data.players)+(data.host?'<button class="primary" id="begin" '+(data.players.length<2?'disabled':'')+'>全員開始</button>':'請等房主開始')+'</section>';if($('begin'))$('begin').onclick=()=>send('start');return}
+ if(data.phase==='done'){finish(data.total,data.players);return}
+ view='game';turn=data.i;
+ if(fresh&&(data.phase==='play'||!$('timer')||phase==='show'))startQuestion(data.q,data.total,data.remaining);
+ timeEnd=performance.now()+data.remaining*1000;
+ if(data.phase==='show'&&fresh){
+ if(prev?.alive!==false){selection=data.me.pick??-1;reveal(data.q,selection===data.q.answer)}
+ else phase='show'
+ }
+ if(!data.me.alive&&data.phase==='play'){locked=true;$('result').textContent='你已淘汰，繼續觀戰';$('lock').disabled=true}
+ if(data.phase==='play'&&data.me.pick!=null){locked=true;$('lock').disabled=true}
+ $('players').innerHTML=ranking(data.players)
+}
+save();home();
+</script></html>

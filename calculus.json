@@ -1,0 +1,86 @@
+{
+  "subject": "微積分",
+  "name": "冪函數微分入門",
+  "questions": [
+    {
+      "id": "math2",
+      "ch": 1,
+      "level": 1,
+      "kind": "微分",
+      "fig": "",
+      "prompt": "函數 f(x) = 2x²，求 f′(x)。",
+      "options": [
+        "4x",
+        "2x",
+        "2x²",
+        "4"
+      ],
+      "answer": 0,
+      "hint": "冪次移到前方相乘，再將次方減一。"
+    },
+    {
+      "id": "math3",
+      "ch": 1,
+      "level": 1,
+      "kind": "微分",
+      "fig": "",
+      "prompt": "函數 f(x) = 3x²，求 f′(x)。",
+      "options": [
+        "6x",
+        "3x",
+        "3x²",
+        "6"
+      ],
+      "answer": 0,
+      "hint": "冪次移到前方相乘，再將次方減一。"
+    },
+    {
+      "id": "math4",
+      "ch": 1,
+      "level": 1,
+      "kind": "微分",
+      "fig": "",
+      "prompt": "函數 f(x) = 4x²，求 f′(x)。",
+      "options": [
+        "8x",
+        "4x",
+        "4x²",
+        "8"
+      ],
+      "answer": 0,
+      "hint": "冪次移到前方相乘，再將次方減一。"
+    },
+    {
+      "id": "math5",
+      "ch": 1,
+      "level": 1,
+      "kind": "微分",
+      "fig": "",
+      "prompt": "函數 f(x) = 5x²，求 f′(x)。",
+      "options": [
+        "10x",
+        "5x",
+        "5x²",
+        "10"
+      ],
+      "answer": 0,
+      "hint": "冪次移到前方相乘，再將次方減一。"
+    },
+    {
+      "id": "math6",
+      "ch": 1,
+      "level": 1,
+      "kind": "微分",
+      "fig": "",
+      "prompt": "函數 f(x) = 6x²，求 f′(x)。",
+      "options": [
+        "12x",
+        "6x",
+        "6x²",
+        "12"
+      ],
+      "answer": 0,
+      "hint": "冪次移到前方相乘，再將次方減一。"
+    }
+  ]
+}
