@@ -2,13 +2,13 @@
 
 114504513 資電二 黃宣貿｜生成式 AI 期末專題。由我主要製作，內容由 Claude 協助。
 
-**[▶ 直接在瀏覽器遊玩](https://mao0621.github.io/circuit-detective-focusflow/CircuitCity.html)** · [介紹影片（約 3 分鐘）](https://youtu.be/Dx3F_8YUXns) · [期末簡報 PDF](https://drive.google.com/file/d/1nQsNA-Bik9e2kg48kKZQlTMhSkXgC_LF/view?usp=sharing) · [Colab 筆記本](https://colab.research.google.com/drive/1_OaxIjyzcP3xYI1fGeQifkNGDwBM4OgT)
+**[▶ 直接在瀏覽器遊玩](https://mao0621.github.io/circuit-detective-focusflow/CircuitCity.html)** · [介紹影片（約 2 分 30 秒）](https://youtu.be/njGn7LWsiWU) · [期末簡報 PDF](https://drive.google.com/file/d/1nQsNA-Bik9e2kg48kKZQlTMhSkXgC_LF/view?usp=sharing) · [Colab 筆記本](https://colab.research.google.com/drive/1_OaxIjyzcP3xYI1fGeQifkNGDwBM4OgT)
 
 迴路城是一座細像素風的中世紀城鎮，把電路學和其他科目的複習做成可以走動、打怪、升級的遊戲。答題就是攻擊，答錯的題目會自動變成錯題卡，再搭配 FocusFlow 專注讀書與番茄鐘，形成「練習 → 訂正 → 複習」的循環。
 
 ## 怎麼玩
 
-- 點上方「直接在瀏覽器遊玩」即可開始，不需安裝。進度存在自己的瀏覽器裡，換電腦或清除資料前請先在「學習紀錄」下載備份。
+- 點上方「直接在瀏覽器遊玩」即可開始，不需安裝。進度存在自己的瀏覽器裡；要換裝置時，按上方「☁ 存檔」上傳進度，再到另一台輸入存檔碼就能接續。
 - WASD 走動，或點地面、地標前往；靠近後按 F 互動，B 開背包。
 - 第一次走進訓練場會出現「一分鐘上手」：選科目做 5 題前測，過幾天再做後測。
 
@@ -24,6 +24,7 @@
 | 錯題統整 | 依科目、章節、難度彙整錯誤次數，可組成測驗或下載講義 |
 | 生活區 | 溫馨小家、市集造型、釣魚碼頭與魚類圖鑑、四季外觀、晝夜變化、11 種程式即時合成的環境音 |
 | 多人共鬥 | 2～4 人同區網連線合力打怪（需要在本機執行 `city_server.py`，GitHub Pages 版只有單人） |
+| 跨裝置存檔 | 不用註冊，上傳後取得 20 碼存檔碼，手機和電腦都能接續並自動同步；存檔先在裝置上加密，雲端（Firebase）只存密文；也能下載存檔檔案 |
 | 輔助設定 | 易讀字體、放大文字、減少動態、作答時間延長或不限時 |
 
 完整玩法說明見 Colab 筆記本中的「迴路城 v1.2」說明。
@@ -35,6 +36,7 @@
 - 所有重點與題目都不是課本原文，也沒有收錄課本 PDF 或掃描頁。
 - 前後測題數少，只能看大方向，不能證明學習成效；目前沒有同學試用或成績改善的資料。
 - 單機版的點數存在瀏覽器，可以自行修改，不作為成績依據。
+- 知道存檔碼的人都能讀取、覆蓋或刪除那份進度，請不要公開；存檔碼遺失就無法找回雲端進度。
 
 ## 這個 Repository 的檔案
 
