@@ -309,7 +309,7 @@ function setup(multi){
  connect('create',{plus:true,mode:$('mode').value,bank:clean({...arr[deck],questions:qs.map(randomize)})})};
  if(multi){$('join').onclick=()=>connect('join',{code:$('pin').value.trim()});$('message').textContent=hosted?'請勿在題面或暱稱填寫私人資料。':lanHelp}else $('group').onclick=room
 }
-function train(){setPage('train','單人練習','城內訓練場');setup(false);$('sample').insertAdjacentHTML('afterend',' <button id="snapBtn">截圖出題</button>');$('snapBtn').onclick=snapQuiz;if(resumeData()){P.insertAdjacentHTML('afterbegin','<button id="resume" class="primary">返回上次房間</button>');$('resume').onclick=resumeRoom}}
+function train(){setPage('train','單人練習','城內訓練場');setup(false);if(!state.guide9&&!touring&&!state.stats.asked)setTimeout(()=>{if(!document.querySelector('dialog[open]'))guide9()},900);$('sample').insertAdjacentHTML('afterend',' <button id="snapBtn">截圖出題</button>');$('snapBtn').onclick=snapQuiz;if(resumeData()){P.insertAdjacentHTML('afterbegin','<button id="resume" class="primary">返回上次房間</button>');$('resume').onclick=resumeRoom}}
 function room(){setPage('room','組隊練習','多人地下城');setup(true);questPanel();if(resumeData()){P.insertAdjacentHTML('afterbegin','<button id="resume" class="primary">返回上次房間</button>');$('resume').onclick=resumeRoom}}
 const hosted=/^https?:$/.test(location.protocol)&&location.port==='8790',lanHelp='連線請在電腦執行「啟動教室連線.cmd」，所有人開啟主機顯示的區網網址。單機版可用 JSON 交換題庫。';
 function randomize(q){let order=shuffle([0,1,2,3]);return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)}}
@@ -3279,7 +3279,7 @@ function guide9(){
  state.guide9=true;save();let d=dialog9('guideBox','<div class="row"><h2>一分鐘上手</h2><button data-shut style="margin-left:auto">自己逛逛</button></div><ol><li><b>選科目，做 5 題前測</b>　不計點數，答錯也沒關係</li><li><b>看提示，點選錯因</b>　錯題會自動收進錯題卡櫃</li><li><b>照建議複習</b>　過幾天再做一次後測</li></ol><label>想先練哪一科<select id="guideSubject">'+textbooks.map(b=>'<option>'+esc(b.subject)+'</option>').join('')+'</select></label><div class="row"><button class="primary" id="guideGo">開始 5 題前測</button><button id="guideRead">先讀重點</button></div>');
  $('guideGo').onclick=()=>{let s=$('guideSubject').value;d.close();startTrial9(s)};$('guideRead').onclick=()=>{d.close();nav('library')}
 }
-if(!state.guide9&&!touring&&!state.stats.asked)setTimeout(()=>{if(view==='home'&&!document.querySelector('dialog[open]'))guide9()},2600);
+
 $('artBtn').insertAdjacentHTML('beforebegin','<button id="noiseBtn">◌ 環境音</button><button id="logBtn">學習紀錄・輔助</button>');$('noiseBtn').onclick=openNoise9;$('logBtn').onclick=()=>openLog9();
 if(Object.values(state.noise9.on).some(Boolean)){state.noise9.on={}}
 // ==== 第九輪：傳送門特效、雲霧山脈、赤焰古龍、狀態異常 ====
