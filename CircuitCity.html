@@ -148,6 +148,7 @@ body.plain9,body.plain9 *:not(svg *){font-family:"Microsoft JhengHei","PingFang 
 
 #area>b{font-size:clamp(40px,7.6vw,104px)!important;letter-spacing:.24em}#area>span{font-size:clamp(18px,2.4vw,30px)!important}#area>i{width:min(72%,820px)}
 .jobCard small{display:block;margin-top:4px;opacity:.85}.br11 .jobCard canvas{width:72px;height:72px}.wear11 .jobCard{cursor:default}
+.code12{display:block;font:bold 22px/1.6 Consolas,monospace;letter-spacing:1px;text-align:center;padding:10px;border:2px dashed #a9733f;border-radius:8px;overflow-wrap:anywhere;user-select:all}.pair12{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair12 button{display:grid;gap:6px;text-align:left}@media(max-width:700px){.pair12{grid-template-columns:1fr}.code12{font-size:18px}}
 </style>
 <main><header><strong>⚜　迴路城 <small>FocusFlow</small></strong><nav id="nav"><button id="home">互動廣場</button><button id="nest">溫馨小家</button><button id="forest">探索森林</button><button id="library">大圖書館</button><button id="train">訓練場</button><button id="room">多人地下城</button><button id="review">錯題手札</button><button id="books">共享題庫</button><button id="shop">市集</button></nav><div class="row"><b id="gold"></b><button id="fx">音效 開</button><button id="music">♫ 讀書音樂</button><button id="artBtn">角色・畫風</button></div></header>
 <div id="board"><div id="quiz"></div><div id="stage"><canvas width="1200" height="560" id="scene" aria-label="城鎮與四座答題平台"></canvas><div id="place"></div><div id="heroCopy"></div><div id="area" aria-hidden="true"><b></b><i></i><span></span></div></div><div id="panel"></div></div>
@@ -158,7 +159,7 @@ const bank={"personal": [], "demo": [{"id": "58a2d78957fdfc9547c3", "ch": 3, "le
 const $=id=>document.getElementById(id),esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),C=$('scene'),abc='ABCDE',colors=['#28bfa8','#579cf3','#ed7969','#c58af8','#f2b64c'],gold='#ffda76';
 let ctx=C.getContext('2d');
 let view='home',session=null,current=null,selection=-1,fallen=-1,fallStart=0,confetti=0,hero=[0,0],regions=[],phase='',deck=0,turn=0,limit=60,timeEnd=0,warning=0,serial=0,loading=false;
-let state={coins:0,owned:[0,3,6],wear:[0,3,6],errors:{},banks:[],fx:true};
+const boot12=(()=>{try{return localStorage.getItem('circuit-city1')}catch{return null}})();let state={coins:0,owned:[0,3,6],wear:[0,3,6],errors:{},banks:[],fx:true};
 try{let o=JSON.parse(localStorage.getItem('circuit-city1'));if(Array.isArray(o?.wear)&&Array.isArray(o?.banks)&&Array.isArray(o?.owned)&&[[0,1,2,9,10,11],[3,4,5,12,13,14],[6,7,8,15,16,17]].every((s,i)=>s.includes(o.wear[i])))state={...state,...o};else{let old=JSON.parse(localStorage.getItem('focus-quest-v1'));if(Number.isSafeInteger(old?.points))state.coins=Math.max(0,old.points)}}catch{}
 let notice;function toast(t){$('news').textContent=t;clearTimeout(notice);notice=setTimeout(()=>$('news').textContent='',4500)}
 function save(){let ok=true;logCoins();try{if(!touring)localStorage.setItem('circuit-city1',JSON.stringify(state))}catch{ok=false;toast('無法儲存，請檢查瀏覽器空間')} $('gold').textContent='◆ '+state.coins+' 點';$('fx').textContent='音效 '+(state.fx?'開':'關');return ok}
@@ -3265,7 +3266,7 @@ function openLog9(tab='log'){
  if(tab==='log'){let todo=advice9(),by=new Map();state.trials9.forEach(t=>by.set(t.subject,[...(by.get(t.subject)||[]),t]));
   body='<h3>建議的下一步</h3><div class="next9">'+todo.map((x,i)=>'<button data-next="'+i+'"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></button>').join('')+'</div><p>累計作答 '+asked+' 題，答對率 '+(asked?Math.round(state.stats.right/asked*100)+'%':'尚無資料')+'。待訂正 '+Object.values(state.book).filter(r=>!r.reviewed).length+' 題。</p><h3>錯因統計</h3>'+(causeSum9()||'<p>答錯後點選「觀念不清、公式選錯……」，這裡就會統計你最常錯在哪裡。</p>')+'<h3>前測與後測</h3>'+(by.size?[...by].map(([s,l])=>'<div class="line"><span>'+esc(s)+'　'+l.map(t=>t.when+'　'+t.right+'/'+t.total).join('　→　')+'</span><button data-trial="'+esc(s)+'">再測一次</button></div>').join('')+'<p>每次 5 題，題目不同，只能粗略看方向，不能當成學習成效的證明。</p>':'<p>還沒有紀錄。</p>')+'<button id="newTrial">選科目做測驗</button><h3>勘誤回報</h3><p>已記下 '+state.flags9.length+' 題。</p>'+(state.flags9.length?'<button id="flagOut">匯出勘誤清單</button>':'')}
  else if(tab==='aid')body='<p>這些設定會立刻套用，並記在這台裝置。</p>'+[['plain','標準易讀字體','把手寫風字體換成一般黑體'],['big','放大文字','介面文字放大約 15%'],['calm','減少動態','關掉飄落物與彈出動畫']].map(([k,n,t])=>'<label class="check9"><input type="checkbox" data-aid="'+k+'"'+(a[k]?' checked':'')+'><span><b>'+n+'</b><small>'+t+'</small></span></label>').join('')+'<label>單人作答時間<select id="aidTime"><option value="1">標準時間</option><option value="1.5">延長為 1.5 倍</option><option value="0">不限時（沒有快答加成）</option></select></label><label>城裡的天色<select id="skyMode">'+Object.entries(skyModes9).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><p>鍵盤操作：WASD 移動、F 互動、1–4 選答案、Enter 確認、B 背包、Esc 關閉視窗。</p>';
- else body='<p>紀錄只存在這個瀏覽器。換裝置或清除瀏覽資料前，先下載一份備份。備份檔包含你的錯題與筆記，請不要公開。</p><div class="row"><button class="primary" id="keepOut">下載備份</button><label class="button">從備份還原<input type="file" id="keepIn" accept=".json" hidden></label></div>';
+ else body='<p>可以用上方的「☁ 存檔」把進度帶到別台裝置，也可以下載一份存檔檔案自己保管。備份檔包含你的錯題與筆記，請不要公開。</p><div class="row"><button class="primary" id="keepOut">下載備份</button><label class="button">從備份還原<input type="file" id="keepIn" accept=".json" hidden></label></div>';
  let d=dialog9('logBox','<div class="row"><h2>'+tabs[tab]+'</h2><button data-shut style="margin-left:auto">關閉</button></div><div class="row" role="tablist">'+Object.entries(tabs).map(([k,n])=>'<button role="tab" aria-selected="'+(k===tab)+'" data-tab="'+k+'"'+(k===tab?' class="primary"':'')+'>'+n+'</button>').join('')+'</div>'+body);
  d.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>openLog9(b.dataset.tab));
  const file=(name,data)=>{let l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),1000)};
@@ -3614,6 +3615,98 @@ function churchMore11(){
  let first=P.querySelector('section');first.after(s);s.after(w)}
 const oc11=openChurch;
 openChurch=function(){oc11.apply(this,arguments);churchMore11()};
+
+// ---- 第十一輪：跨裝置存檔。存檔先在這台裝置用存檔碼加密，雲端只收到密文 ----
+const CLOUD12='https://circuit-b24c5-default-rtdb.asia-southeast1.firebasedatabase.app',HOME12='https://mao0621.github.io/circuit-detective-focusflow/CircuitCity.html',SAVE12='circuit-city1',META12='circuit-city1-cloud',BEFORE12='circuit-city1-before',ABC12='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+let frozen12=false,dirty12=false,busy12=null,last12=0,timer12=0,say12='',asking12=false,later12=0;
+const meta12=()=>{try{return JSON.parse(localStorage.getItem(META12))}catch{return null}},setMeta12=m=>m?localStorage.setItem(META12,JSON.stringify(m)):localStorage.removeItem(META12);
+const ready12=()=>CLOUD12.startsWith('http')&&!!globalThis.crypto?.subtle&&typeof CompressionStream==='function';
+const clean12=s=>{let c=String(s).toUpperCase().replace(/[^0-9A-Z]/g,'');return c.length===20&&[...c].every(x=>ABC12.includes(x))?c:''},pretty12=c=>c.match(/.{4}/g).join('-');
+const newCode12=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(x=>ABC12[x%32]).join('');
+const sha12=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),hex12=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(''),hash12=async s=>hex12(await sha12(s||'')),core12=async raw=>{try{let v=JSON.parse(raw);if(v?.stats)delete v.stats.play;return hash12(JSON.stringify(v))}catch{return ''}};
+const keyOf12=async c=>crypto.subtle.importKey('raw',await sha12('circuit-city key|'+c),'AES-GCM',false,['encrypt','decrypt']);
+const url12=async c=>CLOUD12+'/saves/'+(await hash12('circuit-city id|'+c)).slice(0,40)+'.json';
+const pipe12=async(b,t)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(t)).arrayBuffer());
+async function seal12(code,raw){
+ let iv=crypto.getRandomValues(new Uint8Array(12)),z=await pipe12(new TextEncoder().encode(raw),new CompressionStream('gzip')),e=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyOf12(code),z)),all=new Uint8Array(12+e.length),s='';
+ all.set(iv);all.set(e,12);for(let i=0;i<all.length;i+=8192)s+=String.fromCharCode(...all.subarray(i,i+8192));return btoa(s)}
+async function unseal12(code,data){
+ let b=Uint8Array.from(atob(data),c=>c.charCodeAt(0)),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},await keyOf12(code),b.subarray(12));
+ return new TextDecoder().decode(await pipe12(z,new DecompressionStream('gzip')))}
+const valid12=v=>!!v&&Array.isArray(v.owned)&&Array.isArray(v.wear)&&Array.isArray(v.banks)&&!!v.book&&typeof v.book==='object'&&Number.isFinite(v.coins);
+const device12=()=>/iPhone|iPod/.test(navigator.userAgent)?'iPhone':/iPad/.test(navigator.userAgent)?'iPad':/Android/.test(navigator.userAgent)?'Android 裝置':/Mac/.test(navigator.userAgent)?'Mac':'電腦';
+async function call12(code,opt={}){
+ let stop=new AbortController(),t=setTimeout(()=>stop.abort(),20000);
+ try{return await fetch(await url12(code),{cache:'no-store',signal:stop.signal,...opt})}finally{clearTimeout(t)}}
+async function peek12(code){let r=await call12(code);if(!r.ok)throw Error('雲端暫時無法讀取（'+r.status+'）');let o=await r.json();if(o===null)return null;let raw=await unseal12(code,o.data),v=JSON.parse(raw);if(!valid12(v))throw Error('雲端存檔格式不符');return {rev:o.rev,at:o.at,by:String(o.by||''),raw,v}}
+const time12=t=>new Date(t).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}),brief12=v=>'Lv '+levelInfo(v.xp||0).L+'・'+Number(v.coins)+' 點・答題 '+(Number(v.stats?.asked)||0)+' 次';
+function status12(t){say12=t;let e=$('say12');if(e)e.textContent=t;let b=$('cloudBtn');if(b)b.title=t}
+// 把雲端進度換到這台。換之前先留一份，可以還原
+async function take12(code,far){
+ let mine=localStorage.getItem(SAVE12);frozen12=true;
+ try{if(mine)try{localStorage.setItem(BEFORE12,mine)}catch{localStorage.removeItem(BEFORE12)}
+  localStorage.setItem(SAVE12,far.raw);setMeta12({code,rev:far.rev,hash:await core12(far.raw),at:far.at});sessionStorage.setItem('cloud12','已接續 '+far.by+' 在 '+time12(far.at)+' 的進度');location.reload()}
+ catch(e){frozen12=false;if(mine)localStorage.setItem(SAVE12,mine);throw e}}
+async function write12(m,rev,raw){
+ let data=await seal12(m.code,raw);if(data.length>1500000)throw Error('存檔太大，請先移除一些自製題庫或圖片');
+ let body=JSON.stringify({v:1,rev,at:{'.sv':'timestamp'},by:device12(),data}),r=await call12(m.code,{method:'PUT',headers:{'Content-Type':'application/json'},body,keepalive:body.length<60000});
+ if(r.ok){let o=await r.json(),now=meta12();if(now?.code===m.code||!now)setMeta12({code:m.code,rev,hash:await core12(raw),at:o.at});last12=Date.now();dirty12=false;status12('已上傳　'+time12(o.at));return true}
+ if(r.status===401||r.status===403)return false;throw Error('雲端暫時無法寫入（'+r.status+'）')}
+// 上傳進度。雲端版本比這台新時不會直接蓋掉，會先問
+async function push12(loud=false){
+ if(busy12){await busy12;if(!loud)return}
+ let job=(async()=>{let m=meta12();if(!m||touring||frozen12||!ready12())return;
+  try{save();let raw=localStorage.getItem(SAVE12);if(!raw||(!loud&&await core12(raw)===m.hash)){dirty12=false;return}
+   status12('上傳中…');if(await write12(m,m.rev+1,raw)){if(loud)toast('進度已上傳到雲端');return}
+   let far=await peek12(m.code);if(!far){setMeta12(null);status12('雲端存檔已被刪除，這台停止同步');toast(say12);return}
+   if(far.rev===m.rev)throw Error('雲端拒絕這次上傳');if(!loud&&(!calm12()||far.rev===later12)){dirty12=true;return status12('雲端有較新的進度，請開啟存檔選一份')}await clash12(m,far)}
+  catch(e){dirty12=true;status12('還沒上傳：'+(e.name==='AbortError'||e instanceof TypeError?'連不上雲端，稍後會再試':e.message));if(loud)toast(say12)}})();
+ busy12=job;try{await job}finally{if(busy12===job)busy12=null}}
+async function clash12(m,far){
+ if(asking12)return;asking12=true;status12('兩台裝置的進度不同，請選一份');
+ let pick=await new Promise(done=>{let d=dialog9('clash12','<h2>要留下哪一份進度？</h2><p>雲端的進度比這台上次同步時新，而這台也有還沒上傳的進度。兩份不能合併。</p><div class="pair12"><button data-pick="far"><b>用雲端進度</b><span>'+esc(brief12(far.v))+'</span><small>'+esc(far.by)+'　'+time12(far.at)+'</small></button><button data-pick="mine"><b>用這台的進度</b><span>'+esc(brief12(state))+'</span><small>會蓋掉雲端那一份</small></button></div><div class="row"><button data-shut>先不處理</button></div>'),end=v=>{d.onclose=null;d.close();d.remove();done(v)};
+  d.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>end(b.dataset.pick));d.querySelector('[data-shut]').onclick=()=>end('');d.onclose=()=>end('')});
+ asking12=false;if(!pick){later12=far.rev;return}if(pick==='far')return take12(m.code,far);
+ if(pick==='mine'){save();if(await write12(m,far.rev+1,localStorage.getItem(SAVE12)))toast('已改用這台的進度');else throw Error('另一台剛剛又上傳了，請再試一次')}}
+// 開啟或切回遊戲時，看別台有沒有新進度。作答途中不打斷
+const calm12=()=>!document.querySelector('dialog[open]')&&!['game','study'].includes(view)&&!session;
+async function check12(raw=localStorage.getItem(SAVE12)){
+ let m=meta12();if(!m||touring||frozen12||busy12||asking12||!ready12())return;
+ try{let far=await peek12(m.code);if(!far){setMeta12(null);status12('雲端存檔已被刪除，這台停止同步');return}
+  if(far.rev<=m.rev){status12('已同步　'+time12(m.at));return}if(!calm12())return status12('雲端有較新的進度，離開作答後可以載入');
+  if(await core12(raw)===m.hash)await take12(m.code,far);else if(far.rev!==later12)await clash12(m,far);else status12('雲端有較新的進度，請開啟存檔選一份')}
+ catch(e){status12('連不上雲端，進度先存在這台裝置')}}
+const save0_12=save;
+save=function(){if(frozen12)return true;let ok=save0_12.apply(this,arguments);if(!touring&&!busy12&&meta12()){dirty12=true;if(!timer12)timer12=setTimeout(()=>{timer12=0;if(dirty12)push12()},Math.max(8000,60000-(Date.now()-last12)))}return ok};
+async function load12(text){
+ let code=clean12(text);if(!code)return toast('存檔碼是 20 個英文字母和數字，請再檢查一次');
+ let far;try{far=await peek12(code)}catch(e){return toast(e instanceof TypeError||e.name==='AbortError'?'連不上雲端，請檢查網路':'無法讀取這份存檔')}
+ if(!far)return toast('找不到這組存檔碼的進度');
+ if((state.stats?.asked||state.xp||state.coins)&&!await ask('雲端：'+brief12(far.v)+'。這台現在：'+brief12(state)+'。載入後會換成雲端的進度。','載入雲端進度','取消','接續進度'))return;
+ try{await take12(code,far)}catch{toast('這台瀏覽器空間不足，沒有更動進度')}}
+function openCloud12(){
+ let m=meta12(),ok=ready12(),body='';
+ if(touring)body='<p>參觀模式不會儲存進度。請用一般連結開啟遊戲。</p>';
+ else if(!ok)body='<p>'+(CLOUD12.startsWith('http')?'這個瀏覽器或連線方式不支援加密存檔。請用公開網址開啟，或改用存檔檔案。':'雲端存檔尚未開放，請先用存檔檔案搬移進度。')+'</p>';
+ else if(m)body='<p>在另一台裝置開啟遊戲，輸入這組存檔碼就能接續。</p><output class="code12">'+pretty12(m.code)+'</output><div class="row"><button id="copy12">複製存檔碼</button><button id="link12">複製接續連結</button></div><p id="say12" role="status">'+esc(say12||'上次同步　'+time12(m.at))+'</p><div class="row"><button class="primary" id="up12">立即上傳</button><button id="down12">從雲端載入</button></div><p>遊戲會自動上傳進度。知道存檔碼的人都能讀取和覆蓋這份進度，請不要公開。</p><details><summary>停止或刪除</summary><div class="row"><button id="stop12">這台停止同步</button><button id="drop12">刪除雲端存檔</button></div></details>';
+ else body='<h3>把這台的進度帶走</h3><p>'+esc(brief12(state))+'。上傳後會得到一組存檔碼，不用註冊帳號。</p><button class="primary" id="make12">上傳進度並取得存檔碼</button><h3>接續另一台的進度</h3><label>存檔碼<input id="code12" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX"></label><button id="join12">載入進度</button>';
+ let old=localStorage.getItem(BEFORE12),d=dialog9('cloudBox','<div class="row"><h2>跨裝置存檔</h2><button data-shut style="margin-left:auto">關閉</button></div>'+body+'<h3>存檔檔案</h3><div class="row"><button id="files12">下載或匯入存檔檔案</button>'+(old&&!touring?'<button id="undo12">還原載入前的進度</button>':'')+'</div>'),on=(id,f)=>{let b=$(id);if(b)b.onclick=async()=>{b.disabled=true;try{await f()}finally{b.disabled=false}}},copy=async(t,ok)=>{try{await navigator.clipboard.writeText(t);toast(ok)}catch{prompt('請手動複製',t)}};
+ on('files12',()=>openLog9('keep'));
+ on('make12',async()=>{save();let code=newCode12();try{if(!await write12({code},1,localStorage.getItem(SAVE12)))throw Error('雲端拒絕這次上傳');openCloud12();toast('進度已上傳，請記下存檔碼')}catch(e){toast(e instanceof TypeError||e.name==='AbortError'?'連不上雲端，請檢查網路':e.message)}});
+ on('join12',()=>load12($('code12').value));if($('code12'))$('code12').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')$('join12').click()};
+ on('copy12',()=>copy(pretty12(m.code),'已複製存檔碼'));on('link12',()=>copy((location.protocol==='https:'?location.origin+location.pathname:HOME12)+'#save='+pretty12(m.code),'已複製接續連結，請只傳給自己'));
+ on('up12',()=>push12(true));on('down12',()=>load12(m.code));
+ on('stop12',()=>{setMeta12(null);say12='';openCloud12();toast('這台已停止同步，雲端存檔還在')});
+ on('drop12',async()=>{if(!await ask('雲端的進度會永久刪除，其他裝置也不能再用這組存檔碼。這台的進度會留著。','刪除雲端存檔','取消'))return;try{let r=await call12(m.code,{method:'DELETE'});if(!r.ok)throw 0;setMeta12(null);say12='';openCloud12();toast('已刪除雲端存檔')}catch{toast('刪除失敗，請稍後再試')}});
+ on('undo12',async()=>{if(!await ask('會換回載入雲端進度之前的內容，並停止這台的同步。','還原','取消'))return;frozen12=true;localStorage.setItem(SAVE12,old);localStorage.removeItem(BEFORE12);setMeta12(null);location.reload()})}
+setTimeout(()=>{
+ $('artBtn').insertAdjacentHTML('beforebegin','<button id="cloudBtn">☁ 存檔</button>');$('cloudBtn').onclick=openCloud12;
+ let t=sessionStorage.getItem('cloud12');if(t){sessionStorage.removeItem('cloud12');setTimeout(()=>toast(t),900)}
+ let h=/^#save=([0-9A-Za-z-]+)$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname+location.search);if(ready12()&&meta12()?.code!==clean12(h[1])){load12(h[1]);return}}
+ check12(boot12)},0);
+addEventListener('hashchange',()=>{let h=/^#save=([0-9A-Za-z-]+)$/.exec(location.hash);if(h){history.replaceState(null,'',location.pathname+location.search);if(ready12())load12(h[1])}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty12)push12()}else check12()});
+addEventListener('online',()=>{if(dirty12)push12()});
 
 function library(){
  setPage('library','大圖書館　✦　月光閱覽室');window.scrollTo(0,0);tickStudy();
