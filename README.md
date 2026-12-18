@@ -2,7 +2,7 @@
 
 114504513 資電二 黃宣貿｜生成式 AI 期末專題。由我主要製作，內容由 Claude 協助。
 
-**[▶ 直接在瀏覽器遊玩](https://mao0621.github.io/circuit-detective-focusflow/CircuitCity.html)** · [介紹影片（約 2 分 30 秒）](https://youtu.be/njGn7LWsiWU) · [期末簡報 PDF](https://drive.google.com/file/d/1nQsNA-Bik9e2kg48kKZQlTMhSkXgC_LF/view?usp=sharing) · [Colab 筆記本](https://colab.research.google.com/drive/1_OaxIjyzcP3xYI1fGeQifkNGDwBM4OgT)
+**[▶ 直接在瀏覽器遊玩](https://mao0621.github.io/circuit-detective-focusflow/CircuitCity.html)** · [介紹影片（2 分 55 秒）](https://youtu.be/o3xdRKzy0WU) · [期末簡報 PDF](https://drive.google.com/file/d/1nQsNA-Bik9e2kg48kKZQlTMhSkXgC_LF/view?usp=sharing) · [Colab 筆記本](https://colab.research.google.com/drive/1_OaxIjyzcP3xYI1fGeQifkNGDwBM4OgT)
 
 迴路城是一座細像素風的中世紀城鎮，把電路學和其他科目的複習做成可以走動、打怪、升級的遊戲。答題就是攻擊，答錯的題目會自動變成錯題卡，再搭配 FocusFlow 專注讀書與番茄鐘，形成「練習 → 訂正 → 複習」的循環。
 
@@ -18,7 +18,7 @@
 | 區域 | 內容 |
 | --- | --- |
 | 訓練場 | 先選科目再選章節，可一次選多章；「統整測驗 20 題」各章輪流抽題，結算列出答錯章節 |
-| 地下城 | 五層、每層 15 站；13 種怪物各有技能，含毒、麻痺、灼燒等狀態；答得越快傷害越高 |
+| 地下城 | 五層、每層 15 站；每層 10 種獨有怪物、共 50 種，各有特性與弱點，含毒、麻痺、灼燒等狀態；答得越快傷害越高 |
 | 赤焰古龍 | 總等級 50 級出現山脈、100 級巨龍摧毀大圖書館，之後可挑戰 200 級、五種龍技的古龍 |
 | 職業與進階分支 | 五個職業各有專屬服裝；滿 50 級可選兩條進階分支之一，每 15 級升一階，最高四階，二階起腳下有光環 |
 | 大圖書館 | 24 科、228 章、1231 題；錯題卡櫃依「重來／困難／良好／簡單」安排複習；二樓靜讀閣可用番茄鐘或 FocusFlow |
