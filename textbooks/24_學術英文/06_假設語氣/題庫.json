@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "在探討理想無雜訊通道（與現實情況相反的現在假設）時，下列哪一句的動詞時態完全正確？",
+  "level": 1,
+  "options": [
+   "If the communication channel were completely noise-free, the receiver would decode every symbol without error.",
+   "If the communication channel would be completely noise-free, the receiver decoded every symbol without error.",
+   "If the communication channel is completely noise-free, the receiver would have decoded every symbol without error.",
+   "If the communication channel had been completely noise-free, the receiver will decode every symbol without error."
+  ],
+  "hint": "與現在事實相反的第二條件句，if 子句與主要子句分別該用什麼時態？且注意 if 子句內不加 would。",
+  "why": "與現在事實相反的假設，條件子句用過去式（be 動詞正式用 were），主要子句用 would + 原形動詞；其餘選項混搭了錯誤時態或在 if 子句誤加 would。"
+ },
+ {
+  "prompt": "檢討上周硬體測試失敗的原因（與過去事實相反），下列哪一個句子文法完全正確？",
+  "level": 1,
+  "options": [
+   "If the cooling fan had operated at full speed, the processor would not have triggered thermal throttling.",
+   "If the cooling fan operated at full speed, the processor would not have triggered thermal throttling.",
+   "If the cooling fan had operated at full speed, the processor will not have triggered thermal throttling.",
+   "If the cooling fan would have operated at full speed, the processor did not trigger thermal throttling."
+  ],
+  "hint": "與過去事實相反的第三條件句，兩個子句都需要完成式結構配合。",
+  "why": "第三條件句要求條件子句用 had + V-pp，主要子句用 would (not) have + V-pp；其餘選項分別遺漏 had、誤用 will 或在 if 子句誤加 would have。"
+ },
+ {
+  "prompt": "在系統安全規範的建議段落中，請選出符合正式要求類假設語氣（mandative subjunctive）的句子：",
+  "level": 2,
+  "options": [
+   "The protocol specification requires that every authentication token be rotated at least once per hour.",
+   "The protocol specification requires that every authentication token is rotated at least once per hour.",
+   "The protocol specification requires that every authentication token will be rotated at least once per hour.",
+   "The protocol specification requires that every authentication token was rotated at least once per hour."
+  ],
+  "hint": "在 require、recommend、insist 等動詞後的 that 子句中，無論主詞單複數，動詞皆維持原形（被動即 be + V-pp）。",
+  "why": "require that 後方採用要求類假設語氣，省略 should 並保留原形動詞，被動語態即為 be rotated；其餘選項誤用了直述句的時態變化。"
+ },
+ {
+  "prompt": "下列哪一個省略 if 的正式倒裝條件句在結構與語意上完全正確？",
+  "level": 2,
+  "options": [
+   "Should a packet timeout occur during handshaking, the client immediately initiates a fallback connection.",
+   "Should a packet timeout occurred during handshaking, the client immediately initiates a fallback connection.",
+   "Had a packet timeout occur during handshaking, the client would have initiated a fallback connection.",
+   "Were a packet timeout occurs during handshaking, the client would initiate a fallback connection."
+  ],
+  "hint": "檢查倒裝助動詞 Should、Had、Were 後方所接動詞的正確形態（原形、過去分詞或不定詞）。",
+  "why": "Should 提前構成表示未來萬一情況的倒裝句，後方須接原形動詞 occur；第二項誤用過去式，第三項 Had 後應接過去分詞 occurred，第四項 Were 後不可直接接現在式動詞 occurs。"
+ },
+ {
+  "prompt": "若想表達「當初（過去）若在架構設計階段就納入硬體隔離，這套系統『現在』就不必承受如此高的軟體修補成本」，下列哪一個混合條件句最精確？",
+  "level": 3,
+  "options": [
+   "Had hardware isolation been integrated during initial design, the system would not incur such high patching overhead today.",
+   "Had hardware isolation been integrated during initial design, the system would not have incurred such high patching overhead today.",
+   "Were hardware isolation integrated during initial design, the system would not have incurred such high patching overhead today.",
+   "If hardware isolation was integrated during initial design, the system will not incur such high patching overhead today."
+  ],
+  "hint": "前半段是「與過去事實相反」，後半段有明確時間副詞 today，代表「與現在事實相反」。",
+  "why": "混合條件句以過去完成式倒裝（Had ... been integrated）表達過去未發生的條件，主要子句則以 would not + 原形動詞 incur 對應 today 的現在結果；其餘選項時態未能區分過去條件與現在影響。"
+ }
+]

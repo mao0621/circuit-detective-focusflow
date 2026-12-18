@@ -1,0 +1,17 @@
+{
+ "title": "段落與論文結構",
+ "points": [
+  "資電領域實證論文普遍遵循 IMRaD 架構（Introduction、Methods、Results、Discussion），各章節在論證功能與動詞時態上有明確分工。",
+  "摘要（Abstract）須在極短篇幅內自足呈現研究動機、核心方法、具體量化成果與貢獻，且不應包含需查閱正文才能懂的縮寫或圖表編號。",
+  "常見錯誤：在結果（Results）節混入過多主觀推論與未來展望，或在討論（Discussion）節只重複報讀數據卻未比較既有文獻與指出限制。"
+ ],
+ "formulas": [
+  "IMRaD 分工：Introduction（背景與研究缺口）→ Methods（可重現設計）→ Results（客觀呈現數據）→ Discussion（詮釋意義、對照前人與說明限制）",
+  "論文時態準則：既定科學事實與指稱圖表（Figure 2 illustrates）用現在式；本次實驗步驟與觀測數據（We measured）用過去式"
+ ],
+ "q": "在資電工程論文中，為何描述實驗步驟（Methods）通常使用過去式，但提及「Table 2 summarizes the latency results.」卻使用現在式？",
+ "a": "實驗步驟與量測是在撰寫論文前已完成的一次性特定事件，故用過去式；而論文中的圖表屬於讀者閱讀當下持續存在於文本中的客觀陳述，因此以現在式指稱。",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

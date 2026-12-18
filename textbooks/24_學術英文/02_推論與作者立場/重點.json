@@ -1,0 +1,17 @@
+{
+ "title": "推論與作者立場",
+ "points": [
+  "學術英文常透過情態動詞（may、might）與限定語（hedging，如 appears to、suggests）精確校準推論強度，避免超出實驗證據。",
+  "作者的真實立場常體現在評價性修飾語、報導動詞（reporting verbs）的選擇，以及「雖然……但是……」的讓步句結構中。",
+  "常見錯誤：將作者轉述他人的觀點誤認為作者本人的立場，或忽略限定語而把謹慎推測讀成絕對斷言。"
+ ],
+ "formulas": [
+  "主張強度梯度：may / might（推測）＜ appears to / suggests（傾向）＜ demonstrates / confirms（實證確立）",
+  "讓步句立場判讀：Although [次要肯定或對手主張], [主句承載作者核心立場與評價]"
+ ],
+ "q": "比較「The proposed filter eliminates quantization noise.」與「The proposed filter appears to suppress quantization noise under stationary inputs.」在作者主張強度上的差異。",
+ "a": "前句使用絕對動詞 eliminates 且無條件限制，呈現高度確定的全面斷言；後句以限定動詞 appears to、較緩和的 suppress 及適用條件 under stationary inputs 呈現謹慎且受證據邊界約束的學術立場。",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

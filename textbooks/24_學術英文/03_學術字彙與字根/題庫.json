@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "若字首 hetero- 表示「不同的」，字根 gen 表示「種類、產生」，則下列哪個學術字彙最適合用來描述「結合 CPU、GPU 與 FPGA 的異質運算架構」？",
+  "level": 1,
+  "options": [
+   "heterogeneous",
+   "homogeneous",
+   "synchronous",
+   "monolithic"
+  ],
+  "hint": "將「不同（hetero-）」與「種類（gen）」的構詞線索結合起來判斷。",
+  "why": "heterogeneous 由 hetero-（不同）+ gen（種類）+ -eous 構成，意為「異質的」；homogeneous 為同質的，synchronous 為同步的，monolithic 為單體式的。"
+ },
+ {
+  "prompt": "在撰寫正式論文的方法章節時，若想將口語句「We need to find out why the cache miss rate went up.」改寫得更具學術語域，下列哪組替換最恰當？",
+  "level": 1,
+  "options": [
+   "determine ... increased",
+   "figure out ... jumped",
+   "check out ... shot up",
+   "look up ... grew big"
+  ],
+  "hint": "尋找單一且正式的學術動詞，避免使用口語片語動詞或誇張動詞。",
+  "why": "determine（確定、查明）與 increased（上升）為標準正式學術動詞；其餘選項仍屬口語片語動詞或非正式表達。"
+ },
+ {
+  "prompt": "請選出最適合填入句中空白處的學術詞彙：「Unlike analog waveforms that vary continuously, digital signals are represented as ____ values sampled at fixed intervals.」",
+  "level": 2,
+  "options": [
+   "discrete",
+   "discreet",
+   "concrete",
+   "obsolete"
+  ],
+  "hint": "留意兩個讀音相同但拼法不同的形近字，本句需要的是「連續的」反義詞。",
+  "why": "discrete 意為「離散的、不連續的」，正好與 continuously 對比；discreet 意為「謹慎低調的」，是資電學生最常誤拼的形近字。"
+ },
+ {
+  "prompt": "依據上下文線索與字根（mut- 表示「改變」），判斷句中 immutable 的精確含義：「Because the ledger records are immutable once committed, any unauthorized tampering attempt is immediately detectable.」",
+  "level": 2,
+  "options": [
+   "不可變更的",
+   "不可讀取的",
+   "不具相容性的",
+   "不需驗證的"
+  ],
+  "hint": "字首 im- 表否定，字根 mut- 與 mutation（突變）同源。",
+  "why": "im-（不）+ mut（改變）+ -able（可……的）構成 immutable，意為「不可變更的」，符合區塊鏈帳本防竄改的語境。"
+ },
+ {
+  "prompt": "從語域正式度、學術搭配詞（collocation）與語意精確度評估，下列哪一個句子最符合電機資訊領域期刊論文的寫作標準？",
+  "level": 3,
+  "options": [
+   "Excessive thermal dissipation can degrade transistor reliability and accelerate oxide breakdown over prolonged operation.",
+   "Too much heat coming out can mess up transistor quality and make the oxide break down super fast during long runs.",
+   "Big thermal waste can hurt transistor trust and push oxide damage quicker when the chip keeps going for a lot of time.",
+   "Heavy heat loss can ruin transistor dependability and speed up oxide failure pretty badly across extended working hours."
+  ],
+  "hint": "排除口語副詞、非專業搭配（如 transistor trust）與片語動詞，挑選精準的工程名詞搭配。",
+  "why": "第一項使用 thermal dissipation、degrade reliability、accelerate breakdown 與 prolonged operation 等標準資電學術搭配；其餘三項混入 mess up、super fast、pretty badly 等口語或不當搭配。"
+ }
+]

@@ -1,6 +1,6 @@
 # 迴路城 × FocusFlow｜電路錯因鑑識所 v1.3
 
-114504513 資電二 黃宣貿｜生成式 AI 期末專題。由我主要製作，內容由 Claude 協助。
+114504513 資電二 黃宣貿｜生成式 AI 期末專題。
 
 **[▶ 直接在瀏覽器遊玩](https://mao0621.github.io/circuit-detective-focusflow/CircuitCity.html)** · [介紹影片（2 分 55 秒）](https://youtu.be/o3xdRKzy0WU) · [期末簡報 PDF](https://drive.google.com/file/d/1nQsNA-Bik9e2kg48kKZQlTMhSkXgC_LF/view?usp=sharing) · [Colab 筆記本](https://colab.research.google.com/drive/1_OaxIjyzcP3xYI1fGeQifkNGDwBM4OgT)
 
@@ -56,10 +56,10 @@
 | `CircuitCity.html` | **迴路城 v1.3 單機版**（2026-12-18），即上方遊玩連結的檔案，所有圖案都由程式繪製 |
 | `CircuitQuest.html` | 較早的迴路挑戰賽離線遊戲 |
 | `app.py`、`core.py`、`storage.py`、`ai_client.py`… | 早期的「電路錯因鑑識所」Gradio 版（v0.4 FocusFlow 整合版）：電路驗算、KCL 殘差、反例實驗、錯題本與圖卡 |
-| `tests/` | 早期版本的計算與資料處理測試 |
+| `tests/` | 計算、遊戲、資料處理與題庫測試 |
 | `docs/` | 早期版本的說明、上傳指南與佐證 |
 
-v1.2 的完整原始碼（含多人主機 `city_server.py`、截圖出題 `ai_quiz.py`、題庫與測試）以及所有 AI 協作紀錄放在 [Colab 筆記本](https://colab.research.google.com/drive/1_OaxIjyzcP3xYI1fGeQifkNGDwBM4OgT)。
+v1.3 的原始碼（含多人主機 `city_server.py`、截圖出題 `ai_quiz.py`、題庫與測試）以及所有 AI 協作紀錄放在 [Colab 筆記本](https://colab.research.google.com/drive/1_OaxIjyzcP3xYI1fGeQifkNGDwBM4OgT)。
 
 ## 早期 Gradio 版的本機執行
 
@@ -75,4 +75,17 @@ python app.py
 
 ## AI 協作
 
-本專案由我主要製作，Claude 協助程式、美術繪製程式與測試；ChatGPT、Gemini 參與部分討論與題庫草擬。所有協作紀錄都整理在 Colab 筆記本的「協作紀錄」段落，AI 的建議經逐項查核後才採用。
+我提出電路錯因整理、讀書排程與組隊學習的需求。Claude 和 ChatGPT（Codex）協助撰寫程式、測試及整理文件，Gemini 參與範例推導與反例討論。簡報第 5–7、22–24 頁附提示、回覆與採用理由。
+
+## 測試與版本說明
+
+影片約 2 分 44 秒的功能、單元及資料庫規則為 46、79、78 項。v1.3 原簡報另記 50、79、110 項，皆為歷史紀錄。
+
+本次重測通過 pytest 175 項及 224 個子測試、圖書館 4,752 組排程。未重跑線上資料庫規則。
+
+使用 requirements.txt 和 Node.js 24，在原始碼目錄執行以下命令。
+
+- python -m pytest -q 檢查程式與題庫。這次指定電路、微積分和範例資料，避免誤讀 Firebase 檢舉類別。各科書架另有獨立測試。
+- node library_check.cjs 核對排程、專注時間、重複領獎、快答加成、擊破獎勵、練習模式及家具碰撞。測試載入遊戲的快答公式，使用未裝備加成的角色。
+
+以上驗證程式行為。尚未透過同學前後測確認學習效果。

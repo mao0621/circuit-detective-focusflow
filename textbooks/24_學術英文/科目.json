@@ -1,0 +1,9 @@
+{
+ "subject": "學術英文",
+ "prefix": "en",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "《Q: Skills for Success Reading and Writing 4》"
+ }
+}

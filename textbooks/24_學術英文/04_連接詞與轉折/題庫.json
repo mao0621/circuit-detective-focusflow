@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "請選出語意與標點文法皆正確的詞彙填入空白：「The new compiler pass reduced binary size by 18%; ____, execution speed remained unchanged across all benchmarks.」",
+  "level": 1,
+  "options": [
+   "however",
+   "although",
+   "because",
+   "whereas"
+  ],
+  "hint": "注意空白前是分號、空白後是逗號，需要的是表示轉折的連接副詞。",
+  "why": "分號與逗號之間必須放連接副詞，且前後呈現「檔案變小但速度不變」的轉折，故選 however；although、because 與 whereas 皆為從屬連接詞，不可如此加標點。"
+ },
+ {
+  "prompt": "請選出文法結構正確的選項填入空白：「____ the substantial increase in training data volume, the classifier still struggled with occluded objects.」",
+  "level": 1,
+  "options": [
+   "Despite",
+   "Although",
+   "Whereas",
+   "However"
+  ],
+  "hint": "觀察空白後方是「名詞片語」還是「含主詞與動詞的完整子句」。",
+  "why": "the substantial increase in training data volume 為名詞片語，須搭配介系詞 Despite；Although 與 Whereas 後須接完整子句，However 無法直接支配名詞片語。"
+ },
+ {
+  "prompt": "下列哪一個句子完全沒有「逗號拼接（comma splice）」或「冗贅連接詞」的文法錯誤？",
+  "level": 2,
+  "options": [
+   "Although the wireless link experienced severe interference, the error-correcting code recovered every transmitted frame.",
+   "Although the wireless link experienced severe interference, but the error-correcting code recovered every transmitted frame.",
+   "The wireless link experienced severe interference, therefore, the error-correcting code recovered every transmitted frame.",
+   "Because the wireless link experienced severe interference, so the error-correcting code recovered every transmitted frame."
+  ],
+  "hint": "檢查是否同時出現兩個連接詞（如 although...but），以及連接副詞是否只用逗號隔開兩句。",
+  "why": "第一項正確使用從屬連接詞 Although 連接主從句；第二、四項犯了 although...but 與 because...so 的冗贅錯誤，第三項除了逗號拼接外，邏輯也誤將讓步寫成因果。"
+ },
+ {
+  "prompt": "請依句意邏輯選出最恰當的轉折詞：「Algorithm A scales linearly with input size, ____ Algorithm B exhibits quadratic growth that quickly exhausts available memory.」",
+  "level": 2,
+  "options": [
+   "whereas",
+   "therefore",
+   "moreover",
+   "otherwise"
+  ],
+  "hint": "前後兩句分別描述演算法 A 與演算法 B 截然不同的時間複雜度表現。",
+  "why": "whereas 用於直接對比兩個對象的差異（線性成長對比平方成長）；therefore 表因果，moreover 表遞進補充，otherwise 表否則條件，皆不符語意。"
+ }
+]

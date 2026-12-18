@@ -1,0 +1,61 @@
+[
+ {
+  "prompt": "求 |e^(2+3i)|。",
+  "level": 1,
+  "unit": "",
+  "calc": "exp(2)",
+  "wrong": [
+   "exp(3)",
+   "exp(5)",
+   "exp(sqrt(13))"
+  ],
+  "hint": "模只由實部決定。"
+ },
+ {
+  "prompt": "求 Log(−1) 的虛部。",
+  "level": 1,
+  "unit": "",
+  "calc": "pi",
+  "wrong": [
+   "0",
+   "-pi",
+   "pi/2"
+  ],
+  "hint": "主輻角取 π。"
+ },
+ {
+  "prompt": "求 i^i 的主值。",
+  "level": 2,
+  "unit": "",
+  "calc": "exp(-pi/2)",
+  "wrong": [
+   "exp(pi/2)",
+   "-1",
+   "1"
+  ],
+  "hint": "i = e^(iπ/2)。"
+ },
+ {
+  "prompt": "求 cos(i)。",
+  "level": 2,
+  "unit": "",
+  "calc": "(exp(1)+exp(-1))/2",
+  "wrong": [
+   "cos(1)",
+   "(exp(1)-exp(-1))/2",
+   "exp(-1)"
+  ],
+  "hint": "cos(iy) = cosh y。"
+ },
+ {
+  "prompt": "e^z = −1 的所有解為何？",
+  "level": 2,
+  "options": [
+   "z = (2n + 1)πi",
+   "z = 2nπi",
+   "z = nπ",
+   "只有 z = πi"
+  ],
+  "hint": "模為 1，輻角為 π 加上 2π 的整數倍。"
+ }
+]

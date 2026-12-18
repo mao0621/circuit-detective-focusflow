@@ -1,0 +1,9 @@
+{
+ "subject": "機率",
+ "prefix": "pr",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Ross《A First Course in Probability》、Ghahramani《Fundamentals of Probability》"
+ }
+}

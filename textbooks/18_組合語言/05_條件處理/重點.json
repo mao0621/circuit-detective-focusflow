@@ -1,0 +1,18 @@
+{
+ "title": "條件處理",
+ "points": [
+  "位元邏輯指令 AND、OR、XOR、TEST 會清除 CF 與 OF 並依結果更新 ZF、SF、PF；AND 用於清除特定位元、OR 用於設定特定位元、XOR 用於反轉特定位元，而 TEST 與 CMP 皆只更新旗標不修改運算元。",
+  "條件跳躍指令分為無號數專用（JA、JAE、JB、JBE，依據 CF 與 ZF）與有號數專用（JG、JGE、JL、JLE，依據 SF、OF 與 ZF），撰寫分支前必須先確認資料是否有號。",
+  "常見錯誤：比較有號數時誤用 JA/JB（或比較無號數時誤用 JG/JL），例如 CMP AL, BL 在 AL = FFh、BL = 01h 時，JA 會跳躍（255 > 1），但 JG 不會跳躍（−1 < 1）。"
+ ],
+ "formulas": [
+  "清除位元：AND reg, (NOT mask)；設定位元：OR reg, mask；反轉位元：XOR reg, mask",
+  "CMP dst, src 等效於計算 dst − src 並更新狀態旗標，但捨棄結果不回寫 dst",
+  "無號數大於（JA）：CF = 0 且 ZF = 0；有號數大於（JG）：SF = OF 且 ZF = 0"
+ ],
+ "q": "為什麼在 x86 組合語言中，常用 TEST EAX, EAX 搭配 JZ 來檢查暫存器是否為 0，或用 XOR EAX, EAX 來將暫存器清零，而不一律使用 CMP EAX, 0 與 MOV EAX, 0？",
+ "a": "因為 TEST EAX, EAX 與 XOR EAX, EAX 不需要攜帶 32 位元的立即數 0，機器碼長度較短（僅 2 位元組，相較 MOV EAX, 0 需 5 位元組），可節省指令快取空間並提升解碼與執行效率。",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

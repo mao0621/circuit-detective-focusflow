@@ -1,0 +1,18 @@
+{
+ "title": "TCP 壅塞控制",
+ "points": [
+  "TCP 透過端到端偵測封包遺失來調節壅塞視窗（cwnd），包含慢啟動（每 RTT 指數加倍）、壅塞避免（每 RTT 線性加 1 MSS）與快速恢復等階段。",
+  "TCP Reno 對逾時與三個重複 ACK 反應不同：逾時會將 cwnd 重設為 1 MSS，而三個重複 ACK 則將 ssthresh 與 cwnd 減半後進入快速恢復。",
+  "常見錯誤：誤把 TCP 流量控制（由接收端 rwnd 決定）與壅塞控制（由發送端依網路狀況推估 cwnd）混為一談，忽略實際發送上限是 min(cwnd, rwnd)。"
+ ],
+ "formulas": [
+  "實際未確認資料量上限：LastByteSent − LastByteAcked ≤ min(cwnd, rwnd)",
+  "TCP 穩態平均吞吐量近似式（AIMD 鋸齒模型）：Throughput ≈ 0.75 × (W ÷ RTT)",
+  "丟包率 L 下的 TCP 平均吞吐量近似式：Throughput ≈ (1.22 × MSS) ÷ (RTT × √L)"
+ ],
+ "q": "為什麼 TCP Reno 在收到三個重複 ACK 時僅將 cwnd 減半，但在發生逾時（timeout）時卻必須將 cwnd 重設為 1 MSS？",
+ "a": "因為收到三個重複 ACK 代表後續仍有封包成功抵達接收端，網路僅屬輕度壅塞；而發生逾時意味著連續沒有任何確認封包回傳，顯示網路可能已嚴重壅塞，必須大幅降速並重新從慢啟動探測可用容量。",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

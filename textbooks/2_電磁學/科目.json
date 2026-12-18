@@ -1,0 +1,10 @@
+{
+ "subject": "電磁學",
+ "prefix": "em",
+ "sources": {
+  "fee": "Cheng《Fundamentals of Engineering Electromagnetics》",
+  "fwe": "Cheng《Field and Wave Electromagnetics》第 2 版",
+  "ans": "前者的解答本"
+ },
+ "unit": "冊"
+}

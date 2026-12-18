@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "執行以下 Java 程式碼後，輸出為何？int[] a = {2, 4, 6}; int[] b = a; b[1] = 15; System.out.println(a[0] + a[1] + a[2]);",
+  "level": 2,
+  "options": [
+   "23",
+   "12",
+   "25",
+   "17"
+  ],
+  "hint": "陣列在 Java 中屬於參考型別，賦值 b = a 並不會建立新的陣列副本。",
+  "why": "a 與 b 指向同一陣列物件，修改 b[1] = 15 後陣列為 {2, 15, 6}，總和 2 + 15 + 6 = 23。"
+ },
+ {
+  "prompt": "類別 Counter 含靜態欄位 static int s = 1; 與實體欄位 int v = 2;，建構子執行 s += 2; v += s;。執行 Counter c1 = new Counter(); Counter c2 = new Counter(); 後，c1.v + c2.v 為何？",
+  "level": 2,
+  "options": [
+   "12",
+   "10",
+   "14",
+   "8"
+  ],
+  "hint": "static 欄位由整個類別共享，每次建立新物件都會累加同一個 s。",
+  "why": "建立 c1 時 s 變為 1+2=3、c1.v = 2+3=5；建立 c2 時 s 變為 3+2=5、c2.v = 2+5=7，故 5 + 7 = 12。"
+ },
+ {
+  "prompt": "父類別 Base 有方法 int calc(int x) { return x + 3; }，子類別 Sub extends Base 覆寫為 int calc(int x) { return super.calc(x) * 2; }。執行 Base obj = new Sub(); System.out.println(obj.calc(4)); 的輸出為何？",
+  "level": 3,
+  "options": [
+   "14",
+   "7",
+   "11",
+   "編譯錯誤"
+  ],
+  "hint": "依據 Java 多型規則，呼叫覆寫方法時會以執行期的實際物件型別為準。",
+  "why": "obj 實際指向 Sub 實例，呼叫 Sub.calc(4) 時先透過 super.calc(4) 得 4+3=7，再乘以 2 得 14。"
+ },
+ {
+  "prompt": "執行 String s1 = new String(\"CS\"); String s2 = new String(\"CS\"); 後，(s1 == s2) 與 s1.equals(s2) 的結果依序為何？",
+  "level": 1,
+  "options": [
+   "false 與 true",
+   "true 與 true",
+   "false 與 false",
+   "true 與 false"
+  ],
+  "hint": "思考使用 new 建立的兩個字串物件在記憶體中的位址是否相同。",
+  "why": "兩次 new 會建立不同位址的物件故 s1 == s2 為 false，而兩者字元內容一致故 s1.equals(s2) 為 true。"
+ },
+ {
+  "prompt": "在 Java 類別設計中，將資料欄位設為 private 並提供 public 的 getter 與 setter 方法，最主要展現哪一項物件導向特性？",
+  "level": 1,
+  "options": [
+   "封裝（Encapsulation）",
+   "多型（Polymorphism）",
+   "繼承（Inheritance）",
+   "抽象化（Abstraction）"
+  ],
+  "hint": "此作法旨在隱藏內部資料細節並透過公開介面驗證與控管存取。",
+  "why": "封裝透過限制外部直接存取內部欄位，確保物件狀態只能經由受控的方法修改。"
+ }
+]

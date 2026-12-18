@@ -1,0 +1,9 @@
+{
+ "subject": "經濟學",
+ "prefix": "ec",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Mankiw《Principles of Economics》、張清溪等類中文教材"
+ }
+}

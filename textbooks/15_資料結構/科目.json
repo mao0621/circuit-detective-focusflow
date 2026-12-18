@@ -1,0 +1,9 @@
+{
+ "subject": "資料結構",
+ "prefix": "ds",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Horowitz / Sahni《Fundamentals of Data Structures in C》第 2 版"
+ }
+}

@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "若 AL = 8Ch，執行 MOVSX EAX, AL 後，EAX 的十六進位值為何？",
+  "level": 1,
+  "options": [
+   "FFFFFF8Ch",
+   "0000008Ch",
+   "8C000000h",
+   "FFFF8C00h"
+  ],
+  "hint": "先看 8Ch 的最高位元是 0 還是 1，再決定高位元要填入什麼值。",
+  "why": "8Ch = 10001100b，最高位元（符號位元）為 1，MOVSX 會將高 24 位元全填 1，因此 EAX = FFFFFF8Ch。"
+ },
+ {
+  "prompt": "若 BL = 3Ah，執行 NEG BL 後，BL 的十六進位值為何？",
+  "level": 2,
+  "options": [
+   "C6h",
+   "C5h",
+   "BAh",
+   "C4h"
+  ],
+  "hint": "二補數取負可將各位元取反後再加 1，或用 100h 減去原值。",
+  "why": "3Ah = 00111010b，取一補數得 11000101b（C5h），再加 1 得 11000110b = C6h（驗證：3Ah + C6h = 100h）。"
+ },
+ {
+  "prompt": "假設 var1 與 var2 皆為 DWORD 型別的記憶體變數，下列哪一條指令在 x86 組合語言中是不合法的？",
+  "level": 1,
+  "options": [
+   "MOV var1, var2",
+   "MOV EAX, var2",
+   "XCHG EAX, var1",
+   "ADD var1, EAX"
+  ],
+  "hint": "檢查 x86 雙運算元指令對「兩個記憶體運算元」的限制。",
+  "why": "x86 架構不允許單一 MOV、ADD 或 XCHG 指令同時存取兩個記憶體運算元，因此 MOV var1, var2 會產生組譯錯誤。"
+ },
+ {
+  "prompt": "已知 EAX = 00000018h、EBX = 0000002Dh，依序執行 XCHG EAX, EBX、SUB EAX, EBX 與 INC EBX 後，EAX 與 EBX 的值分別為何？",
+  "level": 2,
+  "options": [
+   "EAX = 00000015h，EBX = 00000019h",
+   "EAX = 00000015h，EBX = 0000002Eh",
+   "EAX = FFFFFFEBh，EBX = 00000019h",
+   "EAX = 00000016h，EBX = 00000018h"
+  ],
+  "hint": "逐步追蹤每條指令後的暫存器內容，注意交換後被減數與減數的位置。",
+  "why": "交換後 EAX = 2Dh（45）、EBX = 18h（24）；SUB 後 EAX = 45 − 24 = 21 = 15h；INC EBX 使 EBX = 18h + 1 = 19h。"
+ },
+ {
+  "prompt": "已知 AX = 00C4h、BX = 007Ah，依序執行 MOVSX ECX, AL、MOVZX EDX, BL 與 ADD ECX, EDX 後，ECX 的十六進位值為何？",
+  "level": 3,
+  "options": [
+   "0000003Eh",
+   "0000013Eh",
+   "FFFFFF3Eh",
+   "0000004Ah"
+  ],
+  "hint": "先確認 AL 與 BL 各自擴充為 32 位元後的值，再做 32 位元加法。",
+  "why": "AL = C4h（有號 −60）經 MOVSX 得 ECX = FFFFFFC4h；BL = 7Ah（無號 122）經 MOVZX 得 EDX = 0000007Ah；相加得 −60 + 122 = +62 = 0000003Eh。"
+ }
+]

@@ -1,0 +1,9 @@
+{
+ "subject": "半導體物理",
+ "prefix": "sp",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Neamen《Semiconductor Physics and Devices》、Sze《Physics of Semiconductor Devices》"
+ }
+}

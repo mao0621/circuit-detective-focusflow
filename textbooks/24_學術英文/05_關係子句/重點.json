@@ -1,0 +1,17 @@
+{
+ "title": "關係子句",
+ "points": [
+  "限定關係子句（restrictive）提供辨識先行詞所需的必要資訊且不加逗號；非限定關係子句（non-restrictive）補充額外資訊，須以逗號隔開且不可用 that。",
+  "學術英文善用「介系詞＋which」（如 in which、by which）與分詞縮減結構（V-ing / V-pp），使長句兼具嚴謹度與精簡度。",
+  "常見錯誤：在逗號後誤用 that 引導非限定子句、縮減關係子句時弄錯主被動分詞，或濫用「逗號＋which」造成指代對象模糊。"
+ ],
+ "formulas": [
+  "限定子句：先行詞 + that / which + 子句（無逗號）；非限定子句：先行詞, + which / who + 子句,（不可用 that）",
+  "分詞縮減規則：which + 主動動詞 → V-ing（主動進行或狀態）；which + be + V-pp → V-pp（被動）"
+ ],
+ "q": "比較「The nodes that exceeded the thermal threshold were throttled.」與「The nodes, which exceeded the thermal threshold, were throttled.」在語意上的關鍵差異。",
+ "a": "前句為限定關係子句，意指「只有超過溫度門檻的那部分節點被降頻」（其他未超溫節點不受影響）；後句為非限定關係子句，意指「所有提及的節點都被降頻，且它們恰好全都超過了溫度門檻」。",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

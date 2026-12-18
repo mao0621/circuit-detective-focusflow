@@ -1,0 +1,38 @@
+[
+ {
+  "prompt": "閱讀以下段落摘錄：「Existing graph neural networks suffer from severe memory bottlenecks when scaling to billion-edge graphs. To address this limitation, we introduce a partition-aware caching scheme.」這段文字最適合放在論文的哪一章節？",
+  "level": 1,
+  "options": [
+   "Introduction",
+   "Methods",
+   "Results",
+   "Acknowledgments"
+  ],
+  "hint": "留意「點出現有研究缺口」與「宣告本文提出之解法」這兩個典型段落功能。",
+  "why": "指出既有方法的瓶頸（研究缺口）並引出本文的核心貢獻，正是緒論（Introduction）最標準的收尾結構。"
+ },
+ {
+  "prompt": "在撰寫 Methods（研究方法）章節以說明本次實驗的量測流程時，下列哪一句的動詞時態最符合理工論文慣例？",
+  "level": 2,
+  "options": [
+   "All sensor signals were sampled at 10 kHz and filtered using a fourth-order Butterworth low-pass filter.",
+   "All sensor signals will be sampled at 10 kHz and filtered using a fourth-order Butterworth low-pass filter.",
+   "All sensor signals are being sampled at 10 kHz and filtered using a fourth-order Butterworth low-pass filter.",
+   "All sensor signals have been sampling at 10 kHz and filtering using a fourth-order Butterworth low-pass filter."
+  ],
+  "hint": "實驗流程在論文完稿前已經執行完畢，應選用描述過去已完成動作的語態與時態。",
+  "why": "Methods 描述本次研究已執行的特定步驟，慣用過去式（常搭配被動語態 were sampled and filtered）；未來式與現在進行式皆不適用於已完成的實驗報告。"
+ },
+ {
+  "prompt": "依據 Swales 的 CARS 緒論寫作模型（建立領域重要性 → 指出既有缺口 → 佔據缺口提出貢獻），下列四句話組成緒論段落的最佳邏輯順序為何？(甲) However, most existing quantization methods assume uniform bit-widths and overlook layer-wise sensitivity. (乙) In this paper, we formulate a mixed-precision search framework that trims energy use by 31%. (丙) On-device speech recognition has become indispensable for privacy-preserving smart assistants. (丁) To fit strict power budgets, neural acoustic models are routinely compressed via post-training quantization.",
+  "level": 3,
+  "options": [
+   "丙 → 丁 → 甲 → 乙",
+   "丁 → 丙 → 乙 → 甲",
+   "丙 → 甲 → 丁 → 乙",
+   "甲 → 丙 → 丁 → 乙"
+  ],
+  "hint": "先由廣義應用背景切入，再聚焦至特定技術脈絡、轉折點出缺口，最後呈現本文解法。",
+  "why": "丙句建立廣義領域背景，丁句收斂至量化壓縮脈絡，甲句以 However 點出現有方法忽略層級敏感度的缺口，乙句最後宣告本文的混合精度框架與成效，完全符合由寬到窄的 CARS 邏輯鏈。"
+ }
+]

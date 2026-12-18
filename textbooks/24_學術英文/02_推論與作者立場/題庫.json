@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "在實驗樣本僅限於單一室內無線通道的情況下，下列哪一句最符合學術寫作的謹慎限定語（hedging）規範？",
+  "level": 1,
+  "options": [
+   "These preliminary measurements suggest that the antenna array may improve signal stability in indoor environments.",
+   "These preliminary measurements prove that the antenna array always guarantees perfect signal stability everywhere.",
+   "The antenna array will definitely eliminate every multipath fading issue encountered in future wireless networks.",
+   "Our small indoor experiment conclusively confirms that traditional antenna designs are completely obsolete today."
+  ],
+  "hint": "注意實驗條件的限制，選擇不超出證據範圍的動詞與限定語。",
+  "why": "第一項使用 suggest 與 may 並保留室內環境的限定範圍，符合單一場景實驗的推論邊界；其餘選項皆使用過度絕對的斷言詞彙。"
+ },
+ {
+  "prompt": "閱讀短文：「Although post-quantum lattice schemes offer strong theoretical resilience, their key sizes and computational latency remain prohibitive for ultra-low-power sensor nodes.」從這句話可推論作者對該演算法在超低功耗感測器上部署的立場為何？",
+  "level": 2,
+  "options": [
+   "肯定其理論安全性，但認為目前在資源受限感測器上的實務部署仍不可行。",
+   "全面否定格狀密碼學的理論價值，主張應放棄所有後量子加密相關研究。",
+   "認為只要稍微擴大感測器的電池容量，該方案便能立即全面取代現行協定。",
+   "主張金鑰長度對超低功耗裝置影響甚微，計算延遲才是唯一需要解決的瓶頸。"
+  ],
+  "hint": "運用讓步句結構判讀：although 子句表達認可，主句才是作者的重點評價。",
+  "why": "although 子句肯定理論抗性，主句則用 prohibitive 點出金鑰與延遲兩項門檻過高，因此作者態度是認可理論但對現行感測器部署持保留態度。"
+ },
+ {
+  "prompt": "在文獻回顧中，作者寫道：「Chen et al. claim that the heuristic achieves near-optimal scheduling, yet their evaluation omits workloads with variable task dependencies.」此處選用動詞 claim 隱含了作者何種立場？",
+  "level": 2,
+  "options": [
+   "對該研究的主張保持距離並帶有質疑，準備指出其評估條件的不足。",
+   "完全認同該研究的實驗設計，並將其結論視為本領域的既定共識。",
+   "純粹以中立客觀的方式轉述數據，未對該研究的完整性表達任何評價。",
+   "強調該研究已透過嚴格數學證明，確立了排程演算法的最優性邊界。"
+  ],
+  "hint": "結合動詞 claim 的語氣與後半句 yet 所引出的批評線索一起判讀。",
+  "why": "在學術語境中，claim 常帶有「對方如此宣稱但尚未被充分證實」的保留語氣，配合後半句指出其遺漏變動相依性工作負載，顯露作者的質疑立場。"
+ },
+ {
+  "prompt": "閱讀短文：「Pruning 60% of the network parameters cut inference time nearly in half; however, classification accuracy on rare edge cases dropped by 9.4 percentage points.」根據這兩句話，下列哪一項推論最合理？",
+  "level": 2,
+  "options": [
+   "高度剪枝在加速推論的同時，可能對罕見情境的辨識可靠性帶來顯著風險。",
+   "只要將剪枝比例提高至 80%，推論時間與罕見情境準確率都會同步獲得改善。",
+   "剪枝技術完全不適合部署於任何需要即時反應的嵌入式視覺處理系統之中。",
+   "罕見情境的準確率下降主要是因為訓練資料集的標註流程存在嚴重的格式錯誤。"
+  ],
+  "hint": "只依據文中「加速」與「罕見情境準確率大降」的權衡做推論，不要自行腦補未提及的原因。",
+  "why": "文本呈現速度提升與罕見案例準確率下降 9.4 個百分點的取捨，第一項忠實推論出可靠性風險；其餘選項分別做出反向預測、過度全盤否定或捏造文本未提的成因。"
+ },
+ {
+  "prompt": "閱讀短文：「While early benchmarks hailed distributed consensus protocol X as a universal replacement for centralized databases, subsequent stress tests under partition faults have tempered those expectations, indicating that its throughput advantage holds mainly in read-heavy deployments.」下列哪一項最準確概括作者的立場？",
+  "level": 3,
+  "options": [
+   "作者認為協定 X 的效能優勢受限於讀取密集型負載，並非原先宣稱的通用替代方案。",
+   "作者認為早期基準測試刻意偽造實驗數據，因此協定 X 在所有場景下皆不如集中式資料庫。",
+   "作者主張只要避免網路分區錯誤，協定 X 就能在寫入密集型系統中展現壓倒性的吞吐量優勢。",
+   "作者對協定 X 的效能未持任何判斷，僅客觀羅列早期與後期測試之間互不相干的數據結果。"
+  ],
+  "hint": "注意 hailed 與 tempered those expectations 的對比，以及最後限定條件 holds mainly in 的語意。",
+  "why": "作者透過 while 讓步對照早期過度樂觀的評價與後續分區壓力測試的降溫結果，明確界定其優勢主要存在於讀取密集場景，並非通用替代方案；其餘選項皆過度推論或忽略立場。"
+ }
+]

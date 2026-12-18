@@ -1,0 +1,50 @@
+[
+ {
+  "prompt": "下列哪一個句子最具備「討論對象＋明確控制概念」，最適合作為介紹邊緣運算優勢的段落主旨句？",
+  "level": 1,
+  "options": [
+   "Deploying inference models at the network edge substantially reduces end-to-end latency for time-critical IoT tasks.",
+   "Edge computing has become a popular topic in modern electrical engineering and computer science departments.",
+   "Our laboratory purchased twelve edge computing boards from an international hardware vendor in March.",
+   "Many engineers and researchers around the world are currently discussing various aspects of edge computing."
+  ],
+  "hint": "找出既點出主題、又限定具體論證方向（而非空泛陳述或單一事件）的句子。",
+  "why": "第一項清楚點出主題（邊緣部署推論模型）與控制概念（大幅降低端對端延遲），適合展開數據與機制說明；其餘選項不是過於空泛就是單純敘述事實。"
+ },
+ {
+  "prompt": "若段落主旨句為「Dynamic voltage scaling lowers processor energy consumption without noticeably degrading throughput under light workloads.」，下列哪一個支持句最能直接支撐該主旨？",
+  "level": 1,
+  "options": [
+   "In our benchmark suite, lowering supply voltage by 15% cut average power draw by 28% while keeping frame rates within 2% of baseline.",
+   "The processor architecture was originally designed in the early 2010s to support backward compatibility with legacy bus interfaces.",
+   "Several semiconductor manufacturers announced new fabrication facilities to expand global chip supply over the next five years.",
+   "Writing efficient embedded firmware requires careful attention to compiler flags, stack allocation, and interrupt latency."
+  ],
+  "hint": "確認支持句是否同時回應主旨句中的「降能耗」與「維持吞吐量」。",
+  "why": "第一項以具體基準測試結果同時驗證節能幅度與吞吐量維持，直接支撐控制概念；其餘三項分別偏離至架構歷史、產業新聞與韌體開發。"
+ },
+ {
+  "prompt": "閱讀以下段落，哪一句偏離了主旨句的控制概念，應該刪除？「(1) Modular firmware design simplifies fault isolation in complex embedded systems. (2) By separating sensor drivers from control logic, engineers can test each component independently. (3) The global market for microcontroller units is projected to grow steadily through 2030. (4) Consequently, debugging cycles shorten because defects rarely propagate across well-defined interfaces.」",
+  "level": 2,
+  "options": [
+   "第 (3) 句，因為它轉向市場規模預測，與模組化設計如何簡化除錯無關。",
+   "第 (1) 句，因為它只提出抽象概念而未附上具體的除錯時間數據。",
+   "第 (2) 句，因為它只討論感測器驅動程式，未能涵蓋所有嵌入式應用。",
+   "第 (4) 句，因為它以連接副詞開頭，重複敘述了模組化帶來的正面結果。"
+  ],
+  "hint": "先鎖定第 (1) 句的控制概念，再逐句檢查哪一句不再討論除錯與隔離機制。",
+  "why": "主旨句聚焦於模組化設計如何簡化錯誤隔離，(2) 與 (4) 皆說明其機制與效果，唯獨 (3) 離題談論微控制器市場規模。"
+ },
+ {
+  "prompt": "某段落的三個支持句依序說明：「稀疏矩陣壓縮可減少 40% 記憶體頻寬需求」、「減少資料搬移能直接降低快取未命中率」、「整體推論能耗因此下降約四分之一」。下列哪一句最適合作為此段的主旨句？",
+  "level": 2,
+  "options": [
+   "Compressing sparse weight matrices improves accelerator efficiency primarily by alleviating memory-access bottlenecks.",
+   "Sparse matrices contain a large proportion of zero-valued entries across many deep neural network layers.",
+   "Designing custom hardware accelerators requires balancing silicon area, clock frequency, and manufacturing cost.",
+   "Researchers have proposed numerous numerical formats to represent floating-point weights in modern processors."
+  ],
+  "hint": "歸納三個支持句共同指向的因果主軸，避免選取過窄或過寬的敘述。",
+  "why": "三個支持句皆圍繞「稀疏壓縮如何緩解記憶體存取瓶頸進而提升加速器效率」，第一項完整涵蓋此主軸；其餘選項僅觸及定義或過於寬泛的背景。"
+ }
+]

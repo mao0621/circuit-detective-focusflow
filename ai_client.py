@@ -156,8 +156,8 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def _chat(messages: list[dict], api_key: str, model: str, timeout: float) -> str:
-    payload = {"model": model, "messages": messages, "max_completion_tokens": 3000, "stream": False}
+def _chat(messages: list[dict], api_key: str, model: str, timeout: float, *, max_tokens: int = 3000) -> str:
+    payload = {"model": model, "messages": messages, "max_completion_tokens": max_tokens, "stream": False}
     if model in JSON_MODE_MODELS:
         payload["response_format"] = {"type": "json_object"}
     request = urllib.request.Request(

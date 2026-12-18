@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "下列哪一個非限定關係子句的文法與標點使用完全正確？",
+  "level": 1,
+  "options": [
+   "The RISC-V instruction set, which is open-source, has gained rapid adoption in academic hardware projects.",
+   "The RISC-V instruction set, that is open-source, has gained rapid adoption in academic hardware projects.",
+   "The RISC-V instruction set which is open-source, has gained rapid adoption in academic hardware projects.",
+   "The RISC-V instruction set, which is open-source has gained rapid adoption in academic hardware projects."
+  ],
+  "hint": "非限定關係子句前後皆須有逗號，且不能使用特定的關係代名詞。",
+  "why": "非限定關係子句插入主詞與動詞之間時，前後都必須加上逗號，且關係代名詞只能用 which 而不能用 that。"
+ },
+ {
+  "prompt": "請選出最適合的「介系詞＋關係代名詞」填入空白：「We propose a scheduling mechanism ____ real-time tasks receive guaranteed bandwidth slices.」",
+  "level": 1,
+  "options": [
+   "by which",
+   "for whom",
+   "in that",
+   "on whose"
+  ],
+  "hint": "想想「透過這個排程機制（by the mechanism）」在英語中如何轉換成關係子句開頭。",
+  "why": "原句邏輯為 real-time tasks receive guaranteed bandwidth slices by the mechanism，將介系詞提前即構成 by which；in that 表「因為」，for whom 指人，on whose 後須接名詞。"
+ },
+ {
+  "prompt": "將原句「The packets that were corrupted during transmission were automatically discarded by the receiver.」進行分詞縮減，下列哪一項改寫最正確？",
+  "level": 2,
+  "options": [
+   "The packets corrupted during transmission were automatically discarded by the receiver.",
+   "The packets corrupting during transmission were automatically discarded by the receiver.",
+   "The packets were corrupted during transmission were automatically discarded by the receiver.",
+   "The packets been corrupted during transmission were automatically discarded by the receiver."
+  ],
+  "hint": "判斷封包與「毀損（corrupt）」之間是主動還是被動關係，縮減時須省略關係代名詞與 be 動詞。",
+  "why": "封包是被毀損（被動語態），省略 that were 後保留過去分詞 corrupted 即可構成精簡的後位修飾片語；使用 corrupting 會誤成主動，保留 were 則會造成雙重主要動詞錯誤。"
+ },
+ {
+  "prompt": "在描述無生命技術概念的所屬屬性時，下列哪一個關係子句寫法最精準且符合學術慣例？",
+  "level": 2,
+  "options": [
+   "We evaluated a compression codec whose memory footprint remains below 64 kilobytes.",
+   "We evaluated a compression codec which memory footprint remains below 64 kilobytes.",
+   "We evaluated a compression codec that its memory footprint remains below 64 kilobytes.",
+   "We evaluated a compression codec whom memory footprint remains below 64 kilobytes."
+  ],
+  "hint": "英文中無生命名詞也可以合法使用特定的所有格關係代名詞。",
+  "why": "whose 可用於人或無生命名詞（如 codec），表示「該編解碼器的記憶體佔用」；which 與 whom 不具所有格功能，that its 則重複使用代名詞造成句法錯誤。"
+ },
+ {
+  "prompt": "原句「The controller reduced switching frequency during idle intervals, which lowered leakage current.」中的「, which」可能讓讀者混淆其指代的是 intervals 還是整件事。下列哪個改寫最能消除指代模糊並維持嚴謹學術風格？",
+  "level": 3,
+  "options": [
+   "The controller reduced switching frequency during idle intervals, a strategy that effectively lowered leakage current.",
+   "The controller reduced switching frequency during idle intervals, that effectively lowered leakage current.",
+   "The controller reduced switching frequency during idle intervals, which intervals effectively lowered leakage current.",
+   "The controller reduced switching frequency during idle intervals, lowering leakage current by which it was reduced."
+  ],
+  "hint": "運用「總結名詞（summary noun）＋關係子句」來明確承接整個前句動作。",
+  "why": "第一項以同位語總結名詞 a strategy 接續限定關係子句 that effectively lowered leakage current，徹底消除模糊指代；第二項誤在逗號後用 that，第三、四項語意或結構混亂。"
+ }
+]

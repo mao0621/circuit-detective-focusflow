@@ -1,0 +1,9 @@
+{
+ "subject": "數位邏輯",
+ "prefix": "dl",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Roth / Kinney《Fundamentals of Logic Design》第 7 版、Mano / Ciletti《Digital Design》"
+ }
+}

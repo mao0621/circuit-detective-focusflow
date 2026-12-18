@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "在 TCP 慢啟動（Slow Start）階段，若目前 cwnd = 4 MSS 且尚未達到 ssthresh，每收到一個「新的有效 ACK」時 cwnd 會如何變化？",
+  "level": 1,
+  "options": [
+   "每收到一個新 ACK 增加 1 MSS，因此一個 RTT 結束後約增加為 8 MSS",
+   "每收到一個新 ACK 增加 1 ÷ cwnd MSS，因此一個 RTT 結束後約增加為 5 MSS",
+   "每收到一個新 ACK 乘以 2，因此收到四個 ACK 後直接增加為 64 MSS",
+   "維持 4 MSS 不變，直到收到三個重複 ACK 後才開始線性成長"
+  ],
+  "hint": "區分「每收到一個 ACK」與「每經過一個 RTT」的視窗成長幅度。",
+  "why": "慢啟動時每收到一個新 ACK 便將 cwnd 加 1 MSS，當 4 個區段的 ACK 皆返回後，cwnd 恰好增加 4 MSS 成為 8 MSS，呈現每 RTT 倍增的指數成長。"
+ },
+ {
+  "prompt": "某條 TCP Reno 連線的 MSS = 1,200 Bytes，往返時間 RTT 固定為 40 ms。在穩態壅塞避免階段中，每次發生封包遺失（皆由三個重複 ACK 觸發）時，cwnd 恰好達到 20 MSS 並減半為 10 MSS。利用鋸齒模型估算，此連線的平均吞吐量約為多少 Mbps？",
+  "level": 2,
+  "options": [
+   "3.6 Mbps",
+   "4.8 Mbps",
+   "2.4 Mbps",
+   "0.45 Mbps"
+  ],
+  "hint": "在 W ÷ 2 與 W 之間線性變化時，平均視窗大小為 0.75 × W，並記得將位元組轉為位元。",
+  "why": "W = 20 × 1,200 × 8 = 192,000 bits，平均吞吐量 ≈ 0.75 × 192,000 ÷ 0.04 = 3,600,000 bps = 3.6 Mbps。"
+ },
+ {
+  "prompt": "某 TCP Reno 連線初始 cwnd = 1 MSS、ssthresh = 8 MSS。假設每個 RTT 皆無封包遺失，直到第 6 個傳輸輪次結束時收到三個重複 ACK。請問第 6 個傳輸輪次剛開始時的 cwnd，以及處理完三個重複 ACK 後更新的 ssthresh 分別為多少 MSS？",
+  "level": 2,
+  "options": [
+   "cwnd 為 10 MSS，新 ssthresh 為 5 MSS",
+   "cwnd 為 32 MSS，新 ssthresh 為 16 MSS",
+   "cwnd 為 11 MSS，新 ssthresh 為 5 MSS",
+   "cwnd 為 10 MSS，新 ssthresh 為 1 MSS"
+  ],
+  "hint": "追蹤每一輪次的 cwnd 變化，注意達到 ssthresh 後即改為線性成長。",
+  "why": "各輪次 cwnd 依序為 1、2、4、8（達門檻改壅塞避免）、9、10；第 6 輪發生三個重複 ACK 後，新 ssthresh = 10 ÷ 2 = 5 MSS。"
+ },
+ {
+  "prompt": "兩條 TCP 連線共用一條 10 Mbps 瓶頸鏈路，連線 A 的 RTT 為 25 ms、連線 B 的 RTT 為 75 ms，兩者 MSS 相同且經歷相同的封包遺失率 L。依據穩態吞吐量公式，在忽略其他影響下，連線 A 與連線 B 各自能分得的平均頻寬約為何？",
+  "level": 3,
+  "options": [
+   "連線 A 約 7.5 Mbps，連線 B 約 2.5 Mbps",
+   "連線 A 約 5.0 Mbps，連線 B 約 5.0 Mbps",
+   "連線 A 約 2.5 Mbps，連線 B 約 7.5 Mbps",
+   "連線 A 約 9.0 Mbps，連線 B 約 1.0 Mbps"
+  ],
+  "hint": "觀察穩態吞吐量公式中，吞吐量與 RTT 之間的比例關係。",
+  "why": "當 MSS 與 L 相同時，吞吐量與 RTT 成反比，故頻寬比例為 (1 ÷ 25) : (1 ÷ 75) = 3 : 1，10 Mbps 依 3 : 1 分配即為 7.5 Mbps 與 2.5 Mbps。"
+ },
+ {
+  "prompt": "關於明確壅塞通知（ECN, Explicit Congestion Notification）的運作機制，下列敘述何者正確？",
+  "level": 3,
+  "options": [
+   "路由器在 IP 標頭標記壅塞位元，由接收端透過 TCP 標頭回報發送端提前降速",
+   "路由器直接向發送端回傳 ICMP 封包，強制將所有連線的 rwnd 歸零以清空佇列",
+   "發送端透過偵測封包遺失來判斷壅塞，不需路由器與接收端任何標頭位元配合",
+   "接收端在緩衝區滿載時修改 IP 標頭中的 TTL 欄位，要求路由器改道重傳封包"
+  ],
+  "hint": "思考 ECN 如何在封包尚未被丟棄前，就將路由器壅塞訊號傳遞回發送端。",
+  "why": "ECN 由路由器在 IP 標頭設定壅塞標記，接收端收到後於回傳的 TCP 確認區段設定 ECE 位元，通知發送端在封包遺失前即調降 cwnd。"
+ }
+]

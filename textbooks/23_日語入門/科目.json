@@ -1,0 +1,9 @@
+{
+ "subject": "日語入門",
+ "prefix": "jp",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "《大家的日本語 初級》"
+ }
+}

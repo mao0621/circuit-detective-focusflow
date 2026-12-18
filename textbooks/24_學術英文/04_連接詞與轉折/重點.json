@@ -1,0 +1,18 @@
+{
+ "title": "連接詞與轉折",
+ "points": [
+  "轉折詞依邏輯關係分為因果（therefore）、對比（whereas）、讓步（although）與遞進（moreover），選用時必須精準對應前後句語意。",
+  "必須區分對等連接詞（but、so）、從屬連接詞（although、because）與連接副詞（however、therefore）的語法位置與標點規範。",
+  "常見錯誤：把 however 或 therefore 當作連接詞，只用逗號串接兩個完整獨立子句（造成逗號拼接 comma splice），或在同一句中混用 although 與 but。"
+ ],
+ "formulas": [
+  "對等連接詞（FANBOYS）：獨立子句, + but / so / yet + 獨立子句",
+  "連接副詞（however, therefore, nevertheless）：獨立子句; + however, + 獨立子句（或句點隔開）",
+  "從屬連接詞與介系詞區別：although / because + 完整子句；despite / due to + 名詞片語"
+ ],
+ "q": "指出「The circuit passed functional verification, however, it failed timing closure at 2 GHz.」的文法錯誤，並寫出兩種正確的修改方式。",
+ "a": "however 是連接副詞而非對等連接詞，不能僅以逗號連接兩個獨立子句（逗號拼接錯誤）。可改為使用分號：「... verification; however, it failed ...」，或改用對等連接詞 but：「... verification, but it failed ...」。",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

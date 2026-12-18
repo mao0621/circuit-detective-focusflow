@@ -1,0 +1,9 @@
+{
+ "subject": "離散數學",
+ "prefix": "dm",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Rosen《Discrete Mathematics and Its Applications》第 8 版"
+ }
+}

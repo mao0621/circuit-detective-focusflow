@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "在 32 位元模式下，若 ESP = 0019FF40h，依序執行 PUSH EAX、PUSH EBX、POP ECX 後，ESP 的值為何？",
+  "level": 1,
+  "options": [
+   "0019FF3Ch",
+   "0019FF44h",
+   "0019FF38h",
+   "0019FF3Eh"
+  ],
+  "hint": "記住 x86 堆疊往低位址成長，每次 32 位元操作移動 4 位元組。",
+  "why": "ESP = 0019FF40h − 4 − 4 + 4 = 0019FF40h − 4 = 0019FF3Ch。"
+ },
+ {
+  "prompt": "某程式在位址 00401020h 處有一條長度為 5 位元組的 CALL MyProc 指令，執行該指令前 ESP = 0019FF80h。進入 MyProc 第一條指令時，ESP 與 [ESP] 儲存的內容分別為何？",
+  "level": 2,
+  "options": [
+   "ESP = 0019FF7Ch，[ESP] = 00401025h",
+   "ESP = 0019FF7Ch，[ESP] = 00401020h",
+   "ESP = 0019FF84h，[ESP] = 00401025h",
+   "ESP = 0019FF80h，[ESP] = 00401025h"
+  ],
+  "hint": "CALL 壓入堆疊的是返回位址（CALL 之後下一條指令的位址），同時會遞減 ESP。",
+  "why": "下一條指令位址為 00401020h + 5 = 00401025h；CALL 先將 ESP 減 4 得 0019FF7Ch，再將 00401025h 寫入 [ESP]。"
+ },
+ {
+  "prompt": "呼叫者依序執行 PUSH 30、PUSH 10 後執行 CALL Calc，而 Calc 開頭執行 PUSH EBP、MOV EBP, ESP、SUB ESP, 8。請問在 Calc 內存取 [EBP + 12] 會讀到哪一個值？",
+  "level": 2,
+  "options": [
+   "30",
+   "10",
+   "返回位址",
+   "舊的 EBP 值"
+  ],
+  "hint": "由 EBP 往高位址依序數：+0 是舊 EBP、+4 是返回位址，再往上才是傳入的引數。",
+  "why": "堆疊由高位址往低位址依序存放 30（EBP+12）、10（EBP+8）、返回位址（EBP+4）與舊 EBP（EBP+0），故 [EBP + 12] 為 30。"
+ },
+ {
+  "prompt": "在 STDCALL 呼叫慣例下，某程序接收 3 個 32 位元（DWORD）引數，程序結束時應使用哪一條指令返回並清除堆疊上的引數？",
+  "level": 1,
+  "options": [
+   "RET 12",
+   "RET 3",
+   "RET 6",
+   "RET 16"
+  ],
+  "hint": "RET 後方的立即數單位是「位元組」，且只計算引數所佔空間（不含返回位址）。",
+  "why": "3 個 DWORD 引數共佔 3 × 4 = 12 位元組，RET 12 會先彈出返回位址，再將 ESP 加 12 以清除引數。"
+ },
+ {
+  "prompt": "某程序開頭建立堆疊框架 PUSH EBP、MOV EBP, ESP，並以 SUB ESP, 12 配置區域變數。若執行 CALL 之前 ESP = 0019FF60h，請問執行完 SUB ESP, 12 後，EBP 與 ESP 的十六進位值分別為何？",
+  "level": 3,
+  "options": [
+   "EBP = 0019FF58h，ESP = 0019FF4Ch",
+   "EBP = 0019FF5Ch，ESP = 0019FF50h",
+   "EBP = 0019FF58h，ESP = 0019FF46h",
+   "EBP = 0019FF60h，ESP = 0019FF54h"
+  ],
+  "hint": "依序扣除 CALL、PUSH EBP 與區域變數 12（十進位，即 0Ch）所佔的位元組數。",
+  "why": "CALL 使 ESP 變為 0019FF5Ch，PUSH EBP 使 ESP 變為 0019FF58h 並賦值給 EBP；再減去 12（0Ch）得 ESP = 0019FF58h − 0Ch = 0019FF4Ch。"
+ }
+]

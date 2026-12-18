@@ -1,0 +1,38 @@
+[
+ {
+  "prompt": "在撰寫資電專題論文的文獻回顧時，下列哪一種情況「仍然必須」附上文內引用（in-text citation）？",
+  "level": 1,
+  "options": [
+   "你已完全用自己的句型改寫另一篇論文中的演算法複雜度分析結論。",
+   "你陳述歐姆定律（V = I × R）這類電機系教科書皆收錄的基本公理。",
+   "你描述自己團隊在實驗室新量測到的晶片溫度與功耗原始數據。",
+   "你針對自己實作的程式碼架構提出全新的改善假設與討論觀點。"
+  ],
+  "hint": "引用與否取決於「觀點或數據是否源自他人」，而非是否逐字照抄。",
+  "why": "只要借用他人的研究結論、方法或數據，無論是直接引用還是徹底改寫，都必須標註來源；領域基本公理與作者自身原創數據或推論則無須引用他人。"
+ },
+ {
+  "prompt": "在學術寫作中，改寫（paraphrasing）與摘要（summarizing）最核心的區別為何？",
+  "level": 1,
+  "options": [
+   "改寫通常與原文篇幅相近並保留細節邏輯，摘要則大幅濃縮原文只萃取核心主旨。",
+   "改寫必須逐字加上雙引號並標註頁碼，摘要則完全不需要標註任何參考文獻來源。",
+   "改寫只能用於整理整本教科書的內容，摘要則專門用於處理單一數學公式的推導。",
+   "改寫允許作者自由加入個人批評與延伸推論，摘要則必須逐句保留原文的所有舉例。"
+  ],
+  "hint": "從「篇幅比例」與「細節保留程度」來區分這兩種文獻整合技巧。",
+  "why": "改寫是將特定短句或短段以新句構完整重述（篇幅相近、保留細節），摘要則是將長段或整篇論文濃縮為簡短主旨；兩者皆須標註出處且不可任意曲解原意。"
+ },
+ {
+  "prompt": "依據 IEEE 學術期刊的數字引用格式規範，下列哪一個文內引用寫法完全正確？",
+  "level": 2,
+  "options": [
+   "Recent evaluations by Chen et al. [5] demonstrate that adaptive prefetching lowers L2 cache miss rates.",
+   "Recent evaluations in [5] Chen et al. demonstrate that adaptive prefetching lowers L2 cache miss rates.",
+   "[5] demonstrates that adaptive prefetching lowers L2 cache miss rates across multi-core workloads.",
+   "Recent evaluations demonstrate that adaptive prefetching lowers L2 cache miss rates [Chen et al., 5]."
+  ],
+  "hint": "注意 IEEE 格式中，數字方括號通常不直接充當句子主詞，且括號內只放編號不放作者姓氏。",
+  "why": "IEEE 規範可在作者姓氏後接編號（Chen et al. [5]）或用介系詞片語（in [5]），但不應將 [5] 直接當主詞使用，也不在方括號內混寫作者姓名。"
+ }
+]

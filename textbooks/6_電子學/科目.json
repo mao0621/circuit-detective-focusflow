@@ -1,0 +1,9 @@
+{
+ "subject": "電子學",
+ "prefix": "ee",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Sedra / Smith《Microelectronic Circuits》"
+ }
+}

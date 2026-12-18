@@ -1,0 +1,9 @@
+{
+ "subject": "普通化學",
+ "prefix": "ch",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Zumdahl《Chemistry: An Atoms First Approach》"
+ }
+}

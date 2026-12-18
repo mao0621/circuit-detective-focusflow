@@ -1,0 +1,9 @@
+{
+ "subject": "微分方程",
+ "prefix": "de",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Zill《Differential Equations with Boundary-Value Problems》"
+ }
+}

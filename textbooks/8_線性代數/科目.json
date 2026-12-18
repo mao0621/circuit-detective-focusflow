@@ -1,0 +1,9 @@
+{
+ "subject": "線性代數",
+ "prefix": "la",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Leon / de Pillis《Linear Algebra with Applications》"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "subject": "普通物理",
+ "prefix": "ph",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Wolfson《Essential University Physics》"
+ }
+}

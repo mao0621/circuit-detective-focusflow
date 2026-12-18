@@ -1,0 +1,9 @@
+{
+ "subject": "組合語言",
+ "prefix": "as",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Irvine《Assembly Language for x86 Processors》第 7 版"
+ }
+}

@@ -39,7 +39,7 @@ let pool=bank.personal.length?bank.personal:bank.demo,round=[],at=0,results=[],a
 const opts=arr=>arr.map(x=>'<option>'+esc(x)+'</option>').join('');
 function home(){
  inside=false;$('shop').disabled=false;
- area.innerHTML=`<div class="layout"><section><small>FOCUSFLOW　/　CIRCUIT QUEST</small><h1>把錯題變成下一關</h1><p>先在紙上列式，再選答案。每局一次求助，首次答對得 10～30 點，全對再拿 30 點。</p>
+ area.innerHTML=`<div class="layout"><section><small>FOCUSFLOW　/　CIRCUIT QUEST</small><h1>把錯題變成下一關</h1><p>先在紙上列式，再選答案。每局一次求助，首次答對得 10～30 點，滿 5 題且全對再拿 30 點。</p>
  <div class="row"><button id="demo">示範題庫 · ${bank.demo.length}</button><button id="mine" ${bank.personal.length?'':'disabled'}>我的錯題 · ${bank.personal.length}</button></div>
  <p>${pool===bank.demo?'示範模式 ｜ 原創練習與合成題，包含 HW5 三相觀念。':'個人模式 ｜ 同題合併，儲存次數及重做錯誤列入統計。'}${bank.skipped?' 略過無法驗算的題目 '+bank.skipped+' 筆。':''}</p>
  <div class="row"><select aria-label="章節" id="chapter">${opts(['所有章節','本學期 8–13',...[...new Set(pool.map(q=>q.ch))].sort((a,b)=>a-b).map(c=>'第 '+c+' 章')])}</select><select aria-label="類型" id="kind">${opts(['所有類型',...new Set(pool.map(q=>q.kind))])}</select>
@@ -66,7 +66,7 @@ function question(){
  <h2>${esc(q.prompt)}</h2>${q.params?'<details><summary>核對原始參數（以此為準）</summary><pre>'+esc(JSON.stringify(q.params,null,2))+'</pre></details>':''}
  <div class="choices">${order.map((i,j)=>'<button><span>'+('ABCD'[j])+'</span>'+esc(q.options[i])+'</button>').join('')}</div>
  <p id="reply">先寫下你的列式。選最接近的值，首答才計分。</p><div class="row"><button id="help" ${aid?'':'disabled'}>求助 · ${aid?'看提示':'已用完'}</button><button hidden class="main" id="next">${at+1===round.length?'查看結果':'下一關 →'}</button><button id="quit">回大廳</button></div></section>
- <aside><small>本局積分</small><h1 id="earned" class="gold">${points()} 點</h1>${round.map((r,j)=>'<div class="line"><span>'+(j===at?'▶ ':results[j]?'✓ ':j<at?'× ':'')+'第 '+(j+1)+' 關</span><b>+'+10*r.level+'</b></div>').join('')}<p>全對額外加 30 點</p></aside></div>`;
+ <aside><small>本局積分</small><h1 id="earned" class="gold">${points()} 點</h1>${round.map((r,j)=>'<div class="line"><span>'+(j===at?'▶ ':results[j]?'✓ ':j<at?'× ':'')+'第 '+(j+1)+' 關</span><b>+'+10*r.level+'</b></div>').join('')}<p>滿 5 題且全對加 30 點</p></aside></div>`;
  $('quit').onclick=home;$('help').onclick=()=>{aid=false;$('help').disabled=true;$('reply').textContent=q.hint};
  area.querySelectorAll('.choices button').forEach((b,j)=>b.onclick=()=>{
  if(locked)return;locked=true;let ok=order[j]===0,entry=state.log[q.id]??={tries:0,bad:0};entry.tries++;if(!ok)entry.bad++;
@@ -80,10 +80,10 @@ function question(){
 function points(){return results.reduce((s,ok,i)=>s+(ok?10*round[i].level:0),0)}
 function finish(){
  if(!inside)return;inside=false;$('shop').disabled=false;
- let missed=round.filter((_,j)=>!results[j]),win=!missed.length;
- if(win){state.wins++;state.points+=30;sync();for(let i=0;i<70;i++){let dot=document.createElement('i');dot.className='fall';dot.textContent=i%2?'✦':'▪';dot.style.cssText='left:'+Math.random()*97+'%;animation-delay:'+Math.random()+'s;color:'+['#ffcf73','#72ffcb','#c2aaff'][i%3];document.body.append(dot);setTimeout(()=>dot.remove(),3700)}}
- area.innerHTML=`<section style="margin-top:22px"><small>FOCUSFLOW　/　挑戰結算</small><h1>${win?'✦ 全對通關！':'訂正再出發'}</h1><h2 class="gold">${round.length-missed.length} / ${round.length} 題　+ ${points()+(win?30:0)} 點</h2>
- <p>${win?'已包含全對獎勵 30 點。試著不看提示，口述一次解題方法。':'先看提示，試著改寫第一個出錯的式子。'}</p>
+ let missed=round.filter((_,j)=>!results[j]),win=!missed.length,bonus=win&&round.length>=5?30:0;
+ if(win){state.wins++;state.points+=bonus;sync();for(let i=0;i<70;i++){let dot=document.createElement('i');dot.className='fall';dot.textContent=i%2?'✦':'▪';dot.style.cssText='left:'+Math.random()*97+'%;animation-delay:'+Math.random()+'s;color:'+['#ffcf73','#72ffcb','#c2aaff'][i%3];document.body.append(dot);setTimeout(()=>dot.remove(),3700)}}
+ area.innerHTML=`<section style="margin-top:22px"><small>FOCUSFLOW　/　挑戰結算</small><h1>${win?'✦ 全對通關！':'訂正再出發'}</h1><h2 class="gold">${round.length-missed.length} / ${round.length} 題　+ ${points()+bonus} 點</h2>
+ <p>${win?(bonus?'已包含全對獎勵 30 點。':'滿 5 題且全對，另有 30 點獎勵。')+'試著不看提示，口述一次解題方法。':'先看提示，試著改寫第一個出錯的式子。'}</p>
  ${missed.map(q=>'<p><b>第 '+q.ch+' 章 · '+esc(q.kind)+'</b>　'+esc(q.hint)+'</p>').join('')}
  <button class="main" id="retry">${win?'再挑戰一次':'只重練錯題'}</button> <button id="back">回大廳</button></section>`;
  $('retry').onclick=()=>start(win?round:missed);$('back').onclick=home

@@ -1,0 +1,9 @@
+{
+ "subject": "計算機概論",
+ "prefix": "cs",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Forouzan《Foundations of Computer Science》、Deitel《C++ How to Program》、Liang《Introduction to Java Programming》、Punch / Enbody《The Practice of Computing Using Python》"
+ }
+}

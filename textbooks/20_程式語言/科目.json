@@ -1,0 +1,9 @@
+{
+ "subject": "程式語言",
+ "prefix": "pl",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Sebesta《Concepts of Programming Languages》"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "title": "學術字彙與字根",
+ "points": [
+  "拆解希臘與拉丁字首、字根及字尾（如 syn-、hetero-、-meter、-ity），有助於快速理解資電專業生字並判斷詞性。",
+  "學術英文講求精準與正式語域（formal register），常以單一拉丁語源動詞取代口語片語動詞（如用 investigate 取代 look into）。",
+  "常見錯誤：混淆拼字相近但語意迥異的形近字（如 discrete 與 discreet），或在論文正文中使用 get、a lot of、find out 等口語表達。"
+ ],
+ "formulas": [
+  "構詞拆解：Prefix（否定/方向/程度）+ Root（核心語意）+ Suffix（詞性轉換）",
+  "口語片語轉學術動詞：find out → determine；cut down on → reduce；look into → investigate；bring about → induce"
+ ],
+ "q": "請將資電領域常見字「asynchronous」拆解為字首、字根與字尾，並說明其字面與技術意義。",
+ "a": "字首 a-（否定，無）+ 字首 syn-（共同、同時）+ 字根 chron（時間）+ 形容詞字尾 -ous；字面意為「不同時的」，在資電領域指不依賴共同時脈訊號同步、可各自獨立觸發執行的「非同步」機制。",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

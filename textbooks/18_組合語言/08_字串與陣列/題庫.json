@@ -1,0 +1,62 @@
+[
+ {
+  "prompt": "已知已執行 CLD（DF = 0），ESI = 00404000h、EDI = 00405000h、ECX = 6，執行 REP MOVSD 後，ESI、EDI 與 ECX 的值分別為何？",
+  "level": 1,
+  "options": [
+   "ESI = 00404018h、EDI = 00405018h、ECX = 0",
+   "ESI = 00404006h、EDI = 00405006h、ECX = 0",
+   "ESI = 00404024h、EDI = 00405024h、ECX = 0",
+   "ESI = 00403FE8h、EDI = 00404FE8h、ECX = 0"
+  ],
+  "hint": "MOVSD 每次搬移 4 位元組，將總移動位元組數換算成十六進位後加到指標上。",
+  "why": "REP MOVSD 重複 6 次，每次移動 4 位元組，共 6 × 4 = 24 = 18h 位元組；DF = 0 往高位址推進，故 ESI = 00404018h、EDI = 00405018h、ECX = 0。"
+ },
+ {
+  "prompt": "宣告一個 5 列 6 欄的 WORD 二維陣列 mat（列優先儲存），其起始位址為 00406000h。請問元素 mat[2][4]（列與欄皆從 0 起算）的記憶體位址為何？",
+  "level": 2,
+  "options": [
+   "00406020h",
+   "00406010h",
+   "00406032h",
+   "0040602Ch"
+  ],
+  "hint": "使用列優先公式：(列索引 × 欄數 + 欄索引) × WORD 大小，再轉十六進位。",
+  "why": "偏移量 = (2 × 6 + 4) × 2 = 16 × 2 = 32 位元組 = 20h，故位址為 00406000h + 20h = 00406020h。"
+ },
+ {
+  "prompt": "字串 \"ALPHA\" 存放於位址 00407000h 起（依序為 A、L、P、H、A）。設已執行 CLD，EDI = 00407000h、AL = 'P'、ECX = 5，執行 REPNE SCASB 結束後，EDI 與 ECX 的值為何？",
+  "level": 2,
+  "options": [
+   "EDI = 00407003h，ECX = 2",
+   "EDI = 00407002h，ECX = 2",
+   "EDI = 00407003h，ECX = 3",
+   "EDI = 00407002h，ECX = 3"
+  ],
+  "hint": "即使是找到目標字元的那一次迭代，EDI 仍會遞增且 ECX 仍會遞減。",
+  "why": "第 1 次比對 'A'（EDI→00407001h、ECX→4），第 2 次比對 'L'（EDI→00407002h、ECX→3），第 3 次比對 'P' 相等使 ZF = 1 並推進至 EDI = 00407003h、ECX = 2 後停止。"
+ },
+ {
+  "prompt": "關於 STOSD 與 LODSD 兩條字串指令的資料流向，下列敘述何者正確？",
+  "level": 1,
+  "options": [
+   "STOSD 將 EAX 寫入 [EDI] 並移動 EDI；LODSD 從 [ESI] 讀取至 EAX 並移動 ESI",
+   "STOSD 從 [EDI] 讀取至 EAX 並移動 EDI；LODSD 將 EAX 寫入 [ESI] 並移動 ESI",
+   "STOSD 將 EAX 寫入 [ESI] 並移動 ESI；LODSD 從 [EDI] 讀取至 EAX 並移動 EDI",
+   "STOSD 與 LODSD 皆會在 [ESI] 與 [EDI] 之間直接搬移 4 位元組資料"
+  ],
+  "hint": "由英文 Store（存入記憶體）與 Load（載入暫存器）聯想各自的資料方向與指標。",
+  "why": "STOSD（Store String Doubleword）將 EAX 存入 [EDI] 並更新 EDI；LODSD（Load String Doubleword）從 [ESI] 載入至 EAX 並更新 ESI。"
+ },
+ {
+  "prompt": "已知兩個字串 s1 = \"DATA1\"、s2 = \"DATE1\" 分別存於 00408000h 與 00408010h。設已執行 CLD，ESI = 00408000h、EDI = 00408010h、ECX = 5，執行 REPE CMPSB 結束後，ZF、ECX 與 ESI 的值分別為何？",
+  "level": 3,
+  "options": [
+   "ZF = 0、ECX = 1、ESI = 00408004h",
+   "ZF = 0、ECX = 1、ESI = 00408003h",
+   "ZF = 0、ECX = 2、ESI = 00408003h",
+   "ZF = 1、ECX = 0、ESI = 00408005h"
+  ],
+  "hint": "REPE 會在兩字元不相等（ZF = 0）時停止，但該次比對仍會先更新指標與 ECX。",
+  "why": "前 3 字元 D、A、T 皆相等（ECX 遞減至 2），第 4 次比對 'A' 與 'E' 不相等使 ZF = 0，同時 ESI 遞增至 00408004h、ECX 遞減為 1 後終止。"
+ }
+]

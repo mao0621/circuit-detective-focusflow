@@ -1,0 +1,359 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "saves": {
+      "$id": {
+        ".read": "$id.matches(/^[0-9a-f]{40}$/)",
+        ".write": "$id.matches(/^[0-9a-f]{40}$/)",
+        ".validate": "newData.hasChildren(['v','rev','at','by','data']) && ((!data.exists() && newData.child('rev').val() === 1) || (data.exists() && newData.child('rev').val() === data.child('rev').val() + 1))",
+        "v": {
+          ".validate": "newData.val() === 1"
+        },
+        "rev": {
+          ".validate": "newData.isNumber()"
+        },
+        "at": {
+          ".validate": "newData.val() === now"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "data": {
+          ".validate": "newData.isString() && newData.val().length <= 1500000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "world": {
+      "proof": {
+        "$who": {
+          ".write": "$who.matches(/^[0-9a-f]{20}$/) && newData.exists() && !root.child('world/ban').child($who).exists() && (!data.exists() || (data.child('k').val() === newData.child('k').val() && now - data.child('t').val() > 800))",
+          ".validate": "newData.hasChildren(['k','t'])",
+          "k": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{32}$/)"
+          },
+          "t": {
+            ".validate": "newData.val() === now"
+          },
+          "do": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 10"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "mods": {
+        "$who": {
+          ".read": "$who.matches(/^[0-9a-f]{20}$/)"
+        }
+      },
+      "ban": {
+        "$who": {
+          ".read": "$who.matches(/^[0-9a-f]{20}$/)",
+          ".write": "$who.matches(/^[0-9a-f]{20}$/) && !data.exists() && newData.exists() && root.child('world/mods').child(newData.child('by').val()).val() === true && !root.child('world/mods').child($who).exists() && newData.parent().parent().child('proof').child(newData.child('by').val()).child('t').val() === now",
+          ".validate": "newData.hasChildren(['by','at'])",
+          "by": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "modlog": {
+        "$id": {
+          ".write": "!data.exists() && newData.exists() && $id.matches(/^[0-9a-z]{12,24}$/) && root.child('world/mods').child(newData.child('by').val()).val() === true && newData.parent().parent().child('proof').child(newData.child('by').val()).child('t').val() === now",
+          ".validate": "newData.hasChildren(['by','at','who','why'])",
+          "by": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "who": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "why": {
+            ".validate": "newData.isString() && newData.val().matches(/^(sex|abuse|privacy|spam|wrong|other)$/)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "reports": {
+        "$id": {
+          "last": {
+            ".write": "$id.matches(/^[0-9a-z]{12,24}$/) && newData.exists() && newData.parent().parent().parent().child('proof').child(newData.val()).child('t').val() === now",
+            ".validate": "newData.isString() && newData.parent().child('who').child(newData.val()).exists() && !data.parent().child('who').child(newData.val()).exists()"
+          },
+          "who": {
+            "$who": {
+              ".write": "!data.exists() && newData.exists() && newData.parent().parent().parent().parent().child('proof').child($who).child('t').val() === now",
+              ".validate": "newData.parent().parent().child('last').val() === $who && newData.isString() && newData.val().matches(/^(sex|abuse|privacy|spam|wrong|other)$/)"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "shelf": {
+        ".read": "query.orderByChild === 'at' && query.limitToLast <= 100",
+        ".indexOn": [
+          "at"
+        ],
+        "$id": {
+          ".write": "(!data.exists() && newData.exists() && $id.matches(/^[0-9a-z]{12,24}$/) && newData.parent().parent().child('proof').child(newData.child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && newData.parent().parent().child('proof').child(data.child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && newData.parent().parent().child('modlog').child($id).child('at').val() === now)",
+          ".validate": "newData.hasChildren(['by','n','subject','name','count','at']) && newData.parent().parent().child('pages').child($id).exists()",
+          "by": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "subject": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 60 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "count": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 40"
+          },
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "flag": {
+            ".write": "data.parent().exists() && newData.exists() && newData.parent().exists() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1) && newData.parent().parent().parent().child('proof').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).child('t').val() === now && newData.parent().parent().parent().child('reports').child($id).child('who').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).exists() && !root.child('world/reports').child($id).child('who').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).exists()",
+            ".validate": "newData.isNumber() && newData.val() <= 99 && data.parent().exists()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "pages": {
+        "$id": {
+          ".read": true,
+          ".write": "(!data.exists() && newData.exists() && !root.child('world/shelf').child($id).exists() && newData.parent().parent().child('proof').child(newData.parent().parent().child('shelf').child($id).child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && !newData.parent().parent().child('shelf').child($id).exists() && newData.parent().parent().child('proof').child(root.child('world/shelf').child($id).child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && !newData.parent().parent().child('shelf').child($id).exists() && newData.parent().parent().child('modlog').child($id).child('at').val() === now)",
+          ".validate": "newData.isString() && newData.val().length <= 300000 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i) && newData.parent().parent().child('shelf').child($id).exists()"
+        }
+      },
+      "trade": {
+        ".read": "query.orderByChild === 'at' && query.limitToLast <= 100",
+        ".indexOn": [
+          "at"
+        ],
+        "$id": {
+          ".read": true,
+          ".write": "(!data.exists() && newData.exists() && $id.matches(/^[0-9a-z]{12,24}$/) && newData.parent().parent().child('proof').child(newData.child('by').val()).child('t').val() === now && !newData.child('buyer').exists()) || (data.exists() && !newData.exists() && newData.parent().parent().child('proof').child(data.child('by').val()).child('t').val() === now && ((!data.child('buyer').exists() && newData.parent().parent().child('proof').child(data.child('by').val()).child('do').val() === 'cancel') || (data.child('buyer').exists() && newData.parent().parent().child('proof').child(data.child('by').val()).child('do').val() === 'collect')))",
+          ".validate": "newData.hasChildren(['by','n','item','qty','price','at'])",
+          "by": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "item": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z]:[a-z0-9]{1,12}$/)"
+          },
+          "qty": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 20"
+          },
+          "price": {
+            ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 9999"
+          },
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "buyer": {
+            ".write": "data.parent().exists() && !data.exists() && newData.exists() && newData.parent().child('bn').exists() && newData.val() !== data.parent().child('by').val() && newData.parent().parent().parent().child('proof').child(newData.val()).child('t').val() === now",
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "bn": {
+            ".write": "data.parent().exists() && !data.parent().child('buyer').exists() && newData.parent().child('buyer').exists()",
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "posts": {
+        ".read": "query.orderByChild === 'at' && query.limitToLast <= 60",
+        ".indexOn": [
+          "at"
+        ],
+        "$id": {
+          ".read": true,
+          ".write": "(!data.exists() && newData.exists() && $id.matches(/^[0-9a-z]{12,24}$/) && newData.parent().parent().child('proof').child(newData.child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && newData.parent().parent().child('proof').child(data.child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && newData.parent().parent().child('modlog').child($id).child('at').val() === now)",
+          ".validate": "newData.hasChildren(['by','n','tag','title','text','at'])",
+          "by": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "tag": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 8 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "title": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 800 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "flag": {
+            ".write": "data.parent().exists() && newData.exists() && newData.parent().exists() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1) && newData.parent().parent().parent().child('proof').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).child('t').val() === now && newData.parent().parent().parent().child('reports').child($id).child('who').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).exists() && !root.child('world/reports').child($id).child('who').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).exists()",
+            ".validate": "newData.isNumber() && newData.val() <= 99 && data.parent().exists()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "notes": {
+        ".read": "query.orderByChild === 'at' && query.limitToLast <= 100",
+        ".indexOn": [
+          "at"
+        ],
+        "$id": {
+          ".read": true,
+          ".write": "(!data.exists() && newData.exists() && $id.matches(/^[0-9a-z]{12,24}$/) && newData.parent().parent().child('proof').child(newData.child('by').val()).child('t').val() === now && !newData.child('win').exists() && !newData.child('wr').exists() && !newData.child('paid').exists()) || (data.exists() && !newData.exists() && newData.parent().parent().child('proof').child(data.child('by').val()).child('t').val() === now && (!data.child('value').exists() || (data.child('win').exists() && data.child('paid').exists()) || (!data.child('win').exists() && (!root.child('world/replies').child($id).exists() || now - data.child('at').val() > 604800000)))) || (data.exists() && !newData.exists() && newData.parent().parent().child('modlog').child($id).child('at').val() === now)",
+          ".validate": "newData.hasChildren(['by','n','kind','subject','text','at'])",
+          "by": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "kind": {
+            ".validate": "newData.val() === 'life' || newData.val() === 'study'"
+          },
+          "subject": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 32 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 600 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+          },
+          "at": {
+            ".validate": "newData.val() === now"
+          },
+          "value": {
+            ".validate": "newData.isNumber() && newData.val() >= 5 && newData.val() <= 500 && newData.parent().child('kind').val() === 'study'"
+          },
+          "win": {
+            ".write": "data.parent().child('value').exists() && !data.exists() && newData.exists() && newData.parent().parent().parent().child('proof').child(data.parent().child('by').val()).child('t').val() === now",
+            ".validate": "newData.isString() && newData.val() !== newData.parent().child('by').val() && newData.parent().child('wr').exists() && root.child('world/replies').child($id).child(newData.parent().child('wr').val()).child('by').val() === newData.val()"
+          },
+          "wr": {
+            ".write": "data.parent().child('value').exists() && !data.parent().child('win').exists() && newData.exists() && newData.parent().child('win').exists()",
+            ".validate": "newData.isString() && newData.val().length >= 12 && newData.val().length <= 24"
+          },
+          "paid": {
+            ".write": "data.parent().child('win').exists() && !data.exists() && newData.exists() && newData.parent().parent().parent().child('proof').child(data.parent().child('win').val()).child('t').val() === now",
+            ".validate": "newData.val() === true"
+          },
+          "flag": {
+            ".write": "data.parent().exists() && newData.exists() && newData.parent().exists() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1) && newData.parent().parent().parent().child('proof').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).child('t').val() === now && newData.parent().parent().parent().child('reports').child($id).child('who').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).exists() && !root.child('world/reports').child($id).child('who').child(newData.parent().parent().parent().child('reports').child($id).child('last').val()).exists()",
+            ".validate": "newData.isNumber() && newData.val() <= 99 && data.parent().exists()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      "replies": {
+        "$post": {
+          ".read": "query.orderByChild === 'at' && query.limitToLast <= 100",
+          ".indexOn": [
+            "at"
+          ],
+          ".write": "!newData.exists() && !newData.parent().parent().child('posts').child($post).exists() && !newData.parent().parent().child('notes').child($post).exists() && ((root.child('world/posts').child($post).exists() && newData.parent().parent().child('proof').child(root.child('world/posts').child($post).child('by').val()).child('t').val() === now) || (root.child('world/notes').child($post).exists() && newData.parent().parent().child('proof').child(root.child('world/notes').child($post).child('by').val()).child('t').val() === now) || newData.parent().parent().child('modlog').child($post).child('at').val() === now)",
+          "$id": {
+            ".write": "(!data.exists() && newData.exists() && $id.matches(/^[0-9a-z]{12,24}$/) && (root.child('world/posts').child($post).exists() || root.child('world/notes').child($post).exists()) && newData.parent().parent().parent().child('proof').child(newData.child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && newData.parent().parent().parent().child('proof').child(data.child('by').val()).child('t').val() === now) || (data.exists() && !newData.exists() && newData.parent().parent().parent().child('modlog').child($id).child('at').val() === now)",
+            ".validate": "newData.hasChildren(['by','n','text','at'])",
+            "by": {
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9a-f]{20}$/)"
+            },
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+            },
+            "text": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 400 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+            },
+            "at": {
+              ".validate": "newData.val() === now"
+            },
+            "flag": {
+              ".write": "data.parent().exists() && newData.exists() && newData.parent().exists() && ((!data.exists() && newData.val() === 1) || newData.val() === data.val() + 1) && newData.parent().parent().parent().parent().child('proof').child(newData.parent().parent().parent().parent().child('reports').child($id).child('last').val()).child('t').val() === now && newData.parent().parent().parent().parent().child('reports').child($id).child('who').child(newData.parent().parent().parent().parent().child('reports').child($id).child('last').val()).exists() && !root.child('world/reports').child($id).child('who').child(newData.parent().parent().parent().parent().child('reports').child($id).child('last').val()).exists()",
+              ".validate": "newData.isNumber() && newData.val() <= 99 && data.parent().exists()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "boss": {
+        "$week": {
+          ".read": "query.orderByChild === 'd' && query.limitToLast <= 200",
+          ".indexOn": [
+            "d"
+          ],
+          "$who": {
+            ".write": "$week.matches(/^w[0-9]{4}$/) && newData.exists() && newData.parent().parent().parent().child('proof').child($who).child('t').val() === now && (!data.exists() || now - data.child('at').val() > 30000)",
+            ".validate": "newData.hasChildren(['n','d','at']) && ((!data.exists() && newData.child('d').val() <= 2500) || (newData.child('d').val() > data.child('d').val() && newData.child('d').val() <= data.child('d').val() + 2500))",
+            "n": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/(幹你娘|干你娘|幹妳娘|操你媽|操你妈|肏|機掰|机掰|雞巴|鸡巴|他媽的|他妈的|王八蛋|婊子|破麻|白癡|白痴|智障|腦殘|強姦|强奸|輪姦|手淫|自慰|約炮|约炮|約砲|援交|色情|情色|裸照|裸體|裸体|裸露|裸聊|全裸|陰莖|陰道|淫蕩|淫穢|巨乳|fuck|porn|hentai|onlyfans|bitch|asshole|nigger|https?:|www[.]|data:image)/i)"
+            },
+            "d": {
+              ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 200000"
+            },
+            "at": {
+              ".validate": "newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "visits": {
+        "$day": {
+          ".read": true,
+          "$who": {
+            ".write": "!data.exists() && newData.exists() && $who.matches(/^[0-9a-f]{20}$/) && newData.parent().parent().parent().child('proof').child($who).child('t').val() === now",
+            ".validate": "newData.hasChildren(['d','at']) && $day === 'd' + newData.child('d').val()",
+            "d": {
+              ".validate": "newData.isNumber() && newData.val() * 86400000 <= now + 28800000 && (newData.val() + 1) * 86400000 > now + 28800000"
+            },
+            "at": {
+              ".validate": "newData.val() === now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "tree": {
+        ".read": true,
+        "dew": {
+          ".write": "newData.isNumber() && ((!data.exists() && newData.val() <= 50) || (newData.val() > data.val() && newData.val() <= data.val() + 50))"
+        }
+      }
+    }
+  }
+}

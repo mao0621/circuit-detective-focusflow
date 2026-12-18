@@ -1,0 +1,9 @@
+{
+ "subject": "計算機網路",
+ "prefix": "cn",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Kurose / Ross《Computer Networking: A Top-Down Approach》第 8 版"
+ }
+}

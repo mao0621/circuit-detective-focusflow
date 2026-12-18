@@ -1,0 +1,18 @@
+{
+ "title": "假設語氣",
+ "points": [
+  "條件句依真實性區分：零/第一條件陳述科學規律與可能結果，第二/第三條件則分別表達與現在或過去事實相反的假設。",
+  "正式論文常使用省略 if 的倒裝假設句（Were / Had / Should 置於句首），以及在 recommend、require、essential 等詞後的 that 子句中使用原形動詞（mandative subjunctive）。",
+  "常見錯誤：在 if 條件子句內誤用 would（如 If the voltage would drop），或在過去影響現在的混合條件句中誤用時態。"
+ ],
+ "formulas": [
+  "與現在事實相反：If + S + V-ed (were), S + would / could + V；與過去事實相反：If + S + had + V-pp, S + would / could + have + V-pp",
+  "倒裝條件句：Were + S + ..., / Had + S + V-pp, / Should + S + V, ...",
+  "要求與建議假設語氣：recommend / require / imperative + that + S + (should 省略) + 原形動詞"
+ ],
+ "q": "請將「If the anomaly had been detected during simulation, the tape-out would not have failed.」改寫為省略 if 的正式倒裝假設句。",
+ "a": "Had the anomaly been detected during simulation, the tape-out would not have failed.",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}

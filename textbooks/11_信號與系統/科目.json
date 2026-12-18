@@ -1,0 +1,9 @@
+{
+ "subject": "信號與系統",
+ "prefix": "ss",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Oppenheim 類教材《Signals and Systems》、Haykin《Signals and Systems》第 2 版"
+ }
+}

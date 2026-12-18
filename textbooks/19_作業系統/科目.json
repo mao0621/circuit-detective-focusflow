@@ -1,0 +1,9 @@
+{
+ "subject": "作業系統",
+ "prefix": "os",
+ "unit": "章",
+ "ai": true,
+ "sources": {
+  "ref": "Silberschatz / Galvin / Gagne《Operating System Concepts》第 10 版"
+ }
+}

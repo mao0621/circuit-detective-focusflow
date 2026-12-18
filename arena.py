@@ -2,8 +2,9 @@
 import json
 import hashlib
 import html
+import math
 from pathlib import Path
-from core import solve_case
+from core import solve_case, _quantity
 from forms import RESULT_LABELS
 
 ROOT = Path(__file__).parent
@@ -35,6 +36,90 @@ CONCEPTS = [
 (12,3,'線量與相量','平衡 Δ 負載的每相電流為 5 A rms。線電流大小為何？','5√3 A','5 A','5/√3 A','15 A','線電流是兩支路電流的相量差，兩支路相差 120°。')
 ]
 
+def mistakes(case, key, solved):
+    """Values produced by common misconceptions, in SI units. Nothing here is a student record."""
+    p, topic, out = case['params'], case['topic'], []
+    def si(name, kind):
+        return _quantity(p, name, kind)
+    def add(*values):
+        out.extend(values)
+    value = solved[key]['value']
+    if topic == 'ohm':
+        v, r, raw = si('voltage','voltage'), si('resistance','resistance'), p['resistance']['value']
+        if key == 'current':
+            add(v/raw, raw/v, v/r/1000, v*raw)        # 漏換 kΩ、分子分母顛倒、重複換算、誤用相乘
+        else:
+            add(v*v/raw, v/r, v*r, value/2)           # 漏換 kΩ、把電流當功率、誤用 V×R
+    elif topic == 'divider':
+        v, a, b = si('voltage','voltage'), si('r1','resistance'), si('r2','resistance')
+        add(v*b/(a+b), v-value, v*a/(a+b))            # 忽略負載、取到上臂電壓、上下臂顛倒
+        if 'load' in p:
+            c = si('load','resistance')
+            add(v*b/(a+b+c), v*c/(a+c))               # 三顆當串聯、漏掉 R2
+    elif topic == 'nodal':
+        sources = [x for x in p['known_voltages'].values() if x]
+        if sources:
+            add(max(sources, key=abs)-value)          # 取到電源側電阻兩端的電壓
+        for i in range(len(p['resistors'])):          # 逐一漏列支路後重算
+            short = dict(case, params=dict(p, resistors=p['resistors'][:i]+p['resistors'][i+1:]))
+            try:
+                add(solve_case(short)['result'][key]['value'])
+            except (KeyError,TypeError,ValueError,ArithmeticError):
+                pass
+    elif topic == 'rc':
+        v, r, c, t = si('voltage','voltage'), si('resistance','resistance'), si('capacitance','capacitance'), si('time','time')
+        if key == 'capacitor_voltage':
+            add(v*math.exp(-t/(r*c)), v, v*min(t/(r*c),1)/2)   # 用成放電式、以為已充飽、當成線性上升
+    elif topic == 'second_order_rlc':
+        v, r, l, c, t = (si(n,k) for n,k in (('voltage','voltage'),('resistance','resistance'),('inductance','inductance'),('capacitance','capacitance'),('time','time')))
+        if key == 'capacitor_voltage':
+            add(v, v*(1-math.exp(-t/(r*c))), v*(1-math.exp(-r*t/(2*l))), 2*v-value)  # 穩態值、當成一階 RC、漏掉振盪項、超越量正負號相反
+        elif key == 'alpha':
+            add(r/l, 1/(2*r*c), 1/math.sqrt(l*c))     # 漏 1/2、誤用並聯式、與 ω0 混淆
+    elif topic == 'phasor' and key == 'voltage_rms':
+        peak = si('voltage_peak','voltage')
+        add(peak, peak*math.sqrt(2), peak/2, peak/math.sqrt(3))  # 直接用峰值、乘成 √2、除以 2、與三相 √3 混淆
+    elif topic == 'ac_rlc' and key == 'imag_impedance':
+        f, l, c = si('frequency','frequency'), si('inductance','inductance'), si('capacitance','capacitance')
+        xl, xc = 2*math.pi*f*l, 1/(2*math.pi*f*c)
+        add(-value, xl, -xc, xl+xc, f*l-1/(f*c))      # 符號相反、只算 L、只算 C、相加、漏 2π
+    elif topic == 'power_factor' and key == 'power_factor':
+        loads = [(_quantity(x,'power','power'), x['pf']) for x in p['loads']]
+        pfs, total = [x for _,x in loads], sum(w for w,_ in loads)
+        add(sum(pfs)/len(pfs), math.prod(pfs), min(pfs), total/sum(w/x for w,x in loads))  # 平均、相乘、取最小、視在功率直接相加
+    elif topic == 'balanced_three_phase' and key == 'line_current':
+        v, r, x = si('line_voltage','voltage'), si('phase_resistance','resistance'), p['phase_reactance']['value']
+        add(value*math.sqrt(3), value/math.sqrt(3), v/math.sqrt(3)/r, v/math.sqrt(3)/(r+abs(x)))  # √3 用反、漏電抗、阻抗直接相加
+    elif topic == 'coupled_inductors' and key == 'equivalent_inductance':
+        a, b, m = si('inductance_1','inductance'), si('inductance_2','inductance'), solved['mutual_inductance']['value']
+        add(a+b, a+b+m, a+b-m, 2*(a+b)-value)         # 忽略互感、只算一次 M、點標示方向相反
+    # 把題目中的其他同單位物理量當成答案
+    add(*(q['value'] for k,q in solved.items() if k != key and q['unit'] == solved[key]['unit']))
+    return out
+
+def choose(value, wrong, ident, bounded=False):
+    """Three distractors. The rank of the answer depends on the card, so size gives no clue."""
+    def usable(v, kept):
+        return math.isfinite(v) and not (bounded and not 0 <= v <= 1) and all(
+            abs(v-k) > .01*max(abs(v),abs(k),1e-30) for k in kept)
+    seed, pool, kept = int(ident[:8],16), [], [value]
+    for v in wrong:
+        if usable(v, kept+pool):
+            pool.append(v)
+    below = seed % 4                                  # 目標：有幾個誘答的絕對值比正解小
+    picked = []
+    for side, need in ((-1,below),(1,3-below)):
+        found = [v for v in pool if (abs(v) < abs(value)) == (side < 0)][:need]
+        factors = [.5,1/math.sqrt(2),.25,1/3,.1] if side < 0 else [2,math.sqrt(2),4,3,10]
+        if bounded and side > 0:
+            factors = [(1-(1-abs(value))*k)/(abs(value) or 1) for k in (.5,.25,.75,0)]
+        for k in factors:                             # 觀念誘答不足時，以倍率錯誤補足
+            if len(found) < need and usable((value or 1)*k, kept+picked+found+pool):
+                found.append((value or 1)*k)
+        picked += found
+    picked += [v for v in pool if v not in picked][:3-len(picked)]
+    return picked[:3]
+
 def cards(records):
     groups = {}
     skipped = 0
@@ -49,15 +134,12 @@ def cards(records):
                 key = next(iter(result))
             value, unit = result[key]['value'], result[key]['unit']
             label = RESULT_LABELS.get(key, LABELS.get(key, key.replace('voltage_', '節點電壓 ')))
-            step = abs(value) or 1
-            values = [value, value + step*.5, value - step*.5, value * 2 if value else -1]
-            if key in ('power_factor','charge_fraction'):
-                values = [value] + [v for v in (.5,.7071,.8,.95,1) if abs(v-value)>.02][:3]
+            fingerprint = json.dumps(['category' in record,topic,case['params'],key],sort_keys=True,ensure_ascii=False)
+            ident = hashlib.sha256(fingerprint.encode()).hexdigest()[:20]
+            values = [value] + choose(value, mistakes(case,key,result), ident, key in ('power_factor','charge_fraction'))
             choices = [f'{v:.5g} {unit if unit!="1" else ""}'.strip() for v in values]
             if len(set(choices)) != 4:
                 raise ValueError('ambiguous')
-            fingerprint = json.dumps(['category' in record,topic,case['params'],key],sort_keys=True,ensure_ascii=False)
-            ident = hashlib.sha256(fingerprint.encode()).hexdigest()[:20]
             card = groups.setdefault(ident, dict(id=ident,ch=ch,level=level,kind=record.get('category') or kind,
                 prompt=case['question'].split('，並檢查下面')[0]+' ｜本關求「'+label+'」',
                 params=case['params'],options=choices,hint=hint,miss=0))

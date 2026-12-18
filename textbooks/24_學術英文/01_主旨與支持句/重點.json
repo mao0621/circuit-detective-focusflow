@@ -1,0 +1,17 @@
+{
+ "title": "主旨與支持句",
+ "points": [
+  "段落主旨句（topic sentence）應包含討論對象（topic）與控制概念（controlling idea），明確界定本段要論證的單一焦點。",
+  "支持句（supporting sentences）須以實驗數據、系統比較或因果推演直接展開控制概念，使讀者循序理解核心主張。",
+  "常見錯誤：將主旨句寫成過於狹隘的單一事實（如僅陳述實驗日期），或過於空泛的口號，導致後續支持句失去檢驗標準。"
+ ],
+ "formulas": [
+  "Topic Sentence = Topic（討論主題）+ Controlling Idea（限定觀點或範圍）",
+  "段落一致性檢驗：每個支持句都必須直接回答控制概念所隱含的 Why、How 或 What effect"
+ ],
+ "q": "為何「Our team evaluated two sorting algorithms last semester.」不適合作為學術論文段落的主旨句？請改寫成具備明確控制概念的句子。",
+ "a": "原句僅陳述單一歷史事實，缺乏可展開論證的控制概念（例如兩者在效能或記憶體上的具體差異）。可改寫為：「Comparing the two sorting algorithms reveals that adaptive merge sort significantly lowers memory overhead on nearly ordered datasets.」",
+ "refs": {
+  "ref": "請對照目錄中的同名主題"
+ }
+}
