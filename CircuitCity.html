@@ -596,7 +596,7 @@ async function awaitRecap(who,id){
 function ranking(players){return '<p>'+players.slice().sort((a,b)=>b.score-a.score).map(x=>esc(x.name)+' '+x.score+' 點'+(mode==='raid'?' · '+x.hp+' HP'+(x.level?'　Lv'+x.level+(jobs[x.job]?' '+jobs[x.job][0]:''):''):'')+(x.retired?'（撤離）':!x.alive?'（淘汰）':x.ready?' ✓':'')).join('　')+'</p>'}
 async function connect(action,extra){
  if(loading)return;let id=serial;loading=true;unlock();
- try{let data=await api(action,{...extra,name:$('nick').value.trim(),level:myLevel(),job:myJob()});if(id!==serial)return;
+ try{let data=await api(action,{...extra,name:$('nick').value.trim(),level:myLevel(),job:myJob(),branch:cur11()?.id||''});if(id!==serial)return;
  init();view='wait';session={token:data.token,code:data.code};keepRoom(session);mode=data.mode;apply(data)
  }catch(e){toast(e.message)}finally{loading=false}
 }
@@ -980,7 +980,7 @@ const gearBook={
 const slots={weapon:'武器',armor:'防具',charm:'護符'},worn=s=>state.hero.gear[state.hero.worn[s]]?state.hero.worn[s]:'';
 const jobs={
  knight:['守護騎士','#8296b8',r=>'受到的傷害減少 '+pct(.15,r)+'。共鬥時替隊友分擔三成傷害。'],
- mage:['疾雷法師','#7a78c0',()=>'在作答時間前 25% 內答對，傷害多 30%。'+(myLevel()<50?'超過 75% 時間才答對，傷害少 10%；50 級升階後不再扣。':'已升階，慢慢作答也不會扣傷害。')],
+ mage:['疾雷法師','#7a78c0',()=>{let b=cur11()?.id;return '在作答時間前 25% 內答對，傷害多 30%'+(b==='storm'?'；前 10% 內答對改為多 50%':'')+'。'+(b==='chrono'?'慢慢作答也不會扣傷害。':'超過 75% 時間才答對，傷害少 10%。')}],
  ranger:['連珠遊俠','#4f8a4a',r=>'連續答對時，每題傷害再多 '+pct(.06,r)+'，最多疊 5 題。'],
  cleric:['晨光牧師','#e0a546',r=>'連續 3 題沒答錯，自動回復 '+pct(.06,r)+' 生命。共鬥時全隊都能回復。'],
  bard:['戰歌詩人','#b8413a',r=>'單人每連對 4 題追加一擊，共鬥時全隊都答對就追加。追加傷害為 '+pct(.5,r)+'。']};
@@ -2907,7 +2907,7 @@ function questTurn(q,ok){
  if(ok){
   right++;g.right++;g.run=(g.run||0)+1;f.run=(f.run||0)+1;
   let k=1,up=(v,n)=>{if(v>.004){k*=1+v;notes.push(n+' +'+Math.round(v*100)+'%')}};
-  up(speedBonus(pace)*(g.tier===4?1.5:1),'快答');if(job==='mage'){if(pace>=.75)up(.3,'疾雷');else if(pace<.25&&myLevel()<50&&state.aid9.time!==0){k*=.9;notes.push('雷勢減弱 −10%')}}
+  up(speedBonus(pace)*(g.tier===4?1.5:1),'快答');if(job==='mage'){let b=cur11()?.id;if(b==='storm'&&pace>=.9)up(.5,'雷霆');else if(pace>=.75)up(.3,'疾雷');else if(pace<.25&&b!=='chrono'&&state.aid9.time!==0){k*=.9;notes.push('雷勢減弱 −10%')}}
   let chain=Math.min(5,g.run-1);if(job==='ranger')up(chain*power(.06),'連珠');if(g.tier===3)up(chain*.03,'晶石共鳴');
   if(f.rage)up(.3,'增傷藥');if(f.cheer)up(.5,'鼓舞');if(f.charge)up(1,'蓄力');
   let [tk,tn]=foeTake7(f);if(tk!==1){k*=tk;notes.push(tn)}
@@ -3577,7 +3577,7 @@ const jobWear11={knight:['knight','#8296b8','銀灰騎士盔甲，頭盔有紅�
 // 每條分支每升一階的效果：atk 攻擊、hp 生命、def 減傷、spd 快答加成、time 作答時間、xp 經驗、coin 點數
 const B11={
  knight:[{id:'bulwark',n:'聖盾守衛',c:'#d8b54a',fx:{def:.06,hp:15},look:'金色重甲，守護之光'},{id:'berserk',n:'血怒狂戰士',c:'#a8323a',fx:{atk:.08,def:-.04},look:'深紅戰甲，攻擊至上'}],
- mage:[{id:'storm',n:'雷霆賢者',c:'#3f6fd0',fx:{spd:.15,atk:.03},look:'深藍雷紋法袍'},{id:'chrono',n:'時光術士',c:'#6a4f8f',fx:{time:.05,xp:.03},look:'暮紫沙漏法袍'}],
+ mage:[{id:'storm',n:'雷霆賢者',c:'#3f6fd0',fx:{spd:.15,atk:.03},look:'深藍雷紋法袍',up:'前 10% 時間內答對，傷害多 50%；超過 75% 時間仍少 10%。'},{id:'chrono',n:'時光術士',c:'#6a4f8f',fx:{time:.05,xp:.03},look:'暮紫沙漏法袍',up:'超過 75% 時間才答對，也不再少 10% 傷害。'}],
  ranger:[{id:'hawk',n:'鷹眼神射手',c:'#2f6a7c',fx:{atk:.05,spd:.08},look:'湖綠獵裝'},{id:'shade',n:'影行遊俠',c:'#3a3346',fx:{def:.04,coin:.05},look:'夜色斗篷'}],
  cleric:[{id:'saint',n:'白晝主教',c:'#f3e3a8',fx:{hp:25,def:.02},look:'象牙白主教袍'},{id:'oracle',n:'星語神諭',c:'#5fb8c8',fx:{xp:.08,time:.02},look:'星空藍神諭袍'}],
  bard:[{id:'drum',n:'戰鼓指揮',c:'#c8602f',fx:{atk:.06,hp:5},look:'橘紅鼓手外套'},{id:'muse',n:'繆思吟遊者',c:'#d886b4',fx:{coin:.08,xp:.04},look:'玫瑰色吟遊披風'}]};
@@ -3615,7 +3615,7 @@ function churchMore11(){
  s.innerHTML='<h2>進階分支</h2><p>'+(!h.job?'先選一個職業，滿 50 級就能選進階分支。':L<50?'滿 50 級開放（目前 '+L+' 級）。每個職業有兩條分支，各有專屬服裝。':b?'目前：<b>'+b.n+'　'+tierName11[T]+'</b>。'+(T<4?'下一階在 '+(50+15*T)+' 級。':'已經是最高階。'):'可以免費選擇一條分支。之後每 15 級升一階，最高四階。')+(b?'改走另一條分支需要奉獻 '+branchPrice11+' 點。':'')+'</p><div class="jobs br11"></div>';
  let host=s.querySelector('.br11');
  for(let x of list){let on=b&&b.id===x.id,btn=document.createElement('button');btn.className='jobCard'+(on?' on':'');btn.style.setProperty('--c',x.c);btn.dataset.branch=x.id;if(L<50)btn.disabled=true;
-  btn.innerHTML='<b>'+x.n+(on?'　'+tierName11[T]:'')+'</b><span>'+esc(fxText11(x,on?T:1))+(on?'':'（一階）')+'。每升一階效果再疊加。</span><small>服裝：'+x.look+'</small>';
+  btn.innerHTML='<b>'+x.n+(on?'　'+tierName11[T]:'')+'</b><span>'+esc(fxText11(x,on?T:1))+(on?'':'（一階）')+'。每升一階效果再疊加。'+(x.up||'')+'</span><small>服裝：'+x.look+'</small>';
   btn.prepend(portrait11(jobWear11[h.job][0]+boy,x.c,96));host.append(btn);
   btn.onclick=async()=>{if(on)return toast('你已經走在這條路上');let cost=b?branchPrice11:0;if(state.coins<cost)return toast('點數不夠，需要 '+cost+' 點');if(cost&&!await ask('會花 '+cost+' 點，改走'+x.n+'。','改走分支'))return;state.coins-=cost;h.branch11=x.id;h.jobWear11=true;h.wearAt11=state.wear[3];save();fx(60,67,72,79,84);confetti=performance.now()+1800;openChurch();area(x.n,'進階分支・'+tierName11[tier11()])}}
  w.innerHTML='<h2>職業服裝</h2><p>每個職業都有專屬服裝，選了職業會自動換上；走上進階分支後換成分支的顏色，二階起腳下有光環。'+(h.job?'':'先選一個職業才能穿。')+'</p><div class="jobs wear11">'+Object.entries(jobWear11).map(([k,[lk,c,d]])=>'<div class="jobCard" style="--c:'+c+'" data-w="'+k+'"><b>'+jobs[k][0]+'</b><span>'+d+'</span></div>').join('')+'</div>'+(h.job?'<p><button class="wearBtn11">'+(h.jobWear11?'換回市集的服裝':'穿上'+jobs[h.job][0]+'的服裝')+'</button></p>':'');
